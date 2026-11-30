@@ -35,10 +35,10 @@ MAX_AGE_DAYS = 6     # nur Meldungen der letzten 6 Tage
 MAX_AGE_LEH = 6      # gilt auch für Ketchup, Mayo und Saucen
 MAX_AGE_EU = 6       # Europa ebenfalls 6 Tage
 PER_QUERY = 4        # Treffer pro Suche (nach der Prüfung)
-CAP_LEH = 20         # je Kategorie im LEH-Bereich
+CAP_LEH = 15         # je Kategorie im LEH-Bereich
 CAP_RAW = 15
 CAP_BRAN = 10
-CAP_EU_PER_COUNTRY = 5
+CAP_EU_PER_COUNTRY = 3
 HIST_MAX = 400       # so viele Preispunkte bleiben im Verlauf
 REVIEW_REJECT_LINES = 150
 
@@ -448,6 +448,19 @@ def collect_news(fetch, now, cfg, review):
                     o["k"] = "Handel"
                 o["r"] = detect_shop(it["h"])
                 o["t"] = detect_product(it["h"])
+                leh.append(o)
+    # Händler-Meldungen: gezielt auf den Fachmedien nach jedem Händler suchen
+    sites = " OR ".join(f"site:{d}" for d in SITE_TRADE)
+    for shop, _pat in SHOPS:
+        word = shop.split()[0]
+        for it in run_query(f"({sites}) {shop}", SITE_TRADE, r"\b" + re.escape(word) + r"\b", max_age=MAX_AGE_LEH):
+            if fresh(it):
+                o = base_item(it)
+                o["k"] = "Handel"
+                o["r"] = shop if shop in ("Aldi Süd", "Aldi Nord") and detect_shop(it["h"]) == shop else detect_shop(it["h"])
+                if o["r"] == "LEH allgemein":
+                    o["r"] = shop if not shop.startswith("Aldi") else "LEH allgemein"
+                o["t"] = detect_product(it["h"], default="")
                 leh.append(o)
     leh.sort(key=lambda x: x["ts"], reverse=True)
     counts = {}
