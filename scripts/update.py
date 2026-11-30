@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Morgenlauf für NDBTFK.de (News - Dashboard FK).
+"""Morgenlauf für News - Dashboard FK.
 
 Was das Skript macht (nur Python-Standardbibliothek, keine Installation nötig):
   1. Diesel: bundesweiter Durchschnitt aus der API von benzinpreis-aktuell.de
   2. Rapsöl (und optional weitere Preise): Werte aus data/manual.json
-  3. Überschriften mit Link: Google-News-Suchen je Themenbereich
-  4. Schreibt data/JJJJ-MM-TT.json, pflegt data/series.json (Preisverlauf)
-     und löscht Tagesdateien, die älter als die letzten 4 Tage sind.
+  3. Überschriften mit Link: Google-News-Suchen je Themenbereich, danach streng geprüft:
+       - Die Webseite der Meldung muss in sources.json stehen (Zulassungsliste).
+       - Die Überschrift muss zum Thema der Suche passen (Schlüsselwörter).
+  4. Schreibt data/JJJJ-MM-TT.json, pflegt data/series.json (Preisverlauf),
+     löscht Tagesdateien, die älter als die letzten 4 Tage sind,
+     und schreibt data/quellenpruefung.txt (was angenommen und abgelehnt wurde).
 
 Aufruf:  python3 scripts/update.py            (läuft nur ab 6 Uhr Berliner Zeit)
          python3 scripts/update.py --force    (läuft sofort)
@@ -30,12 +33,13 @@ ROOT = Path(__file__).resolve().parent.parent
 KEEP_DAYS = 4        # so viele Tagesstände bleiben gespeichert
 MAX_AGE_DAYS = 3     # nur Meldungen der letzten 3 Tage
 MAX_AGE_EU = 7       # Auslandsmeldungen sind seltener: 7 Tage
-PER_QUERY = 4        # Treffer pro Suche
+PER_QUERY = 4        # Treffer pro Suche (nach der Prüfung)
 CAP_LEH = 10         # je Kategorie im LEH-Bereich
 CAP_RAW = 15
 CAP_BRAN = 10
 CAP_EU_PER_COUNTRY = 2
 HIST_MAX = 400       # so viele Preispunkte bleiben im Verlauf
+REVIEW_REJECT_LINES = 60
 
 UA = "Mozilla/5.0 (compatible; NDBTFK-Dashboard/1.0)"
 DIESEL_URL = "https://www.benzinpreis-aktuell.de/api.v2.php?data=nationwide"
@@ -56,34 +60,44 @@ SHOPS = [
     ("Metro", r"\bmetro\b"),
 ]
 
-# --- Suchen -------------------------------------------------------------
+# --- Themenprüfung: Eine Überschrift muss mindestens eines dieser Wörter enthalten ---
+SAUCE = r"ketchup|kétchup|mayo|majonäse|mayonnaise|sauce|soße|sosse|senf|dressing|feinkost|grill|würz|remoulade|curry"
+RAPS = r"raps"
+EIER = r"\bei(er|erpreis)|flüssigei|eiprodukt|legehenn|geflügelpest|vogelgrippe"
+DIESEL = r"diesel|kraftstoff|spritpreis|tankstelle|benzin"
+BRANCHE = (r"lebensmittel|einzelhandel|supermarkt|discounter|handel|verpackung|ppwr|inflation|"
+           r"verbraucherpreis|edeka|rewe|aldi|lidl|kaufland|schwarz-gruppe|nahrungsmittel")
+EU_PRODUKT = (r"ketchup|kétchup|mayo|maionese|mayonesa|majonez|mayonaise|sauce|saus|salsa|\bsos\b|"
+              r"condiment|dressing")
+
+# --- Suchen: (Tag, Suchbegriff, Pflichtwörter) ---
 RAW_QUERIES = [
-    ("Rapsöl", "Rapsöl Preis"),
-    ("Rapsöl", "Raps Markt Preise"),
-    ("Eier", "Eierpreise"),
-    ("Eier", "Eier Vogelgrippe Preise"),
-    ("Diesel", "Dieselpreis"),
+    ("Rapsöl", "Rapsöl Preis", RAPS),
+    ("Rapsöl", "Raps Markt Preise", RAPS),
+    ("Eier", "Eierpreise", EIER),
+    ("Eier", "Eier Vogelgrippe Preise", EIER),
+    ("Diesel", "Dieselpreis", DIESEL),
 ]
-# (Kategorie, Suchbegriff, Wettbewerber-Marke oder None)
+# (Kategorie, Suchbegriff, Wettbewerber-Marke oder None, Pflichtwörter; None = Marke muss vorkommen)
 LEH_QUERIES = [
-    ("Handel", "Ketchup Mayonnaise Saucen Lebensmittelhandel", None),
-    ("Handel", "Handel Auslistung Listung Saucen Feinkost", None),
-    ("Innovation", "Ketchup Neuheit", None),
-    ("Innovation", "Mayonnaise Neuheit", None),
-    ("Innovation", "Grillsauce Neuheit", None),
-    ("Wettbewerber", "Heinz Ketchup", "Heinz"),
-    ("Wettbewerber", "Hellmann's Mayonnaise", "Hellmann's"),
-    ("Wettbewerber", "Develey Ketchup Senf", "Develey"),
-    ("Wettbewerber", "Thomy Mayonnaise", "Thomy"),
-    ("Wettbewerber", "Zeisner Ketchup", "Zeisner"),
-    ("Aktionen", "Ketchup Angebot Prospekt", None),
-    ("Aktionen", "Mayonnaise Angebot Prospekt", None),
-    ("Aktionen", "Grillsauce Angebot Prospekt", None),
+    ("Handel", "Ketchup Mayonnaise Saucen Lebensmittelhandel", None, SAUCE),
+    ("Handel", "Handel Auslistung Listung Saucen Feinkost", None, SAUCE),
+    ("Innovation", "Ketchup Neuheit", None, SAUCE),
+    ("Innovation", "Mayonnaise Neuheit", None, SAUCE),
+    ("Innovation", "Grillsauce Neuheit", None, SAUCE),
+    ("Wettbewerber", "Heinz Ketchup", "Heinz", None),
+    ("Wettbewerber", "Hellmann's Mayonnaise", "Hellmann's", None),
+    ("Wettbewerber", "Develey Ketchup Senf", "Develey", None),
+    ("Wettbewerber", "Thomy Mayonnaise", "Thomy", None),
+    ("Wettbewerber", "Zeisner Ketchup", "Zeisner", None),
+    ("Aktionen", "Ketchup Angebot Prospekt", None, SAUCE),
+    ("Aktionen", "Mayonnaise Angebot Prospekt", None, SAUCE),
+    ("Aktionen", "Grillsauce Angebot Prospekt", None, SAUCE),
 ]
 BRAN_QUERIES = [
-    "Lebensmitteleinzelhandel Branche Handel",
-    "Lebensmittelpreise Inflation Verbraucherpreise",
-    "Verpackung PPWR Lebensmittel Hersteller",
+    ("Lebensmitteleinzelhandel Branche Handel", BRANCHE),
+    ("Lebensmittelpreise Inflation Verbraucherpreise", BRANCHE),
+    ("Verpackung PPWR Lebensmittel Hersteller", BRANCHE),
 ]
 # (Land, hl, gl, ceid, Suchbegriff in Landessprache)
 EU_QUERIES = [
@@ -199,6 +213,61 @@ def detect_shop(title):
     return "LEH allgemein"
 
 
+# --- Quellenprüfung -------------------------------------------------------
+def host_of(url):
+    try:
+        h = (urllib.parse.urlparse(url).hostname or "").lower()
+    except ValueError:
+        h = ""
+    return h[4:] if h.startswith("www.") else h
+
+
+def domain_ok(host, allowed):
+    return bool(host) and any(host == d or host.endswith("." + d) for d in allowed)
+
+
+def load_sources(root):
+    cfg = read_json(Path(root) / "sources.json", None)
+    if not isinstance(cfg, dict) or not cfg.get("de"):
+        return None
+    cfg["de"] = [str(d).lower().strip() for d in cfg["de"]]
+    cfg["eu"] = {k: [str(d).lower().strip() for d in v] for k, v in (cfg.get("eu") or {}).items()}
+    return cfg
+
+
+class Review:
+    """Sammelt, was angenommen und abgelehnt wurde (für data/quellenpruefung.txt)."""
+
+    def __init__(self):
+        self.accepted = {}
+        self.rejected = []
+
+    def ok(self, host):
+        self.accepted[host] = self.accepted.get(host, 0) + 1
+
+    def no(self, reason, host, title, query):
+        self.rejected.append((reason, host or "unbekannt", title, query))
+
+    def text(self, now):
+        lines = [f"Quellenprüfung vom {now:%d.%m.%Y %H:%M} Uhr", ""]
+        lines.append(f"Angenommen: {sum(self.accepted.values())} Meldungen von {len(self.accepted)} Quellen")
+        for h, n in sorted(self.accepted.items(), key=lambda x: -x[1]):
+            lines.append(f"  {h}: {n}")
+        lines += ["", f"Abgelehnt: {len(self.rejected)} Meldungen"]
+        by_host = {}
+        for reason, host, _, _ in self.rejected:
+            by_host.setdefault((reason, host), 0)
+            by_host[(reason, host)] += 1
+        lines.append("Nach Grund und Quelle:")
+        for (reason, host), n in sorted(by_host.items(), key=lambda x: -x[1])[:40]:
+            lines.append(f"  [{reason}] {host}: {n}")
+        lines += ["", "Beispiele (Grund | Quelle | Überschrift | Suche):"]
+        for reason, host, title, query in self.rejected[:REVIEW_REJECT_LINES]:
+            lines.append(f"  {reason} | {host} | {title[:90]} | {query}")
+        lines += ["", "Gute Quelle abgelehnt? Dann ihre Domain in sources.json eintragen."]
+        return "\n".join(lines) + "\n"
+
+
 # --- RSS ------------------------------------------------------------------
 def parse_rss(data, now, max_age_days):
     if b"<!DOCTYPE" in data or b"<!ENTITY" in data:
@@ -211,6 +280,7 @@ def parse_rss(data, now, max_age_days):
         pub = it.findtext("pubDate")
         src_el = it.find("source")
         src = (src_el.text or "").strip() if src_el is not None else ""
+        src_url = (src_el.get("url") or "").strip() if src_el is not None else ""
         if src and title.endswith(" - " + src):
             title = title[: -(len(src) + 3)].strip()
         elif not src and " - " in title:
@@ -223,15 +293,9 @@ def parse_rss(data, now, max_age_days):
             continue
         if dt > now + timedelta(hours=1) or now - dt > timedelta(days=max_age_days):
             continue
-        items.append({"h": title, "u": link, "s": src or "Google News", "dt": dt})
+        items.append({"h": title, "u": link, "s": src or "Google News", "host": host_of(src_url), "dt": dt})
     items.sort(key=lambda x: x["dt"], reverse=True)
     return items
-
-
-def search(fetch, query, hl, gl, ceid, now, max_age):
-    q = urllib.parse.quote_plus(f"{query} when:{max_age}d")
-    url = NEWS_URL.format(q=q, hl=hl, gl=gl, ceid=ceid)
-    return parse_rss(fetch(url), now, max_age)[:PER_QUERY]
 
 
 def base_item(it):
@@ -245,19 +309,38 @@ def base_item(it):
     }
 
 
-def collect_news(fetch, now):
+def collect_news(fetch, now, cfg, review):
     seen = set()
     errors = 0
-    total = 0
+    allow_de = cfg["de"]
+    any_de = bool(cfg.get("erlaube_alle_de_domains"))
 
-    def run_query(query, hl="de", gl="DE", ceid="DE:de", max_age=MAX_AGE_DAYS):
+    def run_query(query, allowed, must, hl="de", gl="DE", ceid="DE:de", max_age=MAX_AGE_DAYS, de_section=True):
+        """Sucht, prüft Quelle und Thema, liefert höchstens PER_QUERY geprüfte Treffer."""
         nonlocal errors
         try:
-            return search(fetch, query, hl, gl, ceid, now, max_age)
+            q = urllib.parse.quote_plus(f"{query} when:{max_age}d")
+            items = parse_rss(fetch(NEWS_URL.format(q=q, hl=hl, gl=gl, ceid=ceid)), now, max_age)
         except Exception as e:  # Netzwerk, XML ... : weiter mit der nächsten Suche
             errors += 1
             log(f"  Warnung: Suche '{query}' fehlgeschlagen: {e}")
             return []
+        good = []
+        must_re = re.compile(must, re.I) if must else None
+        for it in items:
+            host = it["host"]
+            allowed_host = domain_ok(host, allowed) or (de_section and any_de and host.endswith(".de"))
+            if not allowed_host:
+                review.no("Quelle nicht zugelassen", host, it["h"], query)
+                continue
+            if must_re and not must_re.search(it["h"]):
+                review.no("Thema passt nicht", host, it["h"], query)
+                continue
+            review.ok(host)
+            good.append(it)
+            if len(good) >= PER_QUERY:
+                break
+        return good
 
     def fresh(it):
         key = norm_title(it["h"])
@@ -268,8 +351,8 @@ def collect_news(fetch, now):
 
     raw, leh, bran, eu = [], [], [], []
 
-    for tag, query in RAW_QUERIES:
-        for it in run_query(query):
+    for tag, query, must in RAW_QUERIES:
+        for it in run_query(query, allow_de, must):
             if fresh(it):
                 o = base_item(it)
                 o["t"] = tag
@@ -277,8 +360,10 @@ def collect_news(fetch, now):
     raw.sort(key=lambda x: x["ts"], reverse=True)
     raw = raw[:CAP_RAW]
 
-    for kat, query, brand in LEH_QUERIES:
-        for it in run_query(query):
+    for kat, query, brand, must in LEH_QUERIES:
+        if brand:
+            must = re.escape(brand.split("'")[0])
+        for it in run_query(query, allow_de, must):
             if fresh(it):
                 o = base_item(it)
                 o["k"] = kat
@@ -300,8 +385,8 @@ def collect_news(fetch, now):
             capped.append(o)
     leh = capped
 
-    for query in BRAN_QUERIES:
-        for it in run_query(query):
+    for query, must in BRAN_QUERIES:
+        for it in run_query(query, allow_de, must):
             if fresh(it):
                 bran.append(base_item(it))
     bran.sort(key=lambda x: x["ts"], reverse=True)
@@ -309,7 +394,8 @@ def collect_news(fetch, now):
 
     for land, hl, gl, ceid, query in EU_QUERIES:
         n = 0
-        for it in run_query(query, hl, gl, ceid, MAX_AGE_EU):
+        allowed = cfg["eu"].get(land, [])
+        for it in run_query(query, allowed, EU_PRODUKT, hl, gl, ceid, MAX_AGE_EU, de_section=False):
             if n >= CAP_EU_PER_COUNTRY:
                 break
             if fresh(it):
@@ -393,20 +479,25 @@ def run(now=None, force=False, root=ROOT, fetch=http_get):
         log(f"Übersprungen: Tagesstand {today} liegt schon vor.")
         return 0
 
+    cfg = load_sources(root)
+    if cfg is None:
+        log("Fehler: sources.json fehlt oder enthält keine Liste \"de\". Es wird nichts geschrieben.")
+        return 1
+
     series = read_json(data / "series.json", {})
     manual = read_json(data / "manual.json", {})
     got_price = False
 
     # Handgepflegte Preise (Rapsöl, optional weitere)
-    for name, cfg in manual.items():
-        if not isinstance(cfg, dict) or cfg.get("value") in (None, ""):
+    for name, mcfg in manual.items():
+        if not isinstance(mcfg, dict) or mcfg.get("value") in (None, ""):
             continue
-        x = to_float(cfg.get("value"))
-        d = cfg.get("date") or today
+        x = to_float(mcfg.get("value"))
+        d = mcfg.get("date") or today
         if x is None or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(d)):
             log(f"Warnung: manual.json, Eintrag '{name}' ist ungültig und wird übersprungen.")
             continue
-        add_point(series, name, cfg.get("unit", ""), int(cfg.get("dec", 2)), str(d), x)
+        add_point(series, name, mcfg.get("unit", ""), int(mcfg.get("dec", 2)), str(d), x)
         got_price = True
         log(f"Manuell: {name} = {x} am {d}")
 
@@ -424,9 +515,12 @@ def run(now=None, force=False, root=ROOT, fetch=http_get):
         log(f"Warnung: Dieselpreis konnte nicht abgerufen werden: {e}")
 
     # Meldungen
-    log("Meldungen werden gesucht ...")
-    raw, leh, bran, eu, total, errors = collect_news(fetch, now)
-    log(f"Gefunden: {len(raw)} Rohstoff-, {len(leh)} LEH-, {len(bran)} Branchen-, {len(eu)} Europa-Meldungen ({errors} Suchen mit Fehler).")
+    log("Meldungen werden gesucht und geprüft ...")
+    review = Review()
+    raw, leh, bran, eu, total, errors = collect_news(fetch, now, cfg, review)
+    log(f"Übernommen: {len(raw)} Rohstoff-, {len(leh)} LEH-, {len(bran)} Branchen-, {len(eu)} Europa-Meldungen "
+        f"({len(review.rejected)} abgelehnt, {errors} Suchen mit Fehler).")
+    (data / "quellenpruefung.txt").write_text(review.text(now), encoding="utf-8")
 
     if total == 0 and not got_price:
         log("Fehler: weder Meldungen noch Preise erhalten. Es wird nichts geschrieben.")
