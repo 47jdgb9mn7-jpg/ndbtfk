@@ -1,42 +1,41 @@
-Quellenprüfung vom 30.11.2026 23:48 Uhr
+Quellenprüfung vom 30.11.2026 23:52 Uhr
 
-Angenommen: 20 Meldungen von 10 Quellen
+Angenommen: 21 Meldungen von 11 Quellen
   lebensmittelpraxis.de: 7
+  adac.de: 3
   agrarheute.com: 2
-  adac.de: 2
-  sueddeutsche.de: 2
   lebensmittelzeitung.net: 2
   topagrar.com: 1
+  stern.de: 1
   swr.de: 1
   horizont.net: 1
   handelsblatt.com: 1
   zeit.de: 1
+  sueddeutsche.de: 1
 
-Abgelehnt: 67 Meldungen
+Abgelehnt: 64 Meldungen
 Nach Grund und Quelle:
-  [Thema passt nicht] handelsblatt.com: 7
-  [Quelle nicht zugelassen] vietnam.vn: 5
+  [Quelle nicht zugelassen] vietnam.vn: 7
+  [Quelle nicht zugelassen] commodity-board.com: 5
   [Quelle nicht zugelassen] indexbox.io: 5
   [Quelle nicht zugelassen] aktiencheck.de: 5
-  [Quelle nicht zugelassen] commodity-board.com: 4
-  [Quelle nicht zugelassen] packaging-journal.de: 3
+  [Thema passt nicht] handelsblatt.com: 5
+  [Quelle nicht zugelassen] packaging-journal.de: 5
+  [Quelle nicht zugelassen] ad-hoc-news.de: 2
+  [Thema passt nicht] lebensmittelpraxis.de: 2
   [Quelle nicht zugelassen] de.marketscreener.com: 2
+  [Quelle nicht zugelassen] euwid-verpackung.de: 2
   [Thema passt nicht] br.de: 1
   [Quelle nicht zugelassen] derwesten.de: 1
   [Quelle nicht zugelassen] infranken.de: 1
-  [Quelle nicht zugelassen] 5min.at: 1
   [Quelle nicht zugelassen] nachrichten.jetzt: 1
-  [Quelle nicht zugelassen] autobild.de: 1
   [Quelle nicht zugelassen] slobodenpecat.mk: 1
-  [Quelle nicht zugelassen] kleinezeitung.at: 1
-  [Quelle nicht zugelassen] merkur.de: 1
-  [Quelle nicht zugelassen] vorarlberg.orf.at: 1
-  [Quelle nicht zugelassen] teneriffa-news.com: 1
-  [Quelle nicht zugelassen] swp.de: 1
+  [Quelle nicht zugelassen] mainpost.de: 1
   [Quelle nicht zugelassen] netz-trends.de: 1
   [Quelle nicht zugelassen] augsburger-allgemeine.de: 1
-  [Quelle nicht zugelassen] mainpost.de: 1
-  [Quelle nicht zugelassen] grenzecho.net: 1
+  [Quelle nicht zugelassen] mmnews.de: 1
+  [Quelle nicht zugelassen] tixio.de: 1
+  [Quelle nicht zugelassen] presse-augsburg.de: 1
   [Quelle nicht zugelassen] srf.ch: 1
   [Quelle nicht zugelassen] boerse.de: 1
   [Quelle nicht zugelassen] taz.de: 1
@@ -44,16 +43,12 @@ Nach Grund und Quelle:
   [Thema passt nicht] welt.de: 1
   [Quelle nicht zugelassen] de.investing.com: 1
   [Quelle nicht zugelassen] tradersunion.com: 1
-  [Quelle nicht zugelassen] finanzen.net: 1
-  [Quelle nicht zugelassen] joyn.de: 1
-  [Thema passt nicht] lebensmittelpraxis.de: 1
   [Quelle nicht zugelassen] medianet.at: 1
   [Quelle nicht zugelassen] verbaende.com: 1
   [Quelle nicht zugelassen] unternehmen-heute.de: 1
-  [Quelle nicht zugelassen] ad-hoc-news.de: 1
-  [Quelle nicht zugelassen] allgaeuer-zeitung.de: 1
-  [Quelle nicht zugelassen] suaragarut.id: 1
-  [Thema passt nicht] swr.de: 1
+  [Quelle nicht zugelassen] suedkurier.de: 1
+  [Thema passt nicht] lebensmittelzeitung.net: 1
+  [Quelle nicht zugelassen] thespinoff.co.nz: 1
 
 Beispiele (Grund | Quelle | Überschrift | Suche):
   Quelle nicht zugelassen | commodity-board.com | Raps-Preis Paris FOB, 30 Nov 2026: EUR 0.55/kg FOB | Rapsöl Preis
@@ -61,28 +56,27 @@ Beispiele (Grund | Quelle | Überschrift | Suche):
   Thema passt nicht | br.de | Wie sinnvoll sind Airfryer -Öle?: Mehr Knusprigkeit durch Sprühöl? Oder ist das Abzocke? | | Rapsöl Preis
   Quelle nicht zugelassen | commodity-board.com | Sonnenblumenkerne Ukraine FCA Odesa 27 Nov 2026: EUR 0.37/kg — CMB News | Rapsöl Preis
   Quelle nicht zugelassen | commodity-board.com | Rapssaat Preis UA CPT, 27 Nov 2026: EUR 0.441/kg — CMB News | Rapsöl Preis
+  Quelle nicht zugelassen | commodity-board.com | Raps­preise Schwarzes Meer bis EU, 26 Nov 2026: EUR 0.444/kg CPT | Rapsöl Preis
   Quelle nicht zugelassen | vietnam.vn | Preise zu Beginn des Tages: Spezialpflaumen 150.000 VND/kg, duftende Kiefern für die Weihn | Eierpreise
   Quelle nicht zugelassen | indexbox.io | USDA-Schaleneierindex 27. November 2026: Gemischte Preise für Käfigware - Nachrichten und  | Eierpreise
   Quelle nicht zugelassen | indexbox.io | USDA meldet höhere Eierpreise bei sich verknappenden Beständen | Eierpreise
+  Quelle nicht zugelassen | vietnam.vn | WHO: In den USA gibt es 3 Fälle einer H5N1-Virusinfektion, darunter 1 Todesfall. | Eierpreise
   Quelle nicht zugelassen | derwesten.de | US-Amerikaner sieht Eier bei Edeka – er kann darüber nur laut lachen | Eier Vogelgrippe Preise
   Quelle nicht zugelassen | infranken.de | Früher Spar-Sprit, heute Teuer-Treibstoff: Was beim Dieselpreis schiefläuft | Dieselpreis
-  Quelle nicht zugelassen | 5min.at | Auslaufende Margen: Darum könnte Sprit wieder teurer werden | Dieselpreis
   Quelle nicht zugelassen | nachrichten.jetzt | Diesel könnte nach Kürzung der Spritpreisbremse über 2 Euro steigen | Dieselpreis
-  Quelle nicht zugelassen | autobild.de | "Mittelfristig wird HVO100 günstiger als herkömmlicher Diesel" | Dieselpreis
   Quelle nicht zugelassen | slobodenpecat.mk | Dieselpreis sinkt um einen Denar, Benzinpreis bleibt gleich – Free Press | Dieselpreis
-  Quelle nicht zugelassen | kleinezeitung.at | So günstig wie lange nicht mehr: Slowenien senkt Spritpreise | Dieselpreis
-  Quelle nicht zugelassen | vietnam.vn | Trotz stetig sinkender Treibstoffpreise haben viele Transportunternehmen ihre Fahrpreise n | Dieselpreis
-  Quelle nicht zugelassen | merkur.de | „Blut, Schweiß und Tränen“: Busse fahren trotz Finanzkrise weiter | Dieselpreis
-  Quelle nicht zugelassen | vorarlberg.orf.at | Tanken wird ab Dienstag wieder teurer | Dieselpreis
-  Quelle nicht zugelassen | vietnam.vn | Angesichts sinkender Treibstoffpreise passen Transport- und Lieferunternehmen ihre Tarife  | Dieselpreis
+  Quelle nicht zugelassen | mainpost.de | Live-Übersicht: So viel kosten Benzin und Diesel aktuell im Landkreis Würzburg | Dieselpreis
   Quelle nicht zugelassen | vietnam.vn | Wie oft werden die Benzin- und Dieselpreise im Inland bis November 2026 sinken? Sind sie i | Dieselpreis
-  Quelle nicht zugelassen | teneriffa-news.com | Kanaren: Tanken wird billiger, Super 95 kostet nur noch 1,455 Euro | Dieselpreis
   Quelle nicht zugelassen | vietnam.vn | Benzin- und Dieselpreise heute, 29. November: Weltweit gab es eine Woche mit uneinheitlich | Dieselpreis
-  Quelle nicht zugelassen | swp.de | Landwirtin aus dem Ostalbkreis: Drei Kinder, 300 Schweine und Hühner – wie eine junge Bäue | Dieselpreis
   Quelle nicht zugelassen | netz-trends.de | Dieselpreise: Polen liegt 50 Cent unter Deutschland | Dieselpreis
   Quelle nicht zugelassen | augsburger-allgemeine.de | Live-Übersicht: So viel kosten Benzin und Diesel aktuell in unserer Region | Dieselpreis
-  Quelle nicht zugelassen | mainpost.de | Live-Übersicht: So viel kosten Benzin und Diesel aktuell im Landkreis Würzburg | Dieselpreis
-  Quelle nicht zugelassen | grenzecho.net | Diesel wird in Belgien wieder teurer | Dieselpreis
+  Quelle nicht zugelassen | vietnam.vn | Die Benzinpreise sinken weiter, E10RON95 kostet jetzt 19.056 VND/Liter. | Dieselpreis
+  Quelle nicht zugelassen | vietnam.vn | Ab heute Nachmittag (26. November) werden die inländischen Kraftstoffpreise weiter sinken, | Dieselpreis
+  Quelle nicht zugelassen | vietnam.vn | Die Benzin- und Dieselpreise sind heute (26. November) zum sechsten Mal in Folge gesunken. | Dieselpreis
+  Quelle nicht zugelassen | mmnews.de | Dieselpreis fällt stärker als Benzinpreis | Dieselpreis Deutschland ADAC
+  Quelle nicht zugelassen | tixio.de | News, Wirtschaft: Dieselpreis fällt stärker als Benzinpreis | Dieselpreis Deutschland ADAC
+  Quelle nicht zugelassen | presse-augsburg.de | Dieselpreis fällt stärker als Benzinpreis laut ADAC | Dieselpreis Deutschland ADAC
+  Quelle nicht zugelassen | ad-hoc-news.de | Dieselpreis fällt um 9,6 Cent auf 2,085 Euro je Liter | Dieselpreis Deutschland ADAC
   Quelle nicht zugelassen | indexbox.io | Prognose für Hot-Sauce-Pulver bis 2035: Nachfrage zieht dank Snack-Würzung und Clean-Label | Lebensmittelhandel Saucen Preise Hersteller
   Quelle nicht zugelassen | indexbox.io | Prognose für Hot-Sauce-Pulver bis 2035: Nachfrage zieht dank Snack-Würzung und Clean-Label | Hot Sauce Chili Sauce Neuheit
   Quelle nicht zugelassen | aktiencheck.de | Kraft Heinz Aktie: Nasdaq100 Verlierer mit 4,3 Prozent Minus – wenn Ketchup plötzlich kein | Heinz Ketchup
@@ -91,6 +85,7 @@ Beispiele (Grund | Quelle | Überschrift | Suche):
   Quelle nicht zugelassen | taz.de | Buch über den oft gering geschätzten Ketchup: Ein Tasting zusammen mit den Autoren | Heinz Ketchup
   Thema passt nicht | sueddeutsche.de | Dieser Titel ist ein Befehl: „Kochen mit Ketchup“ - Kultur - SZ.de | Heinz Ketchup
   Thema passt nicht | welt.de | Ernährung: Ketchup ist besser als sein Ruf – warum wir die rote Sauce völlig falsch bewert | Heinz Ketchup
+  Thema passt nicht | lebensmittelpraxis.de | Beliebteste Suppen und Saucen | Heinz Ketchup
   Quelle nicht zugelassen | aktiencheck.de | Kraft Heinz-Aktie ist S&P 500 Gewinner: Plus 2 Prozent – Ketchup schlägt KI an einem tiefr | Heinz Ketchup
   Quelle nicht zugelassen | aktiencheck.de | Kraft Heinz Aktie: Nasdaq100 Gewinner im Ausverkauf – Ketchup schlägt KI | Heinz Ketchup
   Quelle nicht zugelassen | de.investing.com | Kraft Heinz-Aktie: 6,3% Dividende, aber noch kein Schnäppchen | Heinz Ketchup
@@ -98,8 +93,6 @@ Beispiele (Grund | Quelle | Überschrift | Suche):
   Quelle nicht zugelassen | tradersunion.com | Kraft-Heinz-Aktie fällt, da die Unterstützung bei 25,58 $ einige Käufer anzieht | Kraft Heinz Deutschland
   Quelle nicht zugelassen | de.marketscreener.com | Kraft Heinz: Konsensus der Analysten und Kursziel | A14TU4 | US5007541064 | Kraft Heinz Deutschland
   Quelle nicht zugelassen | de.marketscreener.com | Nomad Foods Limited Aktie (A112D1) - Kurs NYSE | Kraft Heinz Deutschland
-  Quelle nicht zugelassen | finanzen.net | S&P 500-Wert Kraft Heinz Company-Aktie: So viel Verlust hätte ein Kraft Heinz Company-Inve | Kraft Heinz Deutschland
-  Quelle nicht zugelassen | joyn.de | Vaterfreuden im höheren Alter: Diese Promis wurden mit über 60 noch einmal Papa | Kraft Heinz Deutschland
   Quelle nicht zugelassen | aktiencheck.de | Unilever-Aktie ist AEX Verlierer: Minus 0,8 Prozent auf 60,05 Euro – Defensive im Rückwärt | Unilever Knorr Hellmann's Deutschland
   Thema passt nicht | lebensmittelpraxis.de | Produkte des Jahres 2027: Deutschlands beliebteste Lebensmittel | site:lebensmittelpraxis.de Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
   Thema passt nicht | handelsblatt.com | Technologie: Warum die Pharmaindustrie kaum in die Menopause-Forschung investiert | site:handelsblatt.com Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
@@ -107,14 +100,16 @@ Beispiele (Grund | Quelle | Überschrift | Suche):
   Thema passt nicht | handelsblatt.com | Neue Untersuchung: Sturmfluten und Erosion - Wo Irlands Küste Land verliert | site:handelsblatt.com Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
   Thema passt nicht | handelsblatt.com | MERACH NovaRow R50 Pro Test & Erfahrung im Heimtraining | site:handelsblatt.com Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
   Thema passt nicht | handelsblatt.com | Kochlöffel: Wie hat Deutschlands älteste Imbisskette bis heute überlebt? | site:handelsblatt.com Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
-  Thema passt nicht | handelsblatt.com | MatchaMagic Shogun im Test: Unsere Erfahrung mit Bio-Matcha | site:handelsblatt.com Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
-  Thema passt nicht | handelsblatt.com | Schnäppchenjäger aufgepasst: Black Friday: Bei diesen Käufen gilt kein Widerrufsrecht | site:handelsblatt.com Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
   Quelle nicht zugelassen | indexbox.io | Finnlands Handelsumsatz im Oktober 2026 um 7,9 % gestiegen | Statistics Finland - Nachrich | Lebensmitteleinzelhandel Branche Handel
   Quelle nicht zugelassen | medianet.at | Bio legt im Lebensmittelhandel weiter zu – mnews | Lebensmitteleinzelhandel Branche Handel
   Quelle nicht zugelassen | verbaende.com | Lebensmittelhandel warnt in einem Brief die EU vor steigenden Preisen angesichts zusätzlic | Lebensmitteleinzelhandel Branche Handel
   Quelle nicht zugelassen | unternehmen-heute.de | ÜBERSICHT - Inflation im November weiter abgeschwächt - voraussichtlich 2,6 Prozent Preisa | Lebensmittelpreise Inflation Verbraucherpreise
   Quelle nicht zugelassen | ad-hoc-news.de | Inflation sinkt im November auf 2,6 Prozent | Lebensmittelpreise Inflation Verbraucherpreise
-  Quelle nicht zugelassen | allgaeuer-zeitung.de | Verbraucherpreise: Inflationsrate sinkt im November auf 2,6 Prozent | Lebensmittelpreise Inflation Verbraucherpreise
-  Quelle nicht zugelassen | suaragarut.id | Erzeugerpreise steigen um 8,1 Prozent und erhöhen Inflationsdruck | Lebensmittelpreise Inflation Verbraucherpreise
+  Quelle nicht zugelassen | suedkurier.de | Verbraucherpreise: Inflationsrate sinkt im November auf 2,6 Prozent | Lebensmittelpreise Inflation Verbraucherpreise
+  Quelle nicht zugelassen | packaging-journal.de | Busch Group zeigt Vakuumtechnologie für die Lebensmittelverpackung | Verpackung PPWR Lebensmittel Hersteller
+  Quelle nicht zugelassen | packaging-journal.de | Mehrwegsystem für Takeaway: 65 Prozent Rücklaufquote in Finnland | Verpackung PPWR Lebensmittel Hersteller
+  Quelle nicht zugelassen | euwid-verpackung.de | Großbritannien will EU-Vorschriften für Lebensmittelkontaktmaterialien übernehmen | Verpackung PPWR Lebensmittel Hersteller
+  Quelle nicht zugelassen | packaging-journal.de | Tortenschachtel aus Wellpappe gewinnt Flexodruck-Awards | Verpackung PPWR Lebensmittel Hersteller
+  Thema passt nicht | lebensmittelzeitung.net | Chemikalienrecht: EU-Behörde legt PFAS-Votum vor | Verpackung PPWR Lebensmittel Hersteller
 
 Gute Quelle abgelehnt? Dann ihre Domain in sources.json eintragen.
