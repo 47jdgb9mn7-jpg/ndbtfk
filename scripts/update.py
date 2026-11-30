@@ -447,6 +447,7 @@ def base_item(it):
         "h": it["h"], "u": it["u"], "s": it["s"],
         "d": it["dt"].strftime("%d.%m."), "z": it["dt"].strftime("%H:%M"),
         "ts": it["dt"].isoformat(timespec="minutes"),
+        "g": it["host"],
     }
 
 
@@ -607,8 +608,8 @@ def collect_news(fetch, now, cfg, review):
                 if eu_count.get(land, 0) >= CAP_EU_PER_COUNTRY:
                     continue
                 eu_count[land] = eu_count.get(land, 0) + 1
-                eu.append({"l": land, "p": detect_product(it["h"]), "o": f"{it['h']} ({it['s']})",
-                           "u": it["u"], "t": "–"})
+                eu.append({"l": land, "p": detect_product(it["h"]), "o": it["h"], "s": it["s"],
+                           "d": it["dt"].strftime("%d.%m."), "g": it["host"], "u": it["u"]})
 
     raw.sort(key=lambda x: x["ts"], reverse=True)
     raw = raw[:CAP_RAW]
@@ -629,9 +630,9 @@ def collect_news(fetch, now, cfg, review):
 # ============================================================================
 # 7. PREISE
 # ============================================================================
-def add_point(series, name, unit, dec, day_iso, value, manual=False):
+def add_point(series, name, unit, dec, day_iso, value, manual=False, src=""):
     ser = series.setdefault(name, {"unit": unit, "dec": dec, "points": []})
-    ser["unit"], ser["dec"], ser["manual"] = unit, dec, manual
+    ser["unit"], ser["dec"], ser["manual"], ser["src"] = unit, dec, manual, src
     pts = [p for p in ser["points"] if p[0] != day_iso]
     pts.append([day_iso, round(float(value), 4)])
     pts.sort(key=lambda p: p[0])
@@ -665,12 +666,13 @@ def build_kpi(name, ser, day_iso):
         vals = [vals[round(i * (len(vals) - 1) / 11)] for i in range(12)]
     elif len(vals) == 1:
         vals = [vals[0], vals[0]]
-    unit = ser.get("unit", "")
     age = (date.fromisoformat(day_iso) - last_d).days
-    if age > (STALE_MANUAL_DAYS if ser.get("manual") else STALE_AUTO_DAYS):
-        unit += f" · Stand {last_d:%d.%m.}"   # alter Wert wird nicht als aktuell ausgegeben
-    return {"name": name, "unit": unit, "val": fmt_de(last_v, dec), "w": w, "m": m,
-            "wu": wu, "mu": mu, "s": vals}
+    stale = age > (STALE_MANUAL_DAYS if ser.get("manual") else STALE_AUTO_DAYS)
+    return {"name": name, "unit": ser.get("unit", ""), "val": fmt_de(last_v, dec), "w": w, "m": m,
+            "wu": wu, "mu": mu, "s": vals,
+            "asof": last_d.isoformat(), "since": pts[0][0].isoformat(), "n": len(pts),
+            "src": "manuell gepflegt" if ser.get("manual") else ser.get("src", ""),
+            "stale": stale}
 
 
 # ============================================================================
@@ -728,7 +730,7 @@ def run(now=None, force=False, root=ROOT, fetch=http_get, dry_run=False):
             log("Warnung: In der Diesel-API wurde kein Dieselpreis gefunden.")
             review.notes.append("Diesel-API: kein Preis gefunden (Aufbau geändert?)")
         else:
-            add_point(series, "Diesel", "€/l", 2, today, diesel)
+            add_point(series, "Diesel", "€/l", 2, today, diesel, src="benzinpreis-aktuell.de")
             got_price = True
             log(f"Diesel: {diesel:.3f} €/l")
     except Exception as e:
