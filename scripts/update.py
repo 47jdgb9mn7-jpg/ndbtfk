@@ -31,9 +31,9 @@ BERLIN = ZoneInfo("Europe/Berlin")
 ROOT = Path(__file__).resolve().parent.parent
 
 KEEP_DAYS = 4        # so viele Tagesstände bleiben gespeichert
-MAX_AGE_DAYS = 4     # Rohstoffe und Branche: nur Meldungen der letzten 4 Tage
-MAX_AGE_LEH = 7      # LEH-Nischenthemen (Ketchup, Mayo) sind selten: 7 Tage
-MAX_AGE_EU = 7       # Auslandsmeldungen sind seltener: 7 Tage
+MAX_AGE_DAYS = 6     # nur Meldungen der letzten 6 Tage
+MAX_AGE_LEH = 6      # gilt auch für Ketchup, Mayo und Saucen
+MAX_AGE_EU = 6       # Europa ebenfalls 6 Tage
 PER_QUERY = 4        # Treffer pro Suche (nach der Prüfung)
 CAP_LEH = 10         # je Kategorie im LEH-Bereich
 CAP_RAW = 15
