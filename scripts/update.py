@@ -35,10 +35,10 @@ MAX_AGE_DAYS = 6     # nur Meldungen der letzten 6 Tage
 MAX_AGE_LEH = 6      # gilt auch für Ketchup, Mayo und Saucen
 MAX_AGE_EU = 6       # Europa ebenfalls 6 Tage
 PER_QUERY = 4        # Treffer pro Suche (nach der Prüfung)
-CAP_LEH = 10         # je Kategorie im LEH-Bereich
+CAP_LEH = 20         # je Kategorie im LEH-Bereich
 CAP_RAW = 15
 CAP_BRAN = 10
-CAP_EU_PER_COUNTRY = 2
+CAP_EU_PER_COUNTRY = 5
 HIST_MAX = 400       # so viele Preispunkte bleiben im Verlauf
 REVIEW_REJECT_LINES = 60
 
