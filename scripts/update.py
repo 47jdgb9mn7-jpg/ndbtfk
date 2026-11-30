@@ -40,7 +40,7 @@ CAP_RAW = 15
 CAP_BRAN = 10
 CAP_EU_PER_COUNTRY = 5
 HIST_MAX = 400       # so viele Preispunkte bleiben im Verlauf
-REVIEW_REJECT_LINES = 60
+REVIEW_REJECT_LINES = 150
 
 UA = "Mozilla/5.0 (compatible; NDBTFK-Dashboard/1.0)"
 DIESEL_URL = "https://www.benzinpreis-aktuell.de/api.v2.php?data=nationwide"
@@ -72,7 +72,7 @@ DIESEL = r"diesel|kraftstoff|spritpreis|tankstelle|benzin"
 BRANCHE = (r"lebensmittel|einzelhandel|supermarkt|discounter|handel|verpackung|ppwr|inflation|"
            r"verbraucherpreis|edeka|rewe|aldi|lidl|kaufland|schwarz-gruppe|nahrungsmittel")
 EU_PRODUKT = (r"ketchup|kétchup|mayo|maionese|mayonesa|majonez|mayonaise|sauce|saus|salsa|\bsos\b|"
-              r"condiment|dressing|pesto|pasta|hot sauce|sriracha|chili")
+              r"condiment|dressing|pesto|pasta|hot sauce|sriracha|chili|sosy|salse|salsas|sauces|salad")
 
 # --- Suchen: (Tag, Suchbegriff, Pflichtwörter) ---
 # Überschriften mit diesen Wörtern werden bei Diesel aussortiert (Regionales, Ausland)
@@ -91,7 +91,7 @@ RAW_QUERIES = [
 
 # Gezielte Suchen direkt auf zugelassenen Fachmedien (Google-News-Operator "site:")
 SITE_TRADE = ["lebensmittelzeitung.net", "lebensmittelpraxis.de", "supermarktinside.de",
-              "horizont.net", "absatzwirtschaft.de", "handelsblatt.com"]
+              "horizont.net", "absatzwirtschaft.de"]
 SITE_TERMS = "Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR \"Hot Sauce\" OR Feinkost OR Dressing OR Dip"
 BRANDS = ["Kraft Heinz", "Heinz", "Hellmann", "Develey", "Thomy", "Zeisner", "Unilever", "Estrella",
           "Knorr", "Kühne", "Oetker", "Barilla", "Maggi", "Tabasco", "Sriracha", "Mutti", "Bertolli"]
@@ -134,12 +134,30 @@ BRAN_QUERIES = [
 ]
 # (Land, hl, gl, ceid, Suchbegriff in Landessprache)
 EU_QUERIES = [
-    ("Frankreich", "fr", "FR", "FR:fr", "ketchup mayonnaise grande distribution"),
-    ("Niederlande", "nl", "NL", "NL:nl", "ketchup mayonaise supermarkt"),
-    ("Italien", "it", "IT", "IT:it", "ketchup maionese supermercati"),
-    ("Spanien", "es", "ES", "ES:es", "kétchup mayonesa supermercados"),
-    ("Polen", "pl", "PL", "PL:pl", "ketchup majonez sieci handlowe"),
-    ("Großbritannien", "en-GB", "GB", "GB:en", "ketchup mayonnaise supermarket"),
+    # Frankreich
+    ("Frankreich", "fr", "FR", "FR:fr", "ketchup OR mayonnaise OR sauce grande distribution"),
+    ("Frankreich", "fr", "FR", "FR:fr", "ketchup OR mayonnaise"),
+    ("Frankreich", "fr", "FR", "FR:fr", "site:lsa-conso.fr ketchup OR mayonnaise OR sauce"),
+    # Niederlande
+    ("Niederlande", "nl", "NL", "NL:nl", "ketchup OR mayonaise OR saus supermarkt"),
+    ("Niederlande", "nl", "NL", "NL:nl", "ketchup OR mayonaise"),
+    ("Niederlande", "nl", "NL", "NL:nl", "site:distrifood.nl ketchup OR mayonaise OR saus"),
+    # Italien
+    ("Italien", "it", "IT", "IT:it", "ketchup OR maionese OR salsa supermercati"),
+    ("Italien", "it", "IT", "IT:it", "ketchup OR maionese"),
+    ("Italien", "it", "IT", "IT:it", "site:ilfattoalimentare.it ketchup OR maionese OR salse"),
+    # Spanien
+    ("Spanien", "es", "ES", "ES:es", "kétchup OR mayonesa OR salsa supermercados"),
+    ("Spanien", "es", "ES", "ES:es", "kétchup OR mayonesa"),
+    ("Spanien", "es", "ES", "ES:es", "site:alimarket.es kétchup OR mayonesa OR salsas"),
+    # Polen
+    ("Polen", "pl", "PL", "PL:pl", "ketchup OR majonez OR sos sieci handlowe"),
+    ("Polen", "pl", "PL", "PL:pl", "ketchup OR majonez"),
+    ("Polen", "pl", "PL", "PL:pl", "site:portalspozywczy.pl ketchup OR majonez OR sosy"),
+    # Großbritannien
+    ("Großbritannien", "en-GB", "GB", "GB:en", "ketchup OR mayonnaise OR sauce supermarket"),
+    ("Großbritannien", "en-GB", "GB", "GB:en", "ketchup OR mayonnaise"),
+    ("Großbritannien", "en-GB", "GB", "GB:en", "site:thegrocer.co.uk ketchup OR mayonnaise OR sauce"),
 ]
 
 PRICE_RE = re.compile(r"(\d{1,2}[,.]\d{2})\s?(?:€|Euro)")
@@ -447,11 +465,11 @@ def collect_news(fetch, now, cfg, review):
     bran.sort(key=lambda x: x["ts"], reverse=True)
     bran = bran[:CAP_BRAN]
 
+    eu_count = {}
     for land, hl, gl, ceid, query in EU_QUERIES:
-        n = 0
         allowed = cfg["eu"].get(land, [])
         for it in run_query(query, allowed, EU_PRODUKT, hl, gl, ceid, MAX_AGE_EU, de_section=False):
-            if n >= CAP_EU_PER_COUNTRY:
+            if eu_count.get(land, 0) >= CAP_EU_PER_COUNTRY:
                 break
             if fresh(it):
                 eu.append({
@@ -461,7 +479,7 @@ def collect_news(fetch, now, cfg, review):
                     "u": it["u"],
                     "t": "–",
                 })
-                n += 1
+                eu_count[land] = eu_count.get(land, 0) + 1
 
     total = len(raw) + len(leh) + len(bran) + len(eu)
     return raw, leh, bran, eu, total, errors
