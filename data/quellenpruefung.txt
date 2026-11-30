@@ -1,7 +1,7 @@
-Quellenprüfung vom 01.12.2026 00:19 Uhr
+Quellenprüfung vom 01.12.2026 00:33 Uhr
 
-Angenommen: 46 Meldungen von 12 Quellen
-  horizont.net: 14
+Angenommen: 46 Meldungen von 11 Quellen
+  horizont.net: 15
   lebensmittelzeitung.net: 10
   lebensmittelpraxis.de: 9
   portalspozywczy.pl: 3
@@ -10,16 +10,15 @@ Angenommen: 46 Meldungen von 12 Quellen
   topagrar.com: 1
   stern.de: 1
   swr.de: 1
-  zeit.de: 1
   sueddeutsche.de: 1
   wiadomoscihandlowe.pl: 1
 
-Abgelehnt: 679 Meldungen
+Abgelehnt: 664 Meldungen
 Nach Grund und Quelle:
-  [Thema passt nicht] lebensmittelpraxis.de: 128
+  [Thema passt nicht] lebensmittelpraxis.de: 121
   [Thema passt nicht] portalspozywczy.pl: 101
-  [Thema passt nicht] lebensmittelzeitung.net: 77
-  [Thema passt nicht] horizont.net: 50
+  [Thema passt nicht] lebensmittelzeitung.net: 83
+  [Thema passt nicht] horizont.net: 46
   [Quelle nicht zugelassen] vietnam.vn: 18
   [Thema passt nicht] thegrocer.co.uk: 7
   [Thema passt nicht] distrifood.nl: 6
@@ -29,6 +28,7 @@ Nach Grund und Quelle:
   [Quelle nicht zugelassen] aktiencheck.de: 5
   [Quelle nicht zugelassen] packaging-journal.de: 5
   [Quelle nicht zugelassen] italpassion.fr: 5
+  [Quelle nicht zugelassen] facebook.com: 5
   [Dublette] lebensmittelpraxis.de: 4
   [Thema passt nicht] lsa-conso.fr: 4
   [Quelle nicht zugelassen] hbvl.be: 4
@@ -42,22 +42,21 @@ Nach Grund und Quelle:
   [Quelle nicht zugelassen] ad-hoc-news.de: 2
   [Quelle nicht zugelassen] de.marketscreener.com: 2
   [Quelle nicht zugelassen] euwid-verpackung.de: 2
-  [Quelle nicht zugelassen] topsante.com: 2
   [Quelle nicht zugelassen] nordpresse.be: 2
-  [Thema passt nicht] ouest-france.fr: 2
-  [Quelle nicht zugelassen] marmiton.org: 2
   [Quelle nicht zugelassen] rts.ch: 2
   [Quelle nicht zugelassen] rabobank.nl: 2
   [Quelle nicht zugelassen] consumentenbond.nl: 2
   [Quelle nicht zugelassen] twaslnews1.twaslnews.com: 2
-  [Quelle nicht zugelassen] montecaserosonline.com: 2
+  [Quelle nicht zugelassen] radiosudamericana.com: 2
   [Quelle nicht zugelassen] 65ymas.com: 2
-  [Quelle nicht zugelassen] elobservador.com.uy: 2
   [Quelle nicht zugelassen] mercadonegro.pe: 2
-  [Quelle nicht zugelassen] primicia.com.ve: 2
-  [Quelle nicht zugelassen] cadenaser.com: 2
+  [Quelle nicht zugelassen] clarin.com: 2
+  [Quelle nicht zugelassen] odzywianie.wprost.pl: 2
+  [Quelle nicht zugelassen] superbiz.se.pl: 2
+  [Quelle nicht zugelassen] ppe.pl: 2
+  [Quelle nicht zugelassen] spottedalert.pl: 2
 
-Suchen ohne Treffer (28):
+Suchen ohne Treffer (29):
   Rapsölpreis Raps Matif Ernte
   Speiseöl Rapsöl Preise Handel
   Eiermarkt Eier Erzeuger Preise
@@ -86,6 +85,7 @@ Suchen ohne Treffer (28):
   site:lebensmittelzeitung.net Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
   site:supermarktinside.de Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
   site:absatzwirtschaft.de Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
+  ketchup OR mayonnaise OR sauce grande distribution
 
 Beispiele abgelehnt (Grund | Quelle | Überschrift | Suche):
   Quelle nicht zugelassen | commodity-board.com | Raps-Preis Paris FOB, 30 Nov 2026: EUR 0.55/kg FOB | Rapsöl Preis
@@ -102,19 +102,22 @@ Beispiele abgelehnt (Grund | Quelle | Überschrift | Suche):
   Quelle nicht zugelassen | infranken.de | Früher Spar-Sprit, heute Teuer-Treibstoff: Was beim Dieselpreis schiefläuft | Dieselpreis
   Quelle nicht zugelassen | nachrichten.jetzt | Diesel könnte nach Kürzung der Spritpreisbremse über 2 Euro steigen | Dieselpreis
   Quelle nicht zugelassen | slobodenpecat.mk | Dieselpreis sinkt um einen Denar, Benzinpreis bleibt gleich – Free Press | Dieselpreis
+  Quelle nicht zugelassen | merkur.de | „Blut, Schweiß und Tränen“: Busse fahren trotz Finanzkrise weiter | Dieselpreis
   Quelle nicht zugelassen | mainpost.de | Live-Übersicht: So viel kosten Benzin und Diesel aktuell im Landkreis Würzburg | Dieselpreis
   Quelle nicht zugelassen | vietnam.vn | Wie oft werden die Benzin- und Dieselpreise im Inland bis November 2026 sinken? Sind sie i | Dieselpreis
   Quelle nicht zugelassen | vietnam.vn | Benzin- und Dieselpreise heute, 29. November: Weltweit gab es eine Woche mit uneinheitlich | Dieselpreis
   Quelle nicht zugelassen | netz-trends.de | Dieselpreise: Polen liegt 50 Cent unter Deutschland | Dieselpreis
   Quelle nicht zugelassen | augsburger-allgemeine.de | Live-Übersicht: So viel kosten Benzin und Diesel aktuell in unserer Region | Dieselpreis
+  Quelle nicht zugelassen | vietnam.vn | Kraftstoffpreise heute, 27. November 2026: Die Weltölpreise steigen, die Inlandspreise sin | Dieselpreis
   Quelle nicht zugelassen | vietnam.vn | Die Benzinpreise sinken weiter, E10RON95 kostet jetzt 19.056 VND/Liter. | Dieselpreis
   Quelle nicht zugelassen | vietnam.vn | Ab heute Nachmittag (26. November) werden die inländischen Kraftstoffpreise weiter sinken, | Dieselpreis
   Quelle nicht zugelassen | vietnam.vn | Die Benzin- und Dieselpreise sind heute (26. November) zum sechsten Mal in Folge gesunken. | Dieselpreis
   Dublette | adac.de | Spritpreisdeckel ab 2027: Das müssen Autofahrende jetzt wissen | Dieselpreis Deutschland ADAC
-  Quelle nicht zugelassen | mmnews.de | Dieselpreis fällt stärker als Benzinpreis | Dieselpreis Deutschland ADAC
+  Quelle nicht zugelassen | teltarif.de | Spritpreise purzeln: Doch Autofahrern droht ein teurer Januar | Dieselpreis Deutschland ADAC
   Quelle nicht zugelassen | tixio.de | News, Wirtschaft: Dieselpreis fällt stärker als Benzinpreis | Dieselpreis Deutschland ADAC
   Quelle nicht zugelassen | presse-augsburg.de | Dieselpreis fällt stärker als Benzinpreis laut ADAC | Dieselpreis Deutschland ADAC
   Quelle nicht zugelassen | ad-hoc-news.de | Dieselpreis fällt um 9,6 Cent auf 2,085 Euro je Liter | Dieselpreis Deutschland ADAC
+  Quelle nicht zugelassen | autokiste.de | Kraftstoffpreise in Deutschland | Dieselpreis Deutschland ADAC
   Quelle nicht zugelassen | indexbox.io | Prognose für Hot-Sauce-Pulver bis 2035: Nachfrage zieht dank Snack-Würzung und Clean-Label | Lebensmittelhandel Saucen Preise Hersteller
   Quelle nicht zugelassen | indexbox.io | Prognose für Hot-Sauce-Pulver bis 2035: Nachfrage zieht dank Snack-Würzung und Clean-Label | Hot Sauce Chili Sauce Neuheit
   Quelle nicht zugelassen | aktiencheck.de | Kraft Heinz Aktie: Nasdaq100 Verlierer mit 4,3 Prozent Minus – wenn Ketchup plötzlich kein | Heinz Ketchup
@@ -232,11 +235,8 @@ Beispiele abgelehnt (Grund | Quelle | Überschrift | Suche):
   Thema passt nicht | horizont.net | 10 positive Signale aus Marketing und Medien, die Mut machen | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
   Thema passt nicht | horizont.net | Thema: Snickers - Nachrichten und Informationen im Überblick | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
   Thema passt nicht | lebensmittelpraxis.de | Anuga 2027 verzeichnet bisher mehr Frühbuchungen als die Vorgängermesse | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
-  Thema passt nicht | horizont.net | Thema: Butter - Nachrichten und Informationen im Überblick | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
   Thema passt nicht | lebensmittelpraxis.de | Grundnahrungsmittel günstiger - Discounter senken Butterpreis unter einen Euro | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
   Thema passt nicht | horizont.net | Thema: Lukas Kircher - Nachrichten und Informationen im Überblick | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
   Thema passt nicht | lebensmittelpraxis.de | Statistik für Oktober - Umsätze im Lebensmitteleinzelhandel weiter im Sinkflug | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Edeka
-  Thema passt nicht | lebensmittelpraxis.de | Neue Studie - Stimmung im Mittelstand verbessert sich | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Edeka
-  Thema passt nicht | lebensmittelpraxis.de | Lieferdienste - Neue Studie unterstreicht Mehrwert der Plattformarbeit | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Edeka
 
 Gute Quelle abgelehnt? Dann ihre Domain in sources.json eintragen.
