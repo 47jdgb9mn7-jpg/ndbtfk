@@ -1,38 +1,43 @@
-Quellenprüfung vom 01.12.2026 00:09 Uhr
+Quellenprüfung vom 01.12.2026 00:19 Uhr
 
-Angenommen: 54 Meldungen von 11 Quellen
-  horizont.net: 15
-  lebensmittelpraxis.de: 13
-  lebensmittelzeitung.net: 12
-  adac.de: 3
+Angenommen: 46 Meldungen von 12 Quellen
+  horizont.net: 14
+  lebensmittelzeitung.net: 10
+  lebensmittelpraxis.de: 9
   portalspozywczy.pl: 3
   agrarheute.com: 2
-  wiadomoscihandlowe.pl: 2
+  adac.de: 2
   topagrar.com: 1
   stern.de: 1
   swr.de: 1
+  zeit.de: 1
   sueddeutsche.de: 1
+  wiadomoscihandlowe.pl: 1
 
-Abgelehnt: 660 Meldungen
+Abgelehnt: 679 Meldungen
 Nach Grund und Quelle:
-  [Thema passt nicht] lebensmittelpraxis.de: 118
-  [Thema passt nicht] portalspozywczy.pl: 99
-  [Thema passt nicht] lebensmittelzeitung.net: 84
-  [Thema passt nicht] horizont.net: 46
-  [Quelle nicht zugelassen] vietnam.vn: 23
+  [Thema passt nicht] lebensmittelpraxis.de: 128
+  [Thema passt nicht] portalspozywczy.pl: 101
+  [Thema passt nicht] lebensmittelzeitung.net: 77
+  [Thema passt nicht] horizont.net: 50
+  [Quelle nicht zugelassen] vietnam.vn: 18
   [Thema passt nicht] thegrocer.co.uk: 7
   [Thema passt nicht] distrifood.nl: 6
+  [Quelle nicht zugelassen] spottedstarachowice.pl: 6
   [Quelle nicht zugelassen] commodity-board.com: 5
   [Quelle nicht zugelassen] indexbox.io: 5
   [Quelle nicht zugelassen] aktiencheck.de: 5
   [Quelle nicht zugelassen] packaging-journal.de: 5
   [Quelle nicht zugelassen] italpassion.fr: 5
-  [Quelle nicht zugelassen] spottedstarachowice.pl: 5
+  [Dublette] lebensmittelpraxis.de: 4
   [Thema passt nicht] lsa-conso.fr: 4
   [Quelle nicht zugelassen] hbvl.be: 4
   [Quelle nicht zugelassen] simplyrecipes.com: 4
+  [Dublette] lebensmittelzeitung.net: 3
   [Quelle nicht zugelassen] tv2000.it: 3
   [Thema passt nicht] ilfattoalimentare.it: 3
+  [Quelle nicht zugelassen] pilot.wp.pl: 3
+  [Quelle nicht zugelassen] boop.pl: 3
   [Quelle nicht zugelassen] echodnia.eu: 3
   [Quelle nicht zugelassen] ad-hoc-news.de: 2
   [Quelle nicht zugelassen] de.marketscreener.com: 2
@@ -47,16 +52,42 @@ Nach Grund und Quelle:
   [Quelle nicht zugelassen] twaslnews1.twaslnews.com: 2
   [Quelle nicht zugelassen] montecaserosonline.com: 2
   [Quelle nicht zugelassen] 65ymas.com: 2
+  [Quelle nicht zugelassen] elobservador.com.uy: 2
   [Quelle nicht zugelassen] mercadonegro.pe: 2
   [Quelle nicht zugelassen] primicia.com.ve: 2
   [Quelle nicht zugelassen] cadenaser.com: 2
-  [Quelle nicht zugelassen] clarin.com: 2
-  [Quelle nicht zugelassen] odzywianie.wprost.pl: 2
-  [Quelle nicht zugelassen] pilot.wp.pl: 2
-  [Quelle nicht zugelassen] superbiz.se.pl: 2
-  [Quelle nicht zugelassen] spottedalert.pl: 2
 
-Beispiele (Grund | Quelle | Überschrift | Suche):
+Suchen ohne Treffer (28):
+  Rapsölpreis Raps Matif Ernte
+  Speiseöl Rapsöl Preise Handel
+  Eiermarkt Eier Erzeuger Preise
+  Ketchup Mayonnaise Saucen Lebensmittelhandel
+  Handel Auslistung Listung Saucen Feinkost
+  Eigenmarke Ketchup Mayonnaise Discounter
+  Pastasauce Tomatensauce Handel Preise
+  Hot Sauce Chilisauce Sriracha Handel
+  Ketchup Neuheit
+  Mayonnaise Neuheit
+  Grillsauce Neuheit
+  Pastasauce Pesto Neuheit
+  neue Sauce Dip Dressing Launch Handel
+  Hellmann's Mayonnaise
+  Develey Ketchup Senf
+  Thomy Mayonnaise
+  Zeisner Ketchup
+  Barilla Pastasauce
+  Maggi Fix Knorr Sauce
+  Tabasco Sriracha Hot Sauce
+  Ketchup Angebot Prospekt
+  Mayonnaise Angebot Prospekt
+  Grillsauce Angebot Prospekt
+  Pastasauce Angebot Prospekt
+  Hot Sauce Angebot Prospekt
+  site:lebensmittelzeitung.net Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
+  site:supermarktinside.de Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
+  site:absatzwirtschaft.de Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
+
+Beispiele abgelehnt (Grund | Quelle | Überschrift | Suche):
   Quelle nicht zugelassen | commodity-board.com | Raps-Preis Paris FOB, 30 Nov 2026: EUR 0.55/kg FOB | Rapsöl Preis
   Quelle nicht zugelassen | commodity-board.com | Sojabohnenpreis Indien, 30 Nov 2026: EUR 0.85/kg FOB | Rapsöl Preis
   Thema passt nicht | br.de | Wie sinnvoll sind Airfryer -Öle?: Mehr Knusprigkeit durch Sprühöl? Oder ist das Abzocke? | | Rapsöl Preis
@@ -70,25 +101,16 @@ Beispiele (Grund | Quelle | Überschrift | Suche):
   Quelle nicht zugelassen | derwesten.de | US-Amerikaner sieht Eier bei Edeka – er kann darüber nur laut lachen | Eier Vogelgrippe Preise
   Quelle nicht zugelassen | infranken.de | Früher Spar-Sprit, heute Teuer-Treibstoff: Was beim Dieselpreis schiefläuft | Dieselpreis
   Quelle nicht zugelassen | nachrichten.jetzt | Diesel könnte nach Kürzung der Spritpreisbremse über 2 Euro steigen | Dieselpreis
-  Quelle nicht zugelassen | autobild.de | "Mittelfristig wird HVO100 günstiger als herkömmlicher Diesel" | Dieselpreis
   Quelle nicht zugelassen | slobodenpecat.mk | Dieselpreis sinkt um einen Denar, Benzinpreis bleibt gleich – Free Press | Dieselpreis
-  Quelle nicht zugelassen | kleinezeitung.at | So günstig wie lange nicht mehr: Slowenien senkt Spritpreise | Dieselpreis
-  Quelle nicht zugelassen | vietnam.vn | Trotz stetig sinkender Treibstoffpreise haben viele Transportunternehmen ihre Fahrpreise n | Dieselpreis
-  Quelle nicht zugelassen | merkur.de | „Blut, Schweiß und Tränen“: Busse fahren trotz Finanzkrise weiter | Dieselpreis
   Quelle nicht zugelassen | mainpost.de | Live-Übersicht: So viel kosten Benzin und Diesel aktuell im Landkreis Würzburg | Dieselpreis
-  Quelle nicht zugelassen | vietnam.vn | Angesichts sinkender Treibstoffpreise passen Transport- und Lieferunternehmen ihre Tarife  | Dieselpreis
   Quelle nicht zugelassen | vietnam.vn | Wie oft werden die Benzin- und Dieselpreise im Inland bis November 2026 sinken? Sind sie i | Dieselpreis
   Quelle nicht zugelassen | vietnam.vn | Benzin- und Dieselpreise heute, 29. November: Weltweit gab es eine Woche mit uneinheitlich | Dieselpreis
-  Quelle nicht zugelassen | swp.de | Landwirtin aus dem Ostalbkreis: Drei Kinder, 300 Schweine und Hühner – wie eine junge Bäue | Dieselpreis
   Quelle nicht zugelassen | netz-trends.de | Dieselpreise: Polen liegt 50 Cent unter Deutschland | Dieselpreis
   Quelle nicht zugelassen | augsburger-allgemeine.de | Live-Übersicht: So viel kosten Benzin und Diesel aktuell in unserer Region | Dieselpreis
-  Quelle nicht zugelassen | grenzecho.net | Diesel wird in Belgien wieder teurer | Dieselpreis
-  Quelle nicht zugelassen | vietnam.vn | Die Benzinpreise sind in knapp einem Monat um mehr als 7.600 VND/Liter gesunken. | Dieselpreis
-  Quelle nicht zugelassen | vietnam.vn | Kraftstoffpreise heute, 27. November 2026: Die Weltölpreise steigen, die Inlandspreise sin | Dieselpreis
-  Quelle nicht zugelassen | zdfheute.de | So hoch sind die Spritpreise aktuell: Live-Grafiken zeigen, wie teuer Benzin und Diesel si | Dieselpreis
   Quelle nicht zugelassen | vietnam.vn | Die Benzinpreise sinken weiter, E10RON95 kostet jetzt 19.056 VND/Liter. | Dieselpreis
   Quelle nicht zugelassen | vietnam.vn | Ab heute Nachmittag (26. November) werden die inländischen Kraftstoffpreise weiter sinken, | Dieselpreis
   Quelle nicht zugelassen | vietnam.vn | Die Benzin- und Dieselpreise sind heute (26. November) zum sechsten Mal in Folge gesunken. | Dieselpreis
+  Dublette | adac.de | Spritpreisdeckel ab 2027: Das müssen Autofahrende jetzt wissen | Dieselpreis Deutschland ADAC
   Quelle nicht zugelassen | mmnews.de | Dieselpreis fällt stärker als Benzinpreis | Dieselpreis Deutschland ADAC
   Quelle nicht zugelassen | tixio.de | News, Wirtschaft: Dieselpreis fällt stärker als Benzinpreis | Dieselpreis Deutschland ADAC
   Quelle nicht zugelassen | presse-augsburg.de | Dieselpreis fällt stärker als Benzinpreis laut ADAC | Dieselpreis Deutschland ADAC
@@ -110,16 +132,28 @@ Beispiele (Grund | Quelle | Überschrift | Suche):
   Quelle nicht zugelassen | de.marketscreener.com | Nomad Foods Limited Aktie (A112D1) - Kurs NYSE | Kraft Heinz Deutschland
   Quelle nicht zugelassen | aktiencheck.de | Unilever-Aktie ist AEX Verlierer: Minus 0,8 Prozent auf 60,05 Euro – Defensive im Rückwärt | Unilever Knorr Hellmann's Deutschland
   Thema passt nicht | lebensmittelpraxis.de | Produkte des Jahres 2027: Deutschlands beliebteste Lebensmittel | site:lebensmittelpraxis.de Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
+  Dublette | lebensmittelpraxis.de | Beliebteste Suppen und Saucen | site:lebensmittelpraxis.de Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
+  Dublette | lebensmittelpraxis.de | Beliebteste Suppen und Saucen | site:lebensmittelpraxis.de Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
+  Dublette | lebensmittelpraxis.de | Beliebteste Suppen und Saucen | site:lebensmittelpraxis.de Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
+  Thema passt nicht | lebensmittelpraxis.de | Beliebteste Tiefkühlkost | site:lebensmittelpraxis.de Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
+  Thema passt nicht | lebensmittelpraxis.de | Beliebteste Molkereiprodukte | site:lebensmittelpraxis.de Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
   Thema passt nicht | lebensmittelzeitung.net | Kaffee: Lavazza holt in Deutschland auf | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Aldi Süd
   Thema passt nicht | lebensmittelzeitung.net | Verbandsware: Lidl baut Bioland-Sortiment aus | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Aldi Süd
   Thema passt nicht | horizont.net | Alle Beiträge von Margaux Adam | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Aldi Süd
   Thema passt nicht | lebensmittelzeitung.net | SG-Kongress : Im Schulterschluss das Süßwarengeschäft stärken | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Aldi Süd
   Thema passt nicht | lebensmittelpraxis.de | Europäische Union - Handels-Chefs wehren sich gegen UTP-Verschärfung | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Aldi Süd
+  Dublette | lebensmittelzeitung.net | Expansion: So nutzt Aldi in Warschau das Kompakt-Format | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Aldi Nord
   Thema passt nicht | lebensmittelzeitung.net | Kaffee: Lavazza holt in Deutschland auf | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Aldi Nord
+  Dublette | lebensmittelzeitung.net | Fleischkongress in Mainz: Aldi bleibt Haltungswechsel | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Aldi Nord
   Thema passt nicht | lebensmittelzeitung.net | Verbandsware: Lidl baut Bioland-Sortiment aus | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Aldi Nord
   Thema passt nicht | horizont.net | Alle Beiträge von Margaux Adam | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Aldi Nord
   Thema passt nicht | lebensmittelzeitung.net | SG-Kongress : Im Schulterschluss das Süßwarengeschäft stärken | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Aldi Nord
   Thema passt nicht | lebensmittelpraxis.de | Europäische Union - Handels-Chefs wehren sich gegen UTP-Verschärfung | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Aldi Nord
+  Dublette | lebensmittelzeitung.net | Tierwohl: Aldi Süd verbucht Erfolg mit höheren Haltungsformen | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Aldi Nord
+  Thema passt nicht | lebensmittelzeitung.net | Vergütung: Weihnachtsgeld nur für jeden Zweiten | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Aldi Nord
+  Thema passt nicht | horizont.net | Thema: Agenturwechsel - Nachrichten und Informationen im Überblick | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Aldi Nord
+  Thema passt nicht | lebensmittelzeitung.net | Nach Discounter-Vorstoß: Bauern kritisieren erneuten Preiskampf bei Butter | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Aldi Nord
+  Thema passt nicht | lebensmittelzeitung.net | Krisenresilienz: So ist der Handel für Stromausfälle gerüstet | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Aldi Nord
   Thema passt nicht | lebensmittelpraxis.de | Kampagnenstart Veganuary - Junge Erwachsene besonders offen für vegane Ernährung | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
   Thema passt nicht | lebensmittelzeitung.net | Brauereien : Veltins zeigt sich offen für weitere Zukäufe | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
   Thema passt nicht | lebensmittelpraxis.de | Getränkewirtschaft - Verbändebündnis warnt nach Zuckersteuer-Beschluss vor Jobverlusten | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
@@ -143,7 +177,6 @@ Beispiele (Grund | Quelle | Überschrift | Suche):
   Thema passt nicht | horizont.net | Thema: Deichmann - Nachrichten und Informationen im Überblick | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
   Thema passt nicht | lebensmittelzeitung.net | Lebensmittelhandel: Handel sucht nach besseren Promotions | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
   Thema passt nicht | lebensmittelzeitung.net | DIY-Geschäft: Baumärkte legen 2026 kaum zu | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
-  Thema passt nicht | lebensmittelzeitung.net | Nonfood: Handel baut auf hochkarätige Lizenzen | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
   Thema passt nicht | lebensmittelzeitung.net | SG-Kongress : Im Schulterschluss das Süßwarengeschäft stärken | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
   Thema passt nicht | lebensmittelzeitung.net | Digitalisierung: Seeberger plant mit KI | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
   Thema passt nicht | lebensmittelzeitung.net | Nach Krawallen: Hessen zahlt Hilfen an Frankfurter Geschäfte | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
@@ -199,13 +232,11 @@ Beispiele (Grund | Quelle | Überschrift | Suche):
   Thema passt nicht | horizont.net | 10 positive Signale aus Marketing und Medien, die Mut machen | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
   Thema passt nicht | horizont.net | Thema: Snickers - Nachrichten und Informationen im Überblick | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
   Thema passt nicht | lebensmittelpraxis.de | Anuga 2027 verzeichnet bisher mehr Frühbuchungen als die Vorgängermesse | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | horizont.net | Thema: Butter - Nachrichten und Informationen im Überblick | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
   Thema passt nicht | lebensmittelpraxis.de | Grundnahrungsmittel günstiger - Discounter senken Butterpreis unter einen Euro | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
   Thema passt nicht | horizont.net | Thema: Lukas Kircher - Nachrichten und Informationen im Überblick | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
   Thema passt nicht | lebensmittelpraxis.de | Statistik für Oktober - Umsätze im Lebensmitteleinzelhandel weiter im Sinkflug | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Edeka
   Thema passt nicht | lebensmittelpraxis.de | Neue Studie - Stimmung im Mittelstand verbessert sich | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Edeka
   Thema passt nicht | lebensmittelpraxis.de | Lieferdienste - Neue Studie unterstreicht Mehrwert der Plattformarbeit | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Edeka
-  Thema passt nicht | lebensmittelpraxis.de | Weihnachtsgeschäft - Warum Adventskalender mit Spielzeug und Kosmetik so schnell ausverkau | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Edeka
-  Thema passt nicht | lebensmittelpraxis.de | Deutscher Einzelhandel - Weihnachtsgeschäft 2026 startet schwach | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Edeka
-  Thema passt nicht | lebensmittelzeitung.net | Fleischersatz: Project Eaden eröffnet neues Werk | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Edeka
 
 Gute Quelle abgelehnt? Dann ihre Domain in sources.json eintragen.
