@@ -31,7 +31,8 @@ BERLIN = ZoneInfo("Europe/Berlin")
 ROOT = Path(__file__).resolve().parent.parent
 
 KEEP_DAYS = 4        # so viele Tagesstände bleiben gespeichert
-MAX_AGE_DAYS = 3     # nur Meldungen der letzten 3 Tage
+MAX_AGE_DAYS = 4     # Rohstoffe und Branche: nur Meldungen der letzten 4 Tage
+MAX_AGE_LEH = 7      # LEH-Nischenthemen (Ketchup, Mayo) sind selten: 7 Tage
 MAX_AGE_EU = 7       # Auslandsmeldungen sind seltener: 7 Tage
 PER_QUERY = 4        # Treffer pro Suche (nach der Prüfung)
 CAP_LEH = 10         # je Kategorie im LEH-Bereich
@@ -61,38 +62,70 @@ SHOPS = [
 ]
 
 # --- Themenprüfung: Eine Überschrift muss mindestens eines dieser Wörter enthalten ---
-SAUCE = r"ketchup|kétchup|mayo|majonäse|mayonnaise|sauce|soße|sosse|senf|dressing|feinkost|grill|würz|remoulade|curry"
+SAUCE = (r"ketchup|kétchup|mayo|majonäse|mayonnaise|sauce|soße|sosse|senf|dressing|dip\b|dips\b|feinkost|"
+         r"grillsauce|würzsauce|remoulade|curry|pesto|pasta|tomatensauce|tomatenmark|passata|sugo|bolognese|"
+         r"hot sauce|chili|chilisauce|sriracha|tabasco|sambal|salsa|barbecue|bbq|aioli|hummus|"
+         r"sojasauce|worcester|essig|marinade|fertigsauce|würzmittel|gewürz|condiment")
 RAPS = r"raps"
 EIER = r"\bei(er|erpreis)|flüssigei|eiprodukt|legehenn|geflügelpest|vogelgrippe"
 DIESEL = r"diesel|kraftstoff|spritpreis|tankstelle|benzin"
 BRANCHE = (r"lebensmittel|einzelhandel|supermarkt|discounter|handel|verpackung|ppwr|inflation|"
            r"verbraucherpreis|edeka|rewe|aldi|lidl|kaufland|schwarz-gruppe|nahrungsmittel")
 EU_PRODUKT = (r"ketchup|kétchup|mayo|maionese|mayonesa|majonez|mayonaise|sauce|saus|salsa|\bsos\b|"
-              r"condiment|dressing")
+              r"condiment|dressing|pesto|pasta|hot sauce|sriracha|chili")
 
 # --- Suchen: (Tag, Suchbegriff, Pflichtwörter) ---
+# Überschriften mit diesen Wörtern werden bei Diesel aussortiert (Regionales, Ausland)
+DIESEL_SKIP = (r"landkreis|in unserer region|in ihrer region|live-übersicht|slowenien|österreich|polen|"
+               r"vietnam|schweiz|luxemburg|tschechien|ungarn|kroatien|nordmazedonien")
 RAW_QUERIES = [
-    ("Rapsöl", "Rapsöl Preis", RAPS),
-    ("Rapsöl", "Raps Markt Preise", RAPS),
-    ("Eier", "Eierpreise", EIER),
-    ("Eier", "Eier Vogelgrippe Preise", EIER),
-    ("Diesel", "Dieselpreis", DIESEL),
+    ("Rapsöl", "Rapsöl Preis", RAPS, None),
+    ("Rapsöl", "Rapsölpreis Raps Matif Ernte", RAPS, None),
+    ("Rapsöl", "Speiseöl Rapsöl Preise Handel", RAPS, None),
+    ("Eier", "Eierpreise", EIER, None),
+    ("Eier", "Eier Vogelgrippe Preise", EIER, None),
+    ("Eier", "Eiermarkt Eier Erzeuger Preise", EIER, None),
+    ("Diesel", "Dieselpreis", DIESEL, DIESEL_SKIP),
+    ("Diesel", "Dieselpreis Deutschland ADAC", DIESEL, DIESEL_SKIP),
 ]
+
+# Gezielte Suchen direkt auf zugelassenen Fachmedien (Google-News-Operator "site:")
+SITE_TRADE = ["lebensmittelzeitung.net", "lebensmittelpraxis.de", "supermarktinside.de",
+              "horizont.net", "absatzwirtschaft.de", "handelsblatt.com"]
+SITE_TERMS = "Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR \"Hot Sauce\" OR Feinkost OR Dressing OR Dip"
+BRANDS = ["Kraft Heinz", "Heinz", "Hellmann", "Develey", "Thomy", "Zeisner", "Unilever", "Estrella",
+          "Knorr", "Kühne", "Oetker", "Barilla", "Maggi", "Tabasco", "Sriracha", "Mutti", "Bertolli"]
+NEW_RE = r"\bneu(e|er|es|heit|heiten)?\b|launch|lanciert|vorgestellt|neue sorte|erweitert sortiment"
+DEAL_RE = r"angebot|aktion|prospekt|rabatt|sonderpreis|günstig"
 # (Kategorie, Suchbegriff, Wettbewerber-Marke oder None, Pflichtwörter; None = Marke muss vorkommen)
 LEH_QUERIES = [
     ("Handel", "Ketchup Mayonnaise Saucen Lebensmittelhandel", None, SAUCE),
     ("Handel", "Handel Auslistung Listung Saucen Feinkost", None, SAUCE),
+    ("Handel", "Eigenmarke Ketchup Mayonnaise Discounter", None, SAUCE),
+    ("Handel", "Pastasauce Tomatensauce Handel Preise", None, SAUCE),
+    ("Handel", "Hot Sauce Chilisauce Sriracha Handel", None, SAUCE),
+    ("Handel", "Lebensmittelhandel Saucen Preise Hersteller", None, SAUCE),
     ("Innovation", "Ketchup Neuheit", None, SAUCE),
     ("Innovation", "Mayonnaise Neuheit", None, SAUCE),
     ("Innovation", "Grillsauce Neuheit", None, SAUCE),
+    ("Innovation", "Pastasauce Pesto Neuheit", None, SAUCE),
+    ("Innovation", "Hot Sauce Chili Sauce Neuheit", None, SAUCE),
+    ("Innovation", "neue Sauce Dip Dressing Launch Handel", None, SAUCE),
     ("Wettbewerber", "Heinz Ketchup", "Heinz", None),
     ("Wettbewerber", "Hellmann's Mayonnaise", "Hellmann's", None),
     ("Wettbewerber", "Develey Ketchup Senf", "Develey", None),
     ("Wettbewerber", "Thomy Mayonnaise", "Thomy", None),
     ("Wettbewerber", "Zeisner Ketchup", "Zeisner", None),
+    ("Wettbewerber", "Barilla Pastasauce", "Barilla", None),
+    ("Wettbewerber", "Maggi Fix Knorr Sauce", "Maggi|Knorr", None),
+    ("Wettbewerber", "Tabasco Sriracha Hot Sauce", "Tabasco|Sriracha", None),
+    ("Wettbewerber", "Kraft Heinz Deutschland", "Heinz", None),
+    ("Wettbewerber", "Unilever Knorr Hellmann's Deutschland", "Hellmann|Knorr", None),
     ("Aktionen", "Ketchup Angebot Prospekt", None, SAUCE),
     ("Aktionen", "Mayonnaise Angebot Prospekt", None, SAUCE),
     ("Aktionen", "Grillsauce Angebot Prospekt", None, SAUCE),
+    ("Aktionen", "Pastasauce Angebot Prospekt", None, SAUCE),
+    ("Aktionen", "Hot Sauce Angebot Prospekt", None, SAUCE),
 ]
 BRAN_QUERIES = [
     ("Lebensmitteleinzelhandel Branche Handel", BRANCHE),
@@ -315,7 +348,7 @@ def collect_news(fetch, now, cfg, review):
     allow_de = cfg["de"]
     any_de = bool(cfg.get("erlaube_alle_de_domains"))
 
-    def run_query(query, allowed, must, hl="de", gl="DE", ceid="DE:de", max_age=MAX_AGE_DAYS, de_section=True):
+    def run_query(query, allowed, must, hl="de", gl="DE", ceid="DE:de", max_age=MAX_AGE_DAYS, de_section=True, skip=None):
         """Sucht, prüft Quelle und Thema, liefert höchstens PER_QUERY geprüfte Treffer."""
         nonlocal errors
         try:
@@ -327,6 +360,7 @@ def collect_news(fetch, now, cfg, review):
             return []
         good = []
         must_re = re.compile(must, re.I) if must else None
+        skip_re = re.compile(skip, re.I) if skip else None
         for it in items:
             host = it["host"]
             allowed_host = domain_ok(host, allowed) or (de_section and any_de and host.endswith(".de"))
@@ -335,6 +369,9 @@ def collect_news(fetch, now, cfg, review):
                 continue
             if must_re and not must_re.search(it["h"]):
                 review.no("Thema passt nicht", host, it["h"], query)
+                continue
+            if skip_re and skip_re.search(it["h"]):
+                review.no("Thema ausgeschlossen", host, it["h"], query)
                 continue
             review.ok(host)
             good.append(it)
@@ -351,8 +388,8 @@ def collect_news(fetch, now, cfg, review):
 
     raw, leh, bran, eu = [], [], [], []
 
-    for tag, query, must in RAW_QUERIES:
-        for it in run_query(query, allow_de, must):
+    for tag, query, must, skip in RAW_QUERIES:
+        for it in run_query(query, allow_de, must, skip=skip):
             if fresh(it):
                 o = base_item(it)
                 o["t"] = tag
@@ -362,19 +399,37 @@ def collect_news(fetch, now, cfg, review):
 
     for kat, query, brand, must in LEH_QUERIES:
         if brand:
-            must = re.escape(brand.split("'")[0])
-        for it in run_query(query, allow_de, must):
+            must = "|".join(re.escape(b.split("'")[0]) for b in brand.split("|"))
+        for it in run_query(query, allow_de, must, max_age=MAX_AGE_LEH):
             if fresh(it):
                 o = base_item(it)
                 o["k"] = kat
                 o["r"] = detect_shop(it["h"])
                 o["t"] = detect_product(it["h"])
                 if brand:
-                    o["w"] = brand
+                    hit = next((b for b in brand.split("|") if b.split("'")[0].lower() in it["h"].lower()), brand)
+                    o["w"] = hit
                 if kat == "Aktionen":
                     m = PRICE_RE.search(it["h"])
                     if m:
                         o["x"] = m.group(1).replace(".", ",") + " €"
+                leh.append(o)
+    # Gezielte Suche auf den Fachmedien: Einordnung der Meldung nach Schlüsselwörtern
+    for dom in SITE_TRADE:
+        for it in run_query(f"site:{dom} {SITE_TERMS}", [dom], SAUCE, max_age=MAX_AGE_LEH):
+            if fresh(it):
+                o = base_item(it)
+                brand = next((b for b in BRANDS if b.lower() in it["h"].lower()), None)
+                if brand:
+                    o["k"], o["w"] = "Wettbewerber", brand
+                elif re.search(NEW_RE, it["h"], re.I):
+                    o["k"] = "Innovation"
+                elif re.search(DEAL_RE, it["h"], re.I):
+                    o["k"] = "Aktionen"
+                else:
+                    o["k"] = "Handel"
+                o["r"] = detect_shop(it["h"])
+                o["t"] = detect_product(it["h"])
                 leh.append(o)
     leh.sort(key=lambda x: x["ts"], reverse=True)
     counts = {}
