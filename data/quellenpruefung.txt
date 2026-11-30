@@ -1,0 +1,70 @@
+Quellenprüfung vom 30.11.2026 23:39 Uhr
+
+Angenommen: 8 Meldungen von 5 Quellen
+  agrarheute.com: 3
+  sueddeutsche.de: 2
+  topagrar.com: 1
+  adac.de: 1
+  zeit.de: 1
+
+Abgelehnt: 31 Meldungen
+Nach Grund und Quelle:
+  [Quelle nicht zugelassen] commodity-board.com: 4
+  [Quelle nicht zugelassen] vietnam.vn: 4
+  [Quelle nicht zugelassen] packaging-journal.de: 2
+  [Thema passt nicht] br.de: 1
+  [Quelle nicht zugelassen] derwesten.de: 1
+  [Quelle nicht zugelassen] infranken.de: 1
+  [Quelle nicht zugelassen] 5min.at: 1
+  [Quelle nicht zugelassen] nachrichten.jetzt: 1
+  [Quelle nicht zugelassen] autobild.de: 1
+  [Quelle nicht zugelassen] slobodenpecat.mk: 1
+  [Quelle nicht zugelassen] kleinezeitung.at: 1
+  [Quelle nicht zugelassen] merkur.de: 1
+  [Quelle nicht zugelassen] vorarlberg.orf.at: 1
+  [Quelle nicht zugelassen] mainpost.de: 1
+  [Quelle nicht zugelassen] swp.de: 1
+  [Quelle nicht zugelassen] netz-trends.de: 1
+  [Quelle nicht zugelassen] augsburger-allgemeine.de: 1
+  [Quelle nicht zugelassen] aktiencheck.de: 1
+  [Quelle nicht zugelassen] srf.ch: 1
+  [Quelle nicht zugelassen] unternehmen-heute.de: 1
+  [Quelle nicht zugelassen] ad-hoc-news.de: 1
+  [Quelle nicht zugelassen] allgaeuer-zeitung.de: 1
+  [Thema passt nicht] swr.de: 1
+  [Quelle nicht zugelassen] thespinoff.co.nz: 1
+
+Beispiele (Grund | Quelle | Überschrift | Suche):
+  Quelle nicht zugelassen | commodity-board.com | Raps-Preis Paris FOB, 30 Nov 2026: EUR 0.55/kg FOB | Rapsöl Preis
+  Quelle nicht zugelassen | commodity-board.com | Sojabohnenpreis Indien, 30 Nov 2026: EUR 0.85/kg FOB | Rapsöl Preis
+  Thema passt nicht | br.de | Wie sinnvoll sind Airfryer -Öle?: Mehr Knusprigkeit durch Sprühöl? Oder ist das Abzocke? | | Rapsöl Preis
+  Quelle nicht zugelassen | commodity-board.com | Raps-Preis Paris FOB, 30 Nov 2026: EUR 0.55/kg FOB | Raps Markt Preise
+  Quelle nicht zugelassen | commodity-board.com | Raps-Preis Paris, 30 Nov 2026: EUR 0.55/kg FOB | Raps Markt Preise
+  Quelle nicht zugelassen | vietnam.vn | Preise zu Beginn des Tages: Spezialpflaumen 150.000 VND/kg, duftende Kiefern für die Weihn | Eierpreise
+  Quelle nicht zugelassen | derwesten.de | US-Amerikaner sieht Eier bei Edeka – er kann darüber nur laut lachen | Eier Vogelgrippe Preise
+  Quelle nicht zugelassen | infranken.de | Früher Spar-Sprit, heute Teuer-Treibstoff: Was beim Dieselpreis schiefläuft | Dieselpreis
+  Quelle nicht zugelassen | 5min.at | Auslaufende Margen: Darum könnte Sprit wieder teurer werden | Dieselpreis
+  Quelle nicht zugelassen | nachrichten.jetzt | Diesel könnte nach Kürzung der Spritpreisbremse über 2 Euro steigen | Dieselpreis
+  Quelle nicht zugelassen | autobild.de | "Mittelfristig wird HVO100 günstiger als herkömmlicher Diesel" | Dieselpreis
+  Quelle nicht zugelassen | slobodenpecat.mk | Dieselpreis sinkt um einen Denar, Benzinpreis bleibt gleich – Free Press | Dieselpreis
+  Quelle nicht zugelassen | kleinezeitung.at | So günstig wie lange nicht mehr: Slowenien senkt Spritpreise | Dieselpreis
+  Quelle nicht zugelassen | merkur.de | „Blut, Schweiß und Tränen“: Busse fahren trotz Finanzkrise weiter | Dieselpreis
+  Quelle nicht zugelassen | vorarlberg.orf.at | Tanken wird ab Dienstag wieder teurer | Dieselpreis
+  Quelle nicht zugelassen | mainpost.de | Live-Übersicht: So viel kosten Benzin und Diesel aktuell im Landkreis Würzburg | Dieselpreis
+  Quelle nicht zugelassen | vietnam.vn | Angesichts sinkender Treibstoffpreise passen Transport- und Lieferunternehmen ihre Tarife  | Dieselpreis
+  Quelle nicht zugelassen | vietnam.vn | Wie oft werden die Benzin- und Dieselpreise im Inland bis November 2026 sinken? Sind sie i | Dieselpreis
+  Quelle nicht zugelassen | vietnam.vn | Benzin- und Dieselpreise heute, 29. November: Weltweit gab es eine Woche mit uneinheitlich | Dieselpreis
+  Quelle nicht zugelassen | swp.de | Landwirtin aus dem Ostalbkreis: Drei Kinder, 300 Schweine und Hühner – wie eine junge Bäue | Dieselpreis
+  Quelle nicht zugelassen | netz-trends.de | Dieselpreise: Polen liegt 50 Cent unter Deutschland | Dieselpreis
+  Quelle nicht zugelassen | augsburger-allgemeine.de | Live-Übersicht: So viel kosten Benzin und Diesel aktuell in unserer Region | Dieselpreis
+  Quelle nicht zugelassen | aktiencheck.de | Kraft Heinz Aktie: Nasdaq100 Verlierer mit 4,3 Prozent Minus – wenn Ketchup plötzlich kein | Heinz Ketchup
+  Quelle nicht zugelassen | srf.ch | Ketchup: Plädoyer für eine unterschätzte Sauce | Heinz Ketchup
+  Quelle nicht zugelassen | unternehmen-heute.de | ÜBERSICHT - Inflation im November weiter abgeschwächt - voraussichtlich 2,6 Prozent Preisa | Lebensmittelpreise Inflation Verbraucherpreise
+  Quelle nicht zugelassen | ad-hoc-news.de | Inflation sinkt im November auf 2,6 Prozent | Lebensmittelpreise Inflation Verbraucherpreise
+  Quelle nicht zugelassen | allgaeuer-zeitung.de | Verbraucherpreise: Inflationsrate sinkt im November auf 2,6 Prozent | Lebensmittelpreise Inflation Verbraucherpreise
+  Quelle nicht zugelassen | packaging-journal.de | Busch Group zeigt Vakuumtechnologie für die Lebensmittelverpackung | Verpackung PPWR Lebensmittel Hersteller
+  Quelle nicht zugelassen | packaging-journal.de | Mehrwegsystem für Takeaway: 65 Prozent Rücklaufquote in Finnland | Verpackung PPWR Lebensmittel Hersteller
+  Thema passt nicht | swr.de | EU-Verordnung zerstört Online-Händlern das Geschäft: Klimaschutz gewollt, Bürokratie bekom | Verpackung PPWR Lebensmittel Hersteller
+  Quelle nicht zugelassen | thespinoff.co.nz | The tomato sauce and ketchup of New Zealand, ranked from worst to best | ketchup mayonnaise supermarket
+
+Gute Quelle abgelehnt? Dann ihre Domain in sources.json eintragen.
