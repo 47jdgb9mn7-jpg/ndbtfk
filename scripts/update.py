@@ -111,6 +111,18 @@ NOISE = (r"aktie|aktien|kursziel|dividende|börse|analyst|\bkurs\b|rezept|kochen
          r"recette|ricetta|receta|przepis|recept|recipe|share price|stock price|"
          r"azioni|\bcotation\b|\baandeel")
 
+# Allgemeinmedien (Stern, Zeit, SZ ...) dürfen im LEH-Bereich nur Meldungen mit Marktbezug liefern
+MARKT = (r"hersteller|handel|konzern|sortiment|preis|auslist|listung|eigenmarke|discounter|supermarkt|"
+         r"marktanteil|umsatz|produktion|lieferant|jahresgespräch|regal|rückruf|werk\b")
+# Lifestyle, Kultur und Ratgeber sind im LEH-Bereich kein Marktgeschehen
+LEH_NOISE = (r"kochbuch|buch über|tasting|plädoyer|kolumne|\bkultur\b|ranked|ranking|abnehmen|kalorien|"
+             r"warum wir|besser als sein ruf|lieblings|hitliste|tipps?\b")
+LEH_SECTIONS = ("leh", "leh_site", "leh_shop")
+
+# Seitenmüll der Fachmedien: Themen-, Autoren- und Ranglistenseiten, Podcasts, Personalmeldungen
+JUNK = (r"^thema:|alle beiträge von|nachrichten und informationen im überblick|audio news|themenwoche|"
+        r"gehalts-check|\bbeliebteste[rn]?\b|produkt des jahres|\bpodcast\b|newsletter|vergütung:|"
+        r"stellenabbau|aufsichtsrat|\bceo\b|umsätze im deutschen lebensmittelhandel nach kalenderwochen")
 # Bei Diesel: Regionales und Ausland aussortieren
 DIESEL_SKIP = (r"landkreis|in unserer region|in ihrer region|live-übersicht|slowenien|österreich|polen|"
                r"vietnam|schweiz|luxemburg|tschechien|ungarn|kroatien|nordmazedonien|belgien")
@@ -124,6 +136,7 @@ BRANDS = ["Kraft Heinz", "Heinz", "Hellmann", "Develey", "Thomy", "Zeisner", "Un
           "Knorr", "Kühne", "Oetker", "Barilla", "Maggi", "Tabasco", "Sriracha", "Mutti", "Bertolli"]
 NEW_RE = r"\bneu(?:e|er|es|heit|heiten)?\b|launch|lanciert|vorgestellt|neue sorte|erweitert sortiment"
 DEAL_RE = r"angebot|aktion|prospekt|rabatt|sonderpreis|günstig"
+SHOP_ANY = "|".join(pat for _, pat in SHOPS) + r"|\baldi\b"
 PRICE_RE = re.compile(r"(\d{1,2}[,.]\d{2})\s?(?:€|Euro)")
 
 # Rohstoffe: (Tag, Suchbegriff, Pflichtwörter, Ausschlusswörter)
@@ -138,35 +151,17 @@ RAW_QUERIES = [
     ("Diesel", "Dieselpreis Deutschland ADAC", DIESEL, DIESEL_SKIP),
 ]
 
-# LEH: (Kategorie, Suchbegriff, Marken "A|B" oder None, Pflichtwörter)
+# LEH: wenige breite Suchen (Google verlangt bei vielen Wörtern ALLE gleichzeitig, das ergab zu oft nichts).
+# Die Einordnung in Handel / Innovation / Wettbewerber / Aktionen erfolgt danach über Schlüsselwörter.
+BRAND_RE = "|".join(re.escape(b) for b in BRANDS)
 LEH_QUERIES = [
-    ("Handel", "Ketchup Mayonnaise Saucen Lebensmittelhandel", None, SAUCE),
-    ("Handel", "Handel Auslistung Listung Saucen Feinkost", None, SAUCE),
-    ("Handel", "Eigenmarke Ketchup Mayonnaise Discounter", None, SAUCE),
-    ("Handel", "Pastasauce Tomatensauce Handel Preise", None, SAUCE),
-    ("Handel", "Hot Sauce Chilisauce Sriracha Handel", None, SAUCE),
-    ("Handel", "Lebensmittelhandel Saucen Preise Hersteller", None, SAUCE),
-    ("Innovation", "Ketchup Neuheit", None, SAUCE),
-    ("Innovation", "Mayonnaise Neuheit", None, SAUCE),
-    ("Innovation", "Grillsauce Neuheit", None, SAUCE),
-    ("Innovation", "Pastasauce Pesto Neuheit", None, SAUCE),
-    ("Innovation", "Hot Sauce Chili Sauce Neuheit", None, SAUCE),
-    ("Innovation", "neue Sauce Dip Dressing Launch Handel", None, SAUCE),
-    ("Wettbewerber", "Heinz Ketchup", "Heinz", None),
-    ("Wettbewerber", "Hellmann's Mayonnaise", "Hellmann", None),
-    ("Wettbewerber", "Develey Ketchup Senf", "Develey", None),
-    ("Wettbewerber", "Thomy Mayonnaise", "Thomy", None),
-    ("Wettbewerber", "Zeisner Ketchup", "Zeisner", None),
-    ("Wettbewerber", "Barilla Pastasauce", "Barilla", None),
-    ("Wettbewerber", "Maggi Fix Knorr Sauce", "Maggi|Knorr", None),
-    ("Wettbewerber", "Tabasco Sriracha Hot Sauce", "Tabasco|Sriracha", None),
-    ("Wettbewerber", "Kraft Heinz Deutschland", "Heinz", None),
-    ("Wettbewerber", "Unilever Knorr Hellmann's Deutschland", "Hellmann|Knorr", None),
-    ("Aktionen", "Ketchup Angebot Prospekt", None, SAUCE),
-    ("Aktionen", "Mayonnaise Angebot Prospekt", None, SAUCE),
-    ("Aktionen", "Grillsauce Angebot Prospekt", None, SAUCE),
-    ("Aktionen", "Pastasauce Angebot Prospekt", None, SAUCE),
-    ("Aktionen", "Hot Sauce Angebot Prospekt", None, SAUCE),
+    ("Ketchup OR Mayonnaise OR Mayo", SAUCE),
+    ("Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing", SAUCE),
+    ('"Hot Sauce" OR Sriracha OR Chilisauce OR Tabasco OR Sambal', SAUCE),
+    ("(Ketchup OR Mayonnaise OR Saucen) (Handel OR Hersteller OR Discounter OR Eigenmarke)", SAUCE),
+    ("(Ketchup OR Mayonnaise OR Saucen) (Neuheit OR Launch OR neu OR Innovation)", SAUCE),
+    ("(Ketchup OR Mayonnaise OR Saucen OR Grillsauce) (Angebot OR Prospekt OR Aktion)", SAUCE),
+    ("Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella", BRAND_RE),
 ]
 
 # Branche: (Suchbegriff, Pflichtwörter)
@@ -178,22 +173,22 @@ BRAN_QUERIES = [
 
 # Europa: (Land, hl, gl, ceid, Suchbegriff in Landessprache)
 EU_QUERIES = [
-    ("Frankreich", "fr", "FR", "FR:fr", "ketchup OR mayonnaise OR sauce grande distribution"),
+    ("Frankreich", "fr", "FR", "FR:fr", '(ketchup OR mayonnaise OR sauce) "grande distribution"'),
     ("Frankreich", "fr", "FR", "FR:fr", "ketchup OR mayonnaise"),
     ("Frankreich", "fr", "FR", "FR:fr", "site:lsa-conso.fr ketchup OR mayonnaise OR sauce"),
-    ("Niederlande", "nl", "NL", "NL:nl", "ketchup OR mayonaise OR saus supermarkt"),
+    ("Niederlande", "nl", "NL", "NL:nl", "(ketchup OR mayonaise OR saus) supermarkt"),
     ("Niederlande", "nl", "NL", "NL:nl", "ketchup OR mayonaise"),
     ("Niederlande", "nl", "NL", "NL:nl", "site:distrifood.nl ketchup OR mayonaise OR saus"),
-    ("Italien", "it", "IT", "IT:it", "ketchup OR maionese OR salsa supermercati"),
+    ("Italien", "it", "IT", "IT:it", "(ketchup OR maionese OR salsa) supermercati"),
     ("Italien", "it", "IT", "IT:it", "ketchup OR maionese"),
     ("Italien", "it", "IT", "IT:it", "site:ilfattoalimentare.it ketchup OR maionese OR salse"),
-    ("Spanien", "es", "ES", "ES:es", "kétchup OR mayonesa OR salsa supermercados"),
+    ("Spanien", "es", "ES", "ES:es", "(kétchup OR mayonesa OR salsa) supermercados"),
     ("Spanien", "es", "ES", "ES:es", "kétchup OR mayonesa"),
     ("Spanien", "es", "ES", "ES:es", "site:alimarket.es kétchup OR mayonesa OR salsas"),
-    ("Polen", "pl", "PL", "PL:pl", "ketchup OR majonez OR sos sieci handlowe"),
+    ("Polen", "pl", "PL", "PL:pl", "(ketchup OR majonez OR sos) sieci handlowe"),
     ("Polen", "pl", "PL", "PL:pl", "ketchup OR majonez"),
     ("Polen", "pl", "PL", "PL:pl", "site:portalspozywczy.pl ketchup OR majonez OR sosy"),
-    ("Großbritannien", "en-GB", "GB", "GB:en", "ketchup OR mayonnaise OR sauce supermarket"),
+    ("Großbritannien", "en-GB", "GB", "GB:en", "(ketchup OR mayonnaise OR sauce) supermarket"),
     ("Großbritannien", "en-GB", "GB", "GB:en", "ketchup OR mayonnaise"),
     ("Großbritannien", "en-GB", "GB", "GB:en", "site:thegrocer.co.uk ketchup OR mayonnaise OR sauce"),
 ]
@@ -337,6 +332,18 @@ def detect_product(title, default="Saucen"):
     return default
 
 
+def classify(title):
+    """Ordnet eine LEH-Meldung ein: (Kategorie, Marke oder None)."""
+    brand = next((b for b in BRANDS if b.lower() in title.lower()), None)
+    if brand:
+        return "Wettbewerber", brand
+    if re.search(NEW_RE, title, re.I):
+        return "Innovation", None
+    if re.search(DEAL_RE, title, re.I):
+        return "Aktionen", None
+    return "Handel", None
+
+
 def detect_shop(title):
     low = title.lower()
     for name, pat in SHOPS:
@@ -362,6 +369,11 @@ def load_sources(root):
     if not isinstance(cfg, dict) or not isinstance(cfg.get("de"), list) or not cfg["de"]:
         return None
     cfg["de"] = [str(d).lower().strip() for d in cfg["de"]]
+    fach = cfg.get("de_fach") if isinstance(cfg.get("de_fach"), list) else cfg["de"]
+    cfg["fach"] = [str(d).lower().strip() for d in fach]
+    cfg["medien"] = [d for d in cfg["de"] if d not in cfg["fach"]]
+    sperr = cfg.get("sperrliste") if isinstance(cfg.get("sperrliste"), list) else []
+    cfg["sperr"] = [str(d).lower().strip() for d in sperr]
     eu = cfg.get("eu") if isinstance(cfg.get("eu"), dict) else {}
     cfg["eu"] = {k: [str(d).lower().strip() for d in v] for k, v in eu.items() if isinstance(v, list)}
     return cfg
@@ -455,11 +467,13 @@ class Search:
     """Eine geplante Suche samt ihren Prüfregeln."""
 
     def __init__(self, section, query, allowed, must=None, skip=None, hl="de", gl="DE", ceid="DE:de",
-                 meta=None, noise=True):
+                 meta=None, noise=True, ctx=None, cap=None):
         self.section, self.query, self.allowed = section, query, allowed
         self.must, self.skip, self.hl, self.gl, self.ceid = must, skip, hl, gl, ceid
         self.meta = meta or {}
         self.noise = noise
+        self.cap = cap or PER_QUERY
+        self.ctx = ctx          # (Domains, Regex): nur mit Marktbezug in der Überschrift zugelassen
         self.items = None
         self.error = None
 
@@ -471,23 +485,22 @@ class Search:
 def plan_searches(cfg):
     """Baut die komplette Liste der Suchen (die Reihenfolge bestimmt, wer bei Dubletten gewinnt)."""
     de = cfg["de"]
+    ctx = (cfg["medien"], MARKT)
     S = []
     for tag, q, must, skip in RAW_QUERIES:
-        S.append(Search("raw", q, de, must, skip, meta={"tag": tag}))
+        # Rapsöl: nur Agrar-, Fach- und Amtsquellen. Eier und Diesel: auch allgemeine Medien.
+        S.append(Search("raw", q, cfg["fach"] if tag == "Rapsöl" else de, must, skip, meta={"tag": tag}))
 
-    for kat, q, brand, must in LEH_QUERIES:
-        if brand:
-            must = "|".join(re.escape(b) for b in brand.split("|"))
-        S.append(Search("leh", q, de, must, meta={"kat": kat, "brand": brand, "default_product": "Saucen"}))
+    for q, must in LEH_QUERIES:
+        S.append(Search("leh", q, cfg["fach"], must, ctx=ctx))
 
     for dom in SITE_TRADE:
         S.append(Search("leh_site", f"site:{dom} {SITE_TERMS}", [dom], SAUCE))
 
-    sites = " OR ".join(f"site:{d}" for d in SITE_TRADE)
-    for shop, _ in SHOPS:
-        word = shop.split()[0]
-        S.append(Search("leh_shop", f"({sites}) {shop}", SITE_TRADE, r"\b" + re.escape(word) + r"\b",
-                        meta={"shop": shop}))
+    # Händlernews: je Fachmedium die neuesten Artikel holen und lokal nach Händlernamen filtern
+    # (Google ignoriert den Händlernamen bei site:-Suchen, deshalb wird nicht je Händler gesucht)
+    for dom in SITE_TRADE:
+        S.append(Search("leh_shop", f"site:{dom}", [dom], SHOP_ANY, cap=12))
 
     for q, must in BRAN_QUERIES:
         S.append(Search("bran", q, de, must))
@@ -523,6 +536,8 @@ def collect_news(fetch, now, cfg, review):
     seen_keys, seen_tokens = set(), []
     any_de = bool(cfg.get("erlaube_alle_de_domains"))
     noise_re = re.compile(NOISE, re.I)
+    leh_noise_re = re.compile(LEH_NOISE, re.I)
+    junk_re = re.compile(JUNK, re.I)
 
     def select(s):
         """Wendet Quelle, Thema, Störer und Dubletten an und gibt höchstens PER_QUERY Treffer zurück."""
@@ -538,13 +553,27 @@ def collect_news(fetch, now, cfg, review):
         for it in s.items:
             host, title = it["host"], it["h"]
             is_de = s.section != "eu"
-            if not (domain_ok(host, s.allowed) or (is_de and any_de and host.endswith(".de"))):
+            if domain_ok(host, cfg["sperr"]):
+                review.no("Quelle gesperrt", host, title, s.query)
+                continue
+            host_ok = domain_ok(host, s.allowed) or (is_de and any_de and host.endswith(".de"))
+            if not host_ok and s.ctx and domain_ok(host, s.ctx[0]):
+                if re.search(s.ctx[1], title, re.I):
+                    host_ok = True
+                else:
+                    review.no("Allgemeinmedium ohne Marktbezug", host, title, s.query)
+                    continue
+            if not host_ok:
                 review.no("Quelle nicht zugelassen", host, title, s.query)
                 continue
             if must_re and not must_re.search(title):
                 review.no("Thema passt nicht", host, title, s.query)
                 continue
-            if (skip_re and skip_re.search(title)) or (s.noise and s.section != "bran" and noise_re.search(title)):
+            if junk_re.search(title):
+                review.no("Seitenmüll", host, title, s.query)
+                continue
+            if (skip_re and skip_re.search(title)) or (s.noise and s.section != "bran" and noise_re.search(title)) \
+                    or (s.section in LEH_SECTIONS and leh_noise_re.search(title)):
                 review.no("Thema ausgeschlossen", host, title, s.query)
                 continue
             key = re.sub(r"[^a-z0-9äöüß]", "", title.lower())[:80]
@@ -555,7 +584,7 @@ def collect_news(fetch, now, cfg, review):
             seen_tokens.append(tokens(title))
             review.ok(host)
             good.append(it)
-            if len(good) >= PER_QUERY:
+            if len(good) >= s.cap:
                 break
         return good
 
@@ -569,36 +598,26 @@ def collect_news(fetch, now, cfg, review):
                 o["t"] = s.meta["tag"]
                 raw.append(o)
             elif s.section == "leh":
-                o["k"] = s.meta["kat"]
+                o["k"], brand = classify(it["h"])
+                if brand:
+                    o["w"] = brand
                 o["r"] = detect_shop(it["h"])
                 o["t"] = detect_product(it["h"])
-                if s.meta["brand"]:
-                    o["w"] = next((b for b in s.meta["brand"].split("|") if b.lower() in it["h"].lower()),
-                                  s.meta["brand"].split("|")[0])
                 if o["k"] == "Aktionen":
                     m = PRICE_RE.search(it["h"])
                     if m:
                         o["x"] = m.group(1).replace(".", ",") + " €"
                 leh.append(o)
             elif s.section == "leh_site":
-                brand = next((b for b in BRANDS if b.lower() in it["h"].lower()), None)
+                o["k"], brand = classify(it["h"])
                 if brand:
-                    o["k"], o["w"] = "Wettbewerber", brand
-                elif re.search(NEW_RE, it["h"], re.I):
-                    o["k"] = "Innovation"
-                elif re.search(DEAL_RE, it["h"], re.I):
-                    o["k"] = "Aktionen"
-                else:
-                    o["k"] = "Handel"
+                    o["w"] = brand
                 o["r"] = detect_shop(it["h"])
                 o["t"] = detect_product(it["h"])
                 leh.append(o)
             elif s.section == "leh_shop":
-                shop = s.meta["shop"]
                 o["k"] = "Handel"
-                found = detect_shop(it["h"])
-                # "Aldi" ohne Süd/Nord bleibt "LEH allgemein"; alle anderen Händler stehen im Titel
-                o["r"] = found if found != "LEH allgemein" else (shop if not shop.startswith("Aldi") else found)
+                o["r"] = detect_shop(it["h"])
                 o["t"] = detect_product(it["h"], default="")
                 leh.append(o)
             elif s.section == "bran":
