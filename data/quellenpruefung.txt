@@ -1,22 +1,25 @@
-Quellenprüfung vom 01.12.2026 00:03 Uhr
+Quellenprüfung vom 01.12.2026 00:09 Uhr
 
-Angenommen: 24 Meldungen von 11 Quellen
-  lebensmittelpraxis.de: 6
+Angenommen: 54 Meldungen von 11 Quellen
+  horizont.net: 15
+  lebensmittelpraxis.de: 13
+  lebensmittelzeitung.net: 12
   adac.de: 3
-  lebensmittelzeitung.net: 3
   portalspozywczy.pl: 3
   agrarheute.com: 2
   wiadomoscihandlowe.pl: 2
   topagrar.com: 1
   stern.de: 1
   swr.de: 1
-  horizont.net: 1
   sueddeutsche.de: 1
 
-Abgelehnt: 424 Meldungen
+Abgelehnt: 660 Meldungen
 Nach Grund und Quelle:
+  [Thema passt nicht] lebensmittelpraxis.de: 118
   [Thema passt nicht] portalspozywczy.pl: 99
-  [Quelle nicht zugelassen] vietnam.vn: 21
+  [Thema passt nicht] lebensmittelzeitung.net: 84
+  [Thema passt nicht] horizont.net: 46
+  [Quelle nicht zugelassen] vietnam.vn: 23
   [Thema passt nicht] thegrocer.co.uk: 7
   [Thema passt nicht] distrifood.nl: 6
   [Quelle nicht zugelassen] commodity-board.com: 5
@@ -25,7 +28,6 @@ Nach Grund und Quelle:
   [Quelle nicht zugelassen] packaging-journal.de: 5
   [Quelle nicht zugelassen] italpassion.fr: 5
   [Quelle nicht zugelassen] spottedstarachowice.pl: 5
-  [Quelle nicht zugelassen] facebook.com: 5
   [Thema passt nicht] lsa-conso.fr: 4
   [Quelle nicht zugelassen] hbvl.be: 4
   [Quelle nicht zugelassen] simplyrecipes.com: 4
@@ -33,10 +35,12 @@ Nach Grund und Quelle:
   [Thema passt nicht] ilfattoalimentare.it: 3
   [Quelle nicht zugelassen] echodnia.eu: 3
   [Quelle nicht zugelassen] ad-hoc-news.de: 2
-  [Thema passt nicht] lebensmittelpraxis.de: 2
   [Quelle nicht zugelassen] de.marketscreener.com: 2
   [Quelle nicht zugelassen] euwid-verpackung.de: 2
+  [Quelle nicht zugelassen] topsante.com: 2
   [Quelle nicht zugelassen] nordpresse.be: 2
+  [Thema passt nicht] ouest-france.fr: 2
+  [Quelle nicht zugelassen] marmiton.org: 2
   [Quelle nicht zugelassen] rts.ch: 2
   [Quelle nicht zugelassen] rabobank.nl: 2
   [Quelle nicht zugelassen] consumentenbond.nl: 2
@@ -51,10 +55,6 @@ Nach Grund und Quelle:
   [Quelle nicht zugelassen] pilot.wp.pl: 2
   [Quelle nicht zugelassen] superbiz.se.pl: 2
   [Quelle nicht zugelassen] spottedalert.pl: 2
-  [Quelle nicht zugelassen] southernliving.com: 2
-  [Quelle nicht zugelassen] goodhousekeeping.com: 2
-  [Quelle nicht zugelassen] walesonline.co.uk: 2
-  [Quelle nicht zugelassen] newsbreak.com: 2
 
 Beispiele (Grund | Quelle | Überschrift | Suche):
   Quelle nicht zugelassen | commodity-board.com | Raps-Preis Paris FOB, 30 Nov 2026: EUR 0.55/kg FOB | Rapsöl Preis
@@ -75,7 +75,6 @@ Beispiele (Grund | Quelle | Überschrift | Suche):
   Quelle nicht zugelassen | kleinezeitung.at | So günstig wie lange nicht mehr: Slowenien senkt Spritpreise | Dieselpreis
   Quelle nicht zugelassen | vietnam.vn | Trotz stetig sinkender Treibstoffpreise haben viele Transportunternehmen ihre Fahrpreise n | Dieselpreis
   Quelle nicht zugelassen | merkur.de | „Blut, Schweiß und Tränen“: Busse fahren trotz Finanzkrise weiter | Dieselpreis
-  Quelle nicht zugelassen | vorarlberg.orf.at | Tanken wird ab Dienstag wieder teurer | Dieselpreis
   Quelle nicht zugelassen | mainpost.de | Live-Übersicht: So viel kosten Benzin und Diesel aktuell im Landkreis Würzburg | Dieselpreis
   Quelle nicht zugelassen | vietnam.vn | Angesichts sinkender Treibstoffpreise passen Transport- und Lieferunternehmen ihre Tarife  | Dieselpreis
   Quelle nicht zugelassen | vietnam.vn | Wie oft werden die Benzin- und Dieselpreise im Inland bis November 2026 sinken? Sind sie i | Dieselpreis
@@ -98,7 +97,6 @@ Beispiele (Grund | Quelle | Überschrift | Suche):
   Quelle nicht zugelassen | indexbox.io | Prognose für Hot-Sauce-Pulver bis 2035: Nachfrage zieht dank Snack-Würzung und Clean-Label | Hot Sauce Chili Sauce Neuheit
   Quelle nicht zugelassen | aktiencheck.de | Kraft Heinz Aktie: Nasdaq100 Verlierer mit 4,3 Prozent Minus – wenn Ketchup plötzlich kein | Heinz Ketchup
   Quelle nicht zugelassen | srf.ch | Ketchup: Plädoyer für eine unterschätzte Sauce | Heinz Ketchup
-  Quelle nicht zugelassen | boerse.de | BOTSI®-Advisor Hochstufung Kraft Heinz von Rang 425 auf ... | Heinz Ketchup
   Quelle nicht zugelassen | taz.de | Buch über den oft gering geschätzten Ketchup: Ein Tasting zusammen mit den Autoren | Heinz Ketchup
   Thema passt nicht | sueddeutsche.de | Dieser Titel ist ein Befehl: „Kochen mit Ketchup“ - Kultur - SZ.de | Heinz Ketchup
   Thema passt nicht | welt.de | Ernährung: Ketchup ist besser als sein Ruf – warum wir die rote Sauce völlig falsch bewert | Heinz Ketchup
@@ -112,100 +110,102 @@ Beispiele (Grund | Quelle | Überschrift | Suche):
   Quelle nicht zugelassen | de.marketscreener.com | Nomad Foods Limited Aktie (A112D1) - Kurs NYSE | Kraft Heinz Deutschland
   Quelle nicht zugelassen | aktiencheck.de | Unilever-Aktie ist AEX Verlierer: Minus 0,8 Prozent auf 60,05 Euro – Defensive im Rückwärt | Unilever Knorr Hellmann's Deutschland
   Thema passt nicht | lebensmittelpraxis.de | Produkte des Jahres 2027: Deutschlands beliebteste Lebensmittel | site:lebensmittelpraxis.de Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
-  Quelle nicht zugelassen | indexbox.io | Finnlands Handelsumsatz im Oktober 2026 um 7,9 % gestiegen | Statistics Finland - Nachrich | Lebensmitteleinzelhandel Branche Handel
-  Quelle nicht zugelassen | medianet.at | Bio legt im Lebensmittelhandel weiter zu – mnews | Lebensmitteleinzelhandel Branche Handel
-  Quelle nicht zugelassen | verbaende.com | Lebensmittelhandel warnt in einem Brief die EU vor steigenden Preisen angesichts zusätzlic | Lebensmitteleinzelhandel Branche Handel
-  Quelle nicht zugelassen | unternehmen-heute.de | ÜBERSICHT - Inflation im November weiter abgeschwächt - voraussichtlich 2,6 Prozent Preisa | Lebensmittelpreise Inflation Verbraucherpreise
-  Quelle nicht zugelassen | saarbruecker-zeitung.de | Verbraucherpreise: Inflationsrate sinkt im November auf 2,6 Prozent | Lebensmittelpreise Inflation Verbraucherpreise
-  Quelle nicht zugelassen | ad-hoc-news.de | Inflation sinkt im November auf 2,6 Prozent | Lebensmittelpreise Inflation Verbraucherpreise
-  Quelle nicht zugelassen | allgaeuer-zeitung.de | Verbraucherpreise: Inflationsrate sinkt im November auf 2,6 Prozent | Lebensmittelpreise Inflation Verbraucherpreise
-  Quelle nicht zugelassen | suaragarut.id | Erzeugerpreise steigen um 8,1 Prozent und erhöhen Inflationsdruck | Lebensmittelpreise Inflation Verbraucherpreise
-  Quelle nicht zugelassen | packaging-journal.de | Busch Group zeigt Vakuumtechnologie für die Lebensmittelverpackung | Verpackung PPWR Lebensmittel Hersteller
-  Quelle nicht zugelassen | packaging-journal.de | Mehrwegsystem für Takeaway: 65 Prozent Rücklaufquote in Finnland | Verpackung PPWR Lebensmittel Hersteller
-  Quelle nicht zugelassen | euwid-verpackung.de | Großbritannien will EU-Vorschriften für Lebensmittelkontaktmaterialien übernehmen | Verpackung PPWR Lebensmittel Hersteller
-  Quelle nicht zugelassen | packaging-journal.de | Tortenschachtel aus Wellpappe gewinnt Flexodruck-Awards | Verpackung PPWR Lebensmittel Hersteller
-  Thema passt nicht | lebensmittelzeitung.net | Chemikalienrecht: EU-Behörde legt PFAS-Votum vor | Verpackung PPWR Lebensmittel Hersteller
-  Quelle nicht zugelassen | euwid-verpackung.de | IK-Tagung: Angebotslücke bei Rezyklaten für Lebensmittelverpackungen bleibt bis 2030 | Verpackung PPWR Lebensmittel Hersteller
-  Quelle nicht zugelassen | packaging-journal.de | Highspeed-Dosenlinie für belgische Brauerei Martens | Verpackung PPWR Lebensmittel Hersteller
-  Quelle nicht zugelassen | packaging-journal.de | Brookfield übernimmt PGP Glass für 1,7 Milliarden US-Dollar | Verpackung PPWR Lebensmittel Hersteller
-  Quelle nicht zugelassen | lapresse.ca | Trouvailles gourmandes d’ici | Un ketchup et sa légende | ketchup OR mayonnaise
-  Quelle nicht zugelassen | watson.ch | Les produits allégés coûtent jusqu'à 66% plus cher chez Coop et Migros | ketchup OR mayonnaise
-  Quelle nicht zugelassen | nordpresse.be | illustration-104728 - Nordpresse - Toute l'info vérifiée par des journalistes chimpanzés p | ketchup OR mayonnaise
-  Quelle nicht zugelassen | fr.hespress.com | Le gouvernement durcit les normes de composition des sauces et accorde 6 mois de répit aux | ketchup OR mayonnaise
-  Quelle nicht zugelassen | actu.fr | Un ex-Top Chef champion du monde, un géant du poulet frit et les meilleurs bistrots : les  | ketchup OR mayonnaise
-  Quelle nicht zugelassen | bienpublic.com | Puligny-Montrachet. Le chef Kevin Bottemer sacré vice-champion du monde de l’œuf mayonnais | ketchup OR mayonnaise
-  Quelle nicht zugelassen | 24heures.ch | Patins blancs, baffes, foire aux oignons et effet Ketchup | La chronique du hockey | ketchup OR mayonnaise
-  Quelle nicht zugelassen | nordpresse.be | Trump fait reconnaître le ketchup comme légume, puis comme vitamine | ketchup OR mayonnaise
-  Quelle nicht zugelassen | topsante.com | “Les œufs farcis aux sardines sont devenues l’entrée de Noël que je préfère" | ketchup OR mayonnaise
-  Quelle nicht zugelassen | italpassion.fr | Selon le collectionneur 'Ketchup Moutarde', Ferrari tolère qu'on transforme sa voiture, sa | ketchup OR mayonnaise
-  Quelle nicht zugelassen | ici.fr | Championnat du monde de l'œuf mayonnaise : Aurélien Potard fait rayonner les produits cata | ketchup OR mayonnaise
-  Quelle nicht zugelassen | rmc.bfmtv.com | Tartine beurre/ketchup, je rêvais de monter sur le camion éboueur et blague friday, avec P | ketchup OR mayonnaise
-  Quelle nicht zugelassen | marmiton.org | Alvar Pina, chef : "on donne beaucoup trop d'importance au jaune d'œuf pour réussir la may | ketchup OR mayonnaise
-  Quelle nicht zugelassen | fr.style.yahoo.com | Ni 9 ni 10 minutes de cuisson : les secrets des candidats au championnat du monde de l’œuf | ketchup OR mayonnaise
-  Quelle nicht zugelassen | vietnam.vn | Hugo Riboulet est le champion du monde de la préparation d'œufs à la mayonnaise. | ketchup OR mayonnaise
-  Quelle nicht zugelassen | lenouveleconomiste.fr | Championnat du monde de l'œuf mayonnaise : quand le plat le moins cher du bistrot devient  | ketchup OR mayonnaise
-  Quelle nicht zugelassen | vietnam.vn | Un concours de préparation d'œufs à la mayonnaise a eu lieu à Paris, en France. | ketchup OR mayonnaise
-  Quelle nicht zugelassen | rts.ch | Ketchup: deux auteurs berlinois réhabilitent la sauce | ketchup OR mayonnaise
-  Quelle nicht zugelassen | information.tv5monde.com | L'œuf mayo, emblème du zinc français, a son nouveau champion du monde | ketchup OR mayonnaise
-  Quelle nicht zugelassen | buzzwebzine.fr | Pourquoi votre mayonnaise rate, et comment la rattraper : la science de l’émulsion | ketchup OR mayonnaise
-  Quelle nicht zugelassen | rts.ch | Un livre tente de réhabiliter le ketchup, un des symboles de la malbouffe: interview de Ph | ketchup OR mayonnaise
-  Quelle nicht zugelassen | jai-un-pote-dans-la.com | Benedicta signe son retour dans la publicité avec Artefact 3000 | ketchup OR mayonnaise
-  Quelle nicht zugelassen | vietnam.vn | La mayonnaise aux œufs fait son grand retour sur la carte culinaire haut de gamme. | ketchup OR mayonnaise
-  Quelle nicht zugelassen | jds.fr | Sofia Belabbes à Forges-les-Eaux 2028 | de Ketchup Mayo : billets | ketchup OR mayonnaise
-  Quelle nicht zugelassen | stephanelarue.com | Œuf mayo : le Top Chef Hugo Riboulet décroche le titre mondial à Saint-Ouen | ketchup OR mayonnaise
-  Quelle nicht zugelassen | aucoeurduchr.fr | Hugo Riboulet remporte le Championnat du monde de l’œuf mayo 2026 | ketchup OR mayonnaise
-  Quelle nicht zugelassen | unidivers.fr | Sofia Bellabbes : Ketchup Mayo – Nouvelle version Théâtre 100 Noms Nantes – 26 novembre 20 | ketchup OR mayonnaise
-  Thema passt nicht | lsa-conso.fr | Fêtes de fin d’année : une offre festive entre tradition alsacienne et nouvelles bouchées  | site:lsa-conso.fr ketchup OR mayonnaise OR sauce
-  Thema passt nicht | lsa-conso.fr | Mirabelle Belloir | La rédaction LSA conso | site:lsa-conso.fr ketchup OR mayonnaise OR sauce
-  Thema passt nicht | lsa-conso.fr | Féculents : Dans un marché polarisé, les acteurs des pâtes creusent de nouvelles pistes de | site:lsa-conso.fr ketchup OR mayonnaise OR sauce
-  Thema passt nicht | lsa-conso.fr | Innovations : Actualité de la restauration rapide, collective, traditionnelle et commercia | site:lsa-conso.fr ketchup OR mayonnaise OR sauce
-  Quelle nicht zugelassen | hbvl.be | Bewakingscamera gestolen bij inbraak in Bree | ketchup OR mayonaise OR saus supermarkt
-  Quelle nicht zugelassen | hbvl.be | (video): Kleine Feyrouz (2) heeft het syndroom van Down: “Ze komt tot rust dankzij de snoe | ketchup OR mayonaise OR saus supermarkt
-  Quelle nicht zugelassen | studenten.com | Inslaan: deze boodschappen scoor je voor minder dan €0,50 door de supermarktoorlog | ketchup OR mayonaise OR saus supermarkt
-  Thema passt nicht | distrifood.nl | Niet te missen: Doorbraak in supermarkt-cao en nieuwe prijzenslag | ketchup OR mayonaise OR saus supermarkt
-  Quelle nicht zugelassen | dbsuriname.com | Na het sporten aan tafel | ketchup OR mayonaise OR saus supermarkt
-  Quelle nicht zugelassen | hbvl.be | Enorme kettingbotsing in Zwitserland: 37 voertuigen betrokken en 10 gewonden | ketchup OR mayonaise OR saus supermarkt
-  Quelle nicht zugelassen | nieuwsblad.be | “Het zou bij wet verboden moeten zijn om onze frieten zo te mishandelen”: Timon Michiels i | ketchup OR mayonaise OR saus supermarkt
-  Quelle nicht zugelassen | rabobank.nl | Kleine stuntjes met huismerken, maar tussen de Nederlandse supermarkten woedt nadrukkelijk | ketchup OR mayonaise OR saus supermarkt
-  Quelle nicht zugelassen | hbvl.be | (video): Leopoldsburg wordt hoofdkwartier van nieuwe Lichte Brigade: wat betekent dat? | ketchup OR mayonaise OR saus supermarkt
-  Quelle nicht zugelassen | consumentenbond.nl | Aldi gebruikt onze testresultaten op misleidende wijze | ketchup OR mayonaise OR saus supermarkt
-  Quelle nicht zugelassen | trouw.nl | Chinese kool met champignons en hoisinsaus | ketchup OR mayonaise OR saus supermarkt
-  Quelle nicht zugelassen | ze.nl | Winston niet blij met Patata Worsu van Albert Heijn | ketchup OR mayonaise OR saus supermarkt
-  Quelle nicht zugelassen | quotenet.nl | Sausenreus Remia boekt miljoenenwinst, dikke klodders dividend voor Quote 500-familie De R | ketchup OR mayonaise
-  Quelle nicht zugelassen | voetbalnieuws.be | Coucke twijfelt luidop: "Wat moet ik nog allemaal doen?" | ketchup OR mayonaise
-  Quelle nicht zugelassen | noordhollandsdagblad.nl | De Ceuvel in Amsterdam-Noord staat garant voor plantaardig smaakplezier (7,5) | ketchup OR mayonaise
-  Quelle nicht zugelassen | nieuwskoerier.nl | De Ceuvel in Amsterdam-Noord staat garant voor plantaardig smaakplezier (7,5) | ketchup OR mayonaise
-  Quelle nicht zugelassen | italpassion.fr | Volgens de verzamelaar 'Ketchup Moutarde' staat Ferrari toe dat men zijn auto aanpast, beh | ketchup OR mayonaise
-  Quelle nicht zugelassen | headliner.nl | The Day the Earth Blew Up verlaat HBO Max op 26 december | ketchup OR mayonaise
-  Quelle nicht zugelassen | vietnam.vn | Hugo Riboulet is wereldkampioen in het maken van eieren met mayonaise. | ketchup OR mayonaise
-  Quelle nicht zugelassen | rabobank.nl | Kleine stuntjes met huismerken, maar tussen de Nederlandse supermarkten woedt nadrukkelijk | ketchup OR mayonaise
-  Quelle nicht zugelassen | vietnam.vn | In Parijs, Frankrijk, werd een wedstrijd gehouden om eieren met mayonaisesaus te bereiden. | ketchup OR mayonaise
-  Quelle nicht zugelassen | consumentenbond.nl | Aldi gebruikt onze testresultaten op misleidende wijze | ketchup OR mayonaise
-  Thema passt nicht | distrifood.nl | Actueel | site:distrifood.nl ketchup OR mayonaise OR saus
-  Thema passt nicht | distrifood.nl | Nieuws | site:distrifood.nl ketchup OR mayonaise OR saus
-  Thema passt nicht | distrifood.nl | Niet te missen: Doorbraak in supermarkt-cao en nieuwe prijzenslag | site:distrifood.nl ketchup OR mayonaise OR saus
-  Thema passt nicht | distrifood.nl | 🎧 Distrifood Podcast: Een merkwaardige prijzenslag | site:distrifood.nl ketchup OR mayonaise OR saus
-  Thema passt nicht | distrifood.nl | Opinie & analyse | site:distrifood.nl ketchup OR mayonaise OR saus
-  Quelle nicht zugelassen | vietnam.vn | Anticipare e prevedere in modo proattivo la domanda di mercato prima e durante il Capodann | ketchup OR maionese OR salsa supermercati
-  Quelle nicht zugelassen | ilfattonisseno.it | Mussomeli sempre attenta e generosa per la colletta alimentare. Volontari in campo. | ketchup OR maionese OR salsa supermercati
-  Quelle nicht zugelassen | nerdgate.it | Burger King Italia punta sulla cultura pop tra Magic e Dragon Ball Super | ketchup OR maionese OR salsa supermercati
-  Quelle nicht zugelassen | greenme.it | Chi produce la salsa di datterino Conad? Dietro questa bottiglia c'è un'azienda siciliana  | ketchup OR maionese OR salsa supermercati
-  Quelle nicht zugelassen | gamberorosso.it | La nuova inflazione si nasconde nella lista degli ingredienti. La chiamano skimpflation | ketchup OR maionese OR salsa supermercati
-  Quelle nicht zugelassen | it.cibercuba.com | Va a Cuba e questo è ciò che ha comprato da Costco per la sua famiglia: molto o poco? | ketchup OR maionese
-  Quelle nicht zugelassen | ecampania.it | L’Italia da gustare da Vesuvius Taste Experience con il nuovo menu | ketchup OR maionese
-  Quelle nicht zugelassen | tv2000.it | Crema di gambi di broccoletti e Tzatziki di barbabietola | ketchup OR maionese
-  Quelle nicht zugelassen | meravigliedicalabria.it | Lo Chef Cosentino Luca Maccari e Il Reggio Calabria Culinary Team medaglia di Bronzo in Lu | ketchup OR maionese
-  Quelle nicht zugelassen | nove.firenze.it | Feste 2026/2027: dal tartufo vista mare ai cenoni vegani | ketchup OR maionese
-  Quelle nicht zugelassen | newsroom24.it | È Sempre Mezzogiorno del 27 Novembre – Crocchette di vitello tonnato di Gemelli Billi | ketchup OR maionese
-  Quelle nicht zugelassen | italpassion.fr | Secondo il collezionista 'Ketchup Senape', Ferrari tollera le modifiche alle proprie auto, | ketchup OR maionese
-  Quelle nicht zugelassen | itinerarinelgusto.it | 27 Novembre - Maionese fatta in casa per l’istituzione del Premio Nobel | ketchup OR maionese
-  Quelle nicht zugelassen | tv2000.it | Vitel tonnè all’antica | ketchup OR maionese
-  Quelle nicht zugelassen | tv2000.it | Ruote al ragù di cortile | ketchup OR maionese
-  Quelle nicht zugelassen | ilrestodelcarlino.it | Fano Food Fusion, dal pancake al coniglio ai passatelli ramen | ketchup OR maionese
-  Quelle nicht zugelassen | eroidelgusto.it | Oro Atto II, tartufo bianco e mare a Firenze il 3 dicembre | ketchup OR maionese
-  Quelle nicht zugelassen | vietnam.vn | Hugo Riboulet è il campione del mondo nella preparazione di uova con maionese. | ketchup OR maionese
-  Quelle nicht zugelassen | alimentando.info | Kraft celebra il Natale con un ricettario che valorizza la versatilità della maionese | ketchup OR maionese
-  Quelle nicht zugelassen | vietnam.vn | La maionese all'uovo è tornata alla ribalta nell'alta cucina. | ketchup OR maionese
-  Thema passt nicht | bari.corriere.it | Dalle pizze gourmet al calzone con merluzzo e sponsali: a Molfetta la proposta gastronomic | ketchup OR maionese
+  Thema passt nicht | lebensmittelzeitung.net | Kaffee: Lavazza holt in Deutschland auf | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Aldi Süd
+  Thema passt nicht | lebensmittelzeitung.net | Verbandsware: Lidl baut Bioland-Sortiment aus | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Aldi Süd
+  Thema passt nicht | horizont.net | Alle Beiträge von Margaux Adam | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Aldi Süd
+  Thema passt nicht | lebensmittelzeitung.net | SG-Kongress : Im Schulterschluss das Süßwarengeschäft stärken | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Aldi Süd
+  Thema passt nicht | lebensmittelpraxis.de | Europäische Union - Handels-Chefs wehren sich gegen UTP-Verschärfung | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Aldi Süd
+  Thema passt nicht | lebensmittelzeitung.net | Kaffee: Lavazza holt in Deutschland auf | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Aldi Nord
+  Thema passt nicht | lebensmittelzeitung.net | Verbandsware: Lidl baut Bioland-Sortiment aus | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Aldi Nord
+  Thema passt nicht | horizont.net | Alle Beiträge von Margaux Adam | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Aldi Nord
+  Thema passt nicht | lebensmittelzeitung.net | SG-Kongress : Im Schulterschluss das Süßwarengeschäft stärken | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Aldi Nord
+  Thema passt nicht | lebensmittelpraxis.de | Europäische Union - Handels-Chefs wehren sich gegen UTP-Verschärfung | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Aldi Nord
+  Thema passt nicht | lebensmittelpraxis.de | Kampagnenstart Veganuary - Junge Erwachsene besonders offen für vegane Ernährung | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelzeitung.net | Brauereien : Veltins zeigt sich offen für weitere Zukäufe | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelpraxis.de | Getränkewirtschaft - Verbändebündnis warnt nach Zuckersteuer-Beschluss vor Jobverlusten | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelpraxis.de | Tiefkühlbackwaren - Aryzta-Mitarbeiter demonstrieren gegen Werksschließung in Nordhausen | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelpraxis.de | Tegut-Zerschlagung - Edeka gewinnt mehr als auf den ersten Blick sichtbar | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelzeitung.net | Fleischersatz: Project Eaden eröffnet neues Werk | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | horizont.net | Thema: Jung von Matt - Nachrichten und Informationen im Überblick | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelzeitung.net | LZ Audio News: Bundestag bringt Zuckersteuer auf den Weg | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelzeitung.net | Baumarktkonzern: Generationenwechsel im Aufsichtsrat von Hornbach | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelzeitung.net | Yougov Consumer-Index: Teuerung kühlt im Oktober weiter ab | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelzeitung.net | Jahresabschluss: Reckitt sortiert sich in Deutschland neu | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelzeitung.net | Expansion: So nutzt Aldi in Warschau das Kompakt-Format | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelzeitung.net | "Verdächtige Aktivitäten": SAP meldet Cybervorfall | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelzeitung.net | Chinesischer Onlinemarktplatz: Temu verspricht mehr Klarheit bei Preisen und Bewertungen | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelzeitung.net | Umstrukturierung: SAP erwägt wohl einen Stellenabbau | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelzeitung.net | Umsätze im deutschen Lebensmittelhandel nach Kalenderwochen | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelzeitung.net | Themenwoche Good News: Andreas Hartkorn: "Ich bin zu 100 Prozent Optimist" | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelzeitung.net | HR-Compliance : Abwerbeverbote sind tabu | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelzeitung.net | Interview mit Payment-Experte Ulrich Binnebößel: "Es gibt mehr Potenzial für Veränderungen | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelzeitung.net | Vergütung: Einkauf verdient mehr in KI-Umfeld | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | horizont.net | Thema: Deichmann - Nachrichten und Informationen im Überblick | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelzeitung.net | Lebensmittelhandel: Handel sucht nach besseren Promotions | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelzeitung.net | DIY-Geschäft: Baumärkte legen 2026 kaum zu | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelzeitung.net | Nonfood: Handel baut auf hochkarätige Lizenzen | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelzeitung.net | SG-Kongress : Im Schulterschluss das Süßwarengeschäft stärken | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelzeitung.net | Digitalisierung: Seeberger plant mit KI | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelzeitung.net | Nach Krawallen: Hessen zahlt Hilfen an Frankfurter Geschäfte | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelpraxis.de | Produkte des Jahres 2027: Deutschlands beliebteste Lebensmittel | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelpraxis.de | Europäische Union - Handels-Chefs wehren sich gegen UTP-Verschärfung | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelzeitung.net | Nonfood-Discounter: Action will in Belgien sonntags öffnen | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelzeitung.net | Tierwohl: Aldi Süd verbucht Erfolg mit höheren Haltungsformen | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | horizont.net | Alle Beiträge von Santiago Campillo-Lundbeck | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelzeitung.net | Ex-Netto-Einkaufschef: Heiko Kordmann wird CEO von Mövenpick Wein | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | horizont.net | TBWA-CEO Christina Keller führt künftig Network von Omnicom Media | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelpraxis.de | Beliebteste Molkereiprodukte | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelpraxis.de | Beliebtester Fisch und Fischerzeugnisse | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelpraxis.de | Beliebteste Milcherzeugnisse | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelzeitung.net | Gehalts-Check: Leitung Logistik/Supply Chain Management | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelzeitung.net | Vergütung: Weihnachtsgeld nur für jeden Zweiten | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | horizont.net | Thema: Sportsponsoring - Nachrichten und Informationen im Überblick | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | horizont.net | Thema: Fischer-Appelt - Nachrichten und Informationen im Überblick | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Lidl
+  Thema passt nicht | lebensmittelpraxis.de | Statistik für Oktober - Umsätze im Lebensmitteleinzelhandel weiter im Sinkflug | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelpraxis.de | Neue Studie - Stimmung im Mittelstand verbessert sich | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelpraxis.de | Lieferdienste - Neue Studie unterstreicht Mehrwert der Plattformarbeit | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelpraxis.de | Tegut-Zerschlagung - Edeka gewinnt mehr als auf den ersten Blick sichtbar | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelpraxis.de | Weihnachtsgeschäft - Warum Adventskalender mit Spielzeug und Kosmetik so schnell ausverkau | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelpraxis.de | Deutscher Einzelhandel - Weihnachtsgeschäft 2026 startet schwach | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelpraxis.de | Tegut-Märkte bei Edeka und Rewe: Warum die Übergabe unterschiedlich schnell läuft | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelpraxis.de | Umstrittener Etat - Bundestag beschließt Haushalt mit Zuckersteuer | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelpraxis.de | Verbraucherschutz - Ramona Pop verlässt den Verbraucherzentrale Bundesverband | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelzeitung.net | Kaffee: Lavazza holt in Deutschland auf | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelzeitung.net | Fleischkongress in Mainz: Aldi bleibt Haltungswechsel | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelzeitung.net | Themenwoche Good News: Andreas Hartkorn: "Ich bin zu 100 Prozent Optimist" | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelpraxis.de | Norma in Aachen in der Hüttenstraße im Check: Wie Sortiment und Sauberkeit abschneiden | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelpraxis.de | Virale Food-Trends im Supermarkt: So werden aus Tiktok-Rezepten Verkaufsimpulse | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | horizont.net | Alle Beiträge von Margaux Adam | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelzeitung.net | Lebensmittelhandel: Handel sucht nach besseren Promotions | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelzeitung.net | DIY-Geschäft: Baumärkte legen 2026 kaum zu | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelpraxis.de | Gerichtsurteil - Drogeriemarktkette dm darf Augen untersuchen | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelpraxis.de | Europäische Union - Handels-Chefs wehren sich gegen UTP-Verschärfung | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelpraxis.de | Silvesterfeuerwerk - Deutsche Umwelthilfe erhöht beim Böller-Verbot den Druck | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelpraxis.de | Europäische Union - Neue Elektroschrott-Abgabe könnte Verbraucher Milliarden kosten | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelpraxis.de | Neueröffnung - Netto Marken-Discount baut Markt mit 3D-Betondrucker | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelpraxis.de | Cyberangriffe auf Kühlanlagen – was Händler tun können | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelpraxis.de | Gewinner Produkt des Jahres 2027 | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelpraxis.de | Beliebteste Molkereiprodukte | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelpraxis.de | Beliebteste Fleischalternativen | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelpraxis.de | Beliebteste Frühstücksprodukte | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelpraxis.de | Beliebteste Frühstücksprodukte | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelpraxis.de | Beliebteste Frühstücksprodukte | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | horizont.net | Thema: Sportsponsoring - Nachrichten und Informationen im Überblick | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelpraxis.de | Gepanschte Nahrungsmittel - Europol nimmt weltweit Lebensmittelbetrüger hoch | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | horizont.net | Alle Beiträge von Svenja Fennel | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelzeitung.net | Umstrittene Abgabe: Potsdam prüft Verpackungssteuer nach viel Frust neu | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | horizont.net | Alle Beiträge von Redaktion LZ | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelpraxis.de | Konjunktur Deutschland - Deutsche Wirtschaft wächst im dritten Quartal kaum | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | horizont.net | 10 positive Signale aus Marketing und Medien, die Mut machen | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | horizont.net | Thema: Snickers - Nachrichten und Informationen im Überblick | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelpraxis.de | Anuga 2027 verzeichnet bisher mehr Frühbuchungen als die Vorgängermesse | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelpraxis.de | Grundnahrungsmittel günstiger - Discounter senken Butterpreis unter einen Euro | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | horizont.net | Thema: Lukas Kircher - Nachrichten und Informationen im Überblick | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Kaufland
+  Thema passt nicht | lebensmittelpraxis.de | Statistik für Oktober - Umsätze im Lebensmitteleinzelhandel weiter im Sinkflug | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Edeka
+  Thema passt nicht | lebensmittelpraxis.de | Neue Studie - Stimmung im Mittelstand verbessert sich | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Edeka
+  Thema passt nicht | lebensmittelpraxis.de | Lieferdienste - Neue Studie unterstreicht Mehrwert der Plattformarbeit | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Edeka
+  Thema passt nicht | lebensmittelpraxis.de | Weihnachtsgeschäft - Warum Adventskalender mit Spielzeug und Kosmetik so schnell ausverkau | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Edeka
+  Thema passt nicht | lebensmittelpraxis.de | Deutscher Einzelhandel - Weihnachtsgeschäft 2026 startet schwach | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Edeka
+  Thema passt nicht | lebensmittelzeitung.net | Fleischersatz: Project Eaden eröffnet neues Werk | (site:lebensmittelzeitung.net OR site:lebensmittelpraxis.de OR site:supermarktinside.de OR site:horizont.net OR site:absatzwirtschaft.de) Edeka
 
 Gute Quelle abgelehnt? Dann ihre Domain in sources.json eintragen.
