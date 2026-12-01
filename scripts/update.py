@@ -154,6 +154,132 @@ RAW_QUERIES = [
 # LEH: wenige breite Suchen (Google verlangt bei vielen Wörtern ALLE gleichzeitig, das ergab zu oft nichts).
 # Die Einordnung in Handel / Innovation / Wettbewerber / Aktionen erfolgt danach über Schlüsselwörter.
 BRAND_RE = "|".join(re.escape(b) for b in BRANDS)
+BRAND_CTX = (r"lebensmittel|ketchup|mayo|sauce|soße|feinkost|konzern|hersteller|marke|handel|regal|sortiment|"
+             r"produkt|werk\b|umsatz|rückruf|supermarkt|discounter|neu\b|launch")
+
+# ----------------------------------------------------------------------------
+# NAMENS- UND THEMENFILTER (gegen Verwechslungen wie "Heinz-Rudolf Kunze" = Heinz Ketchup)
+# ----------------------------------------------------------------------------
+# Alle Listen hier sind nur die Vorgabe. Du kannst sie OHNE Programmieren in der Datei
+# filter.json (im Hauptordner des Repos) ergänzen oder ersetzen. Fehlt ein Eintrag dort,
+# gilt die Vorgabe von hier. Ablauf je Überschrift (nur LEH-Bereiche, siehe judge()):
+#   1. Ausschlussphrase enthalten?            -> sofort aussortiert
+#   2. Marke als Vor-/Firmenname benutzt?     -> -3 Punkte  (z. B. "Heinz-Rudolf", "Knorr-Bremse")
+#   3. Kultur-/Promi-Wort enthalten?          -> -2 Punkte  (Geburtstag, Konzert, Album ...)
+#   4. Mehrdeutiger Händlername ohne Händlerbezug und nicht aus Fachmedium -> -2 Punkte
+#   Pluspunkte: Produktwort +2 (schwaches Wort +1), Marke +1, Marktwort +1, Fachmedium +1, Händler +1
+# Eine Überschrift braucht mindestens "mindestpunkte" Punkte (Vorgabe 2).
+# Marken, die zugleich Produktnamen sind: "Sriracha-Knappheit" ist normal und kein Firmenname
+PRODUKTMARKEN = ("Tabasco", "Sriracha")
+DEFAULT_FILTER = {
+    "mindestpunkte": 2,
+    "ausschlussphrasen": [
+        "Knorr-Bremse", "Kühne + Nagel", "Kühne+Nagel", "Kuehne+Nagel", "Kühne Logistics", "Kühne-Stiftung",
+        "Kühne Holding", "Hotel Oetker", "Oetker Collection", "Muttertag", "Heinz Rühmann", "Heinz Erhardt",
+        "Heinz-Rudolf Kunze", "Heinz Rudolf Kunze", "Penny Lane",
+    ],
+    # Wörter, die zugleich Marken- und Vornamen sind: "Heinz Müller" ist eine Person, "Heinz Ketchup" nicht
+    "markenvornamen": ["Heinz", "Maggi", "Mutti"],
+    # Danach folgende Großwörter zeigen KEINEN Personennamen an (Heinz Ketchup, Kraft Heinz Company ...)
+    "erlaubte_nachwoerter": [
+        "Ketchup", "Mayo", "Mayonnaise", "Company", "Co", "Deutschland", "Group", "Gruppe", "Foods", "Food",
+        "Europe", "Kitchen", "Salatcreme", "Sauce", "Saucen", "Soße", "Soßen", "Tomato", "Beanz", "Baked",
+        "Werk", "Konzern", "Marke", "AG", "GmbH", "SE", "Unternehmen", "Produkte", "Pasta", "Suppe", "Suppen",
+        "Fix", "Gewürz", "Gewürze", "Würze", "Brühe", "Dressing", "Senf", "Hersteller",
+    ],
+    "kulturwoerter": [
+        "Geburtstag", "Konzert", "Konzerte", "Album", "Tournee", "Tour", "Sänger", "Sängerin", "Schauspieler",
+        "Schauspielerin", "Liedermacher", "Band", "Song", "Film", "Serie", "Roman", "Lesung", "Festival",
+        "gestorben", "verstorben", "Nachruf", "Trauer", "Promi", "Fußball", "Bundesliga", "Tatort",
+        "Hochzeit", "Schlagersänger", "Theater", "Ausstellung", "Kochbuch", "Rezept", "Rezepte",
+    ],
+    # Händlernamen, die auch etwas anderes bedeuten. Ohne eines der Kontextwörter (und außerhalb
+    # von Fachmedien) gibt es Minuspunkte.
+    "mehrdeutige_haendler": ["Penny", "Netto", "Norma", "Globus", "Metro", "Casino", "Dia", "Jumbo"],
+    "haendler_kontext": [
+        "Markt", "Märkte", "Filiale", "Filialen", "Discounter", "Supermarkt", "Handel", "Händler", "Kette",
+        "Lebensmittel", "Sortiment", "Eigenmarke", "Kunden", "Konzern", "Gruppe", "Edeka", "Rewe", "Aldi",
+        "Lidl", "Kaufland", "Preis", "Preise", "Angebot", "Aktion", "Einzelhandel", "LEH",
+    ],
+}
+
+
+def load_filter(root):
+    """Liest filter.json (falls vorhanden) und ergänzt fehlende Einträge mit den Vorgaben."""
+    user = read_json(Path(root) / "filter.json", {})
+    user = user if isinstance(user, dict) else {}
+    f = {}
+    for key, default in DEFAULT_FILTER.items():
+        val = user.get(key)
+        if key == "mindestpunkte":
+            f[key] = val if isinstance(val, int) and not isinstance(val, bool) else default
+        else:
+            f[key] = [str(x) for x in val if str(x).strip()] if isinstance(val, list) else list(default)
+
+    def alt(words):
+        return "|".join(re.escape(w) for w in words) or r"(?!x)x"
+
+    f["_phrase"] = re.compile(alt(f["ausschlussphrasen"]), re.I)
+    f["_culture"] = re.compile(r"(?<!\w)(?:" + alt(f["kulturwoerter"]) + r")(?!\w)", re.I)
+    f["_ambig"] = re.compile(r"(?<!\w)(?:" + alt(f["mehrdeutige_haendler"]) + r")(?!\w)")
+    f["_ctx"] = re.compile(r"(?<!\w)(?:" + alt(f["haendler_kontext"]) + r")", re.I)
+    # Groß-/Kleinschreibung zählt hier bewusst: Namen sind groß geschrieben
+    ok = alt(f["erlaubte_nachwoerter"])
+    f["_firstname"] = re.compile(
+        r"(?<![\w-])(?<!Kraft )(?:" + alt(f["markenvornamen"]) + r")[ -](?!(?:" + ok + r")(?!\w))[A-ZÄÖÜ][a-zäöüß]+")
+    # Marke direkt mit Bindestrich/Plus an einen Firmennamen gehängt: "Knorr-Bremse", "Kühne+Nagel"
+    f["_compound"] = re.compile(
+        r"(?<![\w-])(?:" + alt([b for b in BRANDS if b not in PRODUKTMARKEN]) + r")(?:-|\s?\+\s?)(?!(?:" + ok
+        + r")(?!\w))[A-ZÄÖÜ][a-zäöüß]+")
+    return f
+
+
+def judge(title, section, is_fach, filt):
+    """Bewertet eine Überschrift. Rückgabe: (angenommen?, Grund, Detail).
+    Außerhalb der LEH-Bereiche wird nur auf Namensverwechslungen geprüft."""
+    m = filt["_phrase"].search(title)
+    if m:
+        return False, "Namensverwechslung", f"Ausschlussphrase '{m.group(0)}'"
+    pts, notes = 0, []
+
+    def add(n, why):
+        nonlocal pts
+        pts += n
+        notes.append(f"{n:+d} {why}")
+
+    m = filt["_firstname"].search(title) or filt["_compound"].search(title)
+    if m:
+        if section not in LEH_SECTIONS:
+            return False, "Namensverwechslung", f"Marke als Name '{m.group(0)}'"
+        add(-3, f"Marke als Name '{m.group(0)}'")
+    if section not in LEH_SECTIONS:
+        return True, "", ""
+    if re.search(_STRONG, title, re.I):
+        add(2, "Produktwort")
+    elif re.search(r"(?<!\w)(?:" + _WEAK + r")(?!\w)", title, re.I):
+        add(1, "schwaches Produktwort")
+    if re.search(BRAND_RE, title, re.I):
+        add(1, "Marke")
+    if re.search(MARKT, title, re.I):
+        add(1, "Marktwort")
+    if is_fach:
+        add(1, "Fachmedium")
+    if section == "leh_shop":
+        add(1, "Händler")
+    m = filt["_culture"].search(title)
+    if m:
+        add(-2, f"Kulturwort '{m.group(0)}'")
+    m = filt["_ambig"].search(title)
+    if m and not is_fach and not filt["_ctx"].search(title):
+        add(-2, f"mehrdeutiger Händlername '{m.group(0)}' ohne Händlerbezug")
+    detail = f"Punkte {pts}: " + ", ".join(notes)
+    if pts < filt["mindestpunkte"]:
+        reason = "Kulturmeldung" if any("Kulturwort" in n for n in notes) else (
+            "Namensverwechslung" if any("als Name" in n for n in notes) else "Zu wenig Hinweise")
+        return False, reason, detail
+    return True, "", detail
+
+
 LEH_QUERIES = [
     ("Ketchup OR Mayonnaise OR Mayo", SAUCE),
     ("Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing", SAUCE),
@@ -161,7 +287,8 @@ LEH_QUERIES = [
     ("(Ketchup OR Mayonnaise OR Saucen) (Handel OR Hersteller OR Discounter OR Eigenmarke)", SAUCE),
     ("(Ketchup OR Mayonnaise OR Saucen) (Neuheit OR Launch OR neu OR Innovation)", SAUCE),
     ("(Ketchup OR Mayonnaise OR Saucen OR Grillsauce) (Angebot OR Prospekt OR Aktion)", SAUCE),
-    ("Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella", BRAND_RE),
+    ("Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella",
+     rf"(?=.*(?:{BRAND_RE}))(?=.*(?:{SAUCE}|{BRAND_CTX}))"),
 ]
 
 # Branche: (Suchbegriff, Pflichtwörter)
@@ -395,8 +522,8 @@ class Review:
     def ok(self, host):
         self.accepted[host] = self.accepted.get(host, 0) + 1
 
-    def no(self, reason, host, title, query):
-        self.rejected.append((reason, host or "unbekannt", title, query))
+    def no(self, reason, host, title, query, detail=""):
+        self.rejected.append((reason, host or "unbekannt", title, query, detail))
 
     def text(self, now):
         L = [f"Quellenprüfung vom {now:%d.%m.%Y %H:%M} Uhr", ""]
@@ -405,7 +532,7 @@ class Review:
             L.append(f"  {h}: {n}")
         L += ["", f"Abgelehnt: {len(self.rejected)} Meldungen", "Nach Grund und Quelle:"]
         by = {}
-        for reason, host, _, _ in self.rejected:
+        for reason, host, _, _, _ in self.rejected:
             by[(reason, host)] = by.get((reason, host), 0) + 1
         for (reason, host), n in sorted(by.items(), key=lambda x: -x[1])[:40]:
             L.append(f"  [{reason}] {host}: {n}")
@@ -415,9 +542,9 @@ class Review:
             L += ["", f"Suchen ohne Treffer ({len(self.empty)}):"] + [f"  {q}" for q in self.empty]
         if self.notes:
             L += ["", "Hinweise:"] + [f"  {n}" for n in self.notes]
-        L += ["", "Beispiele abgelehnt (Grund | Quelle | Überschrift | Suche):"]
-        for reason, host, title, query in self.rejected[:REVIEW_REJECT_LINES]:
-            L.append(f"  {reason} | {host} | {title[:90]} | {query}")
+        L += ["", "Beispiele abgelehnt (Grund | Quelle | Überschrift | Suche | Begründung):"]
+        for reason, host, title, query, detail in self.rejected[:REVIEW_REJECT_LINES]:
+            L.append(f"  {reason} | {host} | {title[:90]} | {query}" + (f" | {detail}" if detail else ""))
         L += ["", "Gute Quelle abgelehnt? Dann ihre Domain in sources.json eintragen."]
         return "\n".join(L) + "\n"
 
@@ -538,6 +665,7 @@ def collect_news(fetch, now, cfg, review):
     noise_re = re.compile(NOISE, re.I)
     leh_noise_re = re.compile(LEH_NOISE, re.I)
     junk_re = re.compile(JUNK, re.I)
+    filt = cfg["filter"]
 
     def select(s):
         """Wendet Quelle, Thema, Störer und Dubletten an und gibt höchstens PER_QUERY Treffer zurück."""
@@ -572,6 +700,11 @@ def collect_news(fetch, now, cfg, review):
             if junk_re.search(title):
                 review.no("Seitenmüll", host, title, s.query)
                 continue
+            if s.section != "raw":
+                passed, why, detail = judge(title, s.section, domain_ok(host, cfg["fach"]), filt)
+                if not passed:
+                    review.no(why, host, title, s.query, detail)
+                    continue
             if (skip_re and skip_re.search(title)) or (s.noise and s.section != "bran" and noise_re.search(title)) \
                     or (s.section in LEH_SECTIONS and leh_noise_re.search(title)):
                 review.no("Thema ausgeschlossen", host, title, s.query)
@@ -714,6 +847,7 @@ def run(now=None, force=False, root=ROOT, fetch=http_get, dry_run=False):
     if cfg is None:
         log('Fehler: sources.json fehlt oder enthält keine Liste "de". Es wird nichts geschrieben.')
         return 1
+    cfg["filter"] = load_filter(root)
     if not dry_run:
         data.mkdir(parents=True, exist_ok=True)
 
