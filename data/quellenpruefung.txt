@@ -1,67 +1,66 @@
-Quellenprüfung vom 01.12.2026 00:40 Uhr
+Quellenprüfung vom 01.12.2026 07:24 Uhr
 
-Angenommen: 35 Meldungen von 13 Quellen
-  lebensmittelzeitung.net: 9
+Angenommen: 33 Meldungen von 13 Quellen
+  lebensmittelzeitung.net: 8
   lebensmittelpraxis.de: 5
-  horizont.net: 5
+  topagrar.com: 3
+  horizont.net: 3
   portalspozywczy.pl: 3
   agrarheute.com: 2
   adac.de: 2
   sueddeutsche.de: 2
-  topagrar.com: 2
+  n-tv.de: 1
   faz.net: 1
   ndr.de: 1
   swr.de: 1
-  zeit.de: 1
   wiadomoscihandlowe.pl: 1
 
-Abgelehnt: 726 Meldungen
+Abgelehnt: 800 Meldungen
 Nach Grund und Quelle:
   [Thema passt nicht] portalspozywczy.pl: 101
-  [Thema passt nicht] horizont.net: 96
-  [Thema passt nicht] lebensmittelzeitung.net: 79
+  [Thema passt nicht] horizont.net: 98
+  [Thema passt nicht] lebensmittelzeitung.net: 85
   [Thema passt nicht] lebensmittelpraxis.de: 75
   [Quelle nicht zugelassen] vietnam.vn: 16
-  [Quelle nicht zugelassen] ad-hoc-news.de: 9
-  [Quelle nicht zugelassen] aktiencheck.de: 7
+  [Quelle nicht zugelassen] ad-hoc-news.de: 11
+  [Quelle nicht zugelassen] indexbox.io: 8
+  [Quelle nicht zugelassen] aktiencheck.de: 8
   [Quelle nicht zugelassen] italpassion.fr: 7
-  [Thema passt nicht] thegrocer.co.uk: 7
-  [Thema passt nicht] distrifood.nl: 6
+  [Seitenmüll] lebensmittelpraxis.de: 6
+  [Thema passt nicht] lsa-conso.fr: 6
   [Quelle nicht zugelassen] spottedstarachowice.pl: 6
   [Quelle nicht zugelassen] commodity-board.com: 5
-  [Quelle nicht zugelassen] indexbox.io: 5
-  [Seitenmüll] lebensmittelpraxis.de: 5
+  [Quelle nicht zugelassen] chip.de: 5
   [Quelle nicht zugelassen] packaging-journal.de: 5
-  [Quelle nicht zugelassen] chip.de: 4
-  [Quelle nicht zugelassen] meinbezirk.at: 4
-  [Thema passt nicht] lsa-conso.fr: 4
-  [Quelle nicht zugelassen] hbvl.be: 4
+  [Quelle nicht zugelassen] hbvl.be: 5
+  [Thema passt nicht] distrifood.nl: 5
+  [Thema passt nicht] thegrocer.co.uk: 5
+  [Quelle nicht zugelassen] pilot.wp.pl: 4
   [Quelle nicht zugelassen] simplyrecipes.com: 4
+  [Quelle nicht zugelassen] facebook.com: 4
+  [Quelle nicht zugelassen] augsburger-allgemeine.de: 3
   [Quelle nicht zugelassen] merkur.de: 3
+  [Quelle nicht zugelassen] meinbezirk.at: 3
+  [Quelle nicht zugelassen] rts.ch: 3
   [Quelle nicht zugelassen] tv2000.it: 3
   [Thema passt nicht] ilfattoalimentare.it: 3
-  [Quelle nicht zugelassen] pilot.wp.pl: 3
   [Quelle nicht zugelassen] boop.pl: 3
   [Quelle nicht zugelassen] echodnia.eu: 3
+  [Quelle nicht zugelassen] goodhousekeeping.com: 3
+  [Quelle nicht zugelassen] derwesten.de: 2
   [Quelle nicht zugelassen] swp.de: 2
-  [Quelle nicht zugelassen] augsburger-allgemeine.de: 2
   [Quelle nicht zugelassen] de.marketscreener.com: 2
   [Quelle nicht zugelassen] heute.at: 2
   [Quelle nicht zugelassen] srf.ch: 2
   [Quelle nicht zugelassen] taz.de: 2
-  [Thema ausgeschlossen] sueddeutsche.de: 2
+  [Quelle nicht zugelassen] noen.at: 2
+  [Quelle nicht zugelassen] gaultmillau.ch: 2
   [Quelle nicht zugelassen] freiepresse.de: 2
-  [Quelle nicht zugelassen] ruhrnachrichten.de: 2
-  [Quelle nicht zugelassen] nw.de: 2
-  [Quelle nicht zugelassen] westfalen-blatt.de: 2
-  [Quelle nicht zugelassen] main-echo.de: 2
-  [Quelle nicht zugelassen] suedkurier.de: 2
-  [Quelle nicht zugelassen] euwid-verpackung.de: 2
+  [Quelle nicht zugelassen] saarbruecker-zeitung.de: 2
 
-Suchen ohne Treffer (9):
+Suchen ohne Treffer (8):
   Rapsölpreis Raps Matif Ernte
   Speiseöl Rapsöl Preise Handel
-  Eiermarkt Eier Erzeuger Preise
   site:lebensmittelzeitung.net Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
   site:supermarktinside.de Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
   site:absatzwirtschaft.de Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
@@ -79,27 +78,29 @@ Beispiele abgelehnt (Grund | Quelle | Überschrift | Suche):
   Quelle nicht zugelassen | vietnam.vn | Preise zu Beginn des Tages: Spezialpflaumen 150.000 VND/kg, duftende Kiefern für die Weihn | Eierpreise
   Quelle nicht zugelassen | indexbox.io | USDA-Schaleneierindex 27. November 2026: Gemischte Preise für Käfigware - Nachrichten und  | Eierpreise
   Quelle nicht zugelassen | indexbox.io | USDA meldet höhere Eierpreise bei sich verknappenden Beständen | Eierpreise
-  Quelle nicht zugelassen | vietnam.vn | WHO: In den USA gibt es 3 Fälle einer H5N1-Virusinfektion, darunter 1 Todesfall. | Eierpreise
   Quelle nicht zugelassen | derwesten.de | US-Amerikaner sieht Eier bei Edeka – er kann darüber nur laut lachen | Eier Vogelgrippe Preise
+  Dublette | topagrar.com | Adventsnachfrage hält Eierpreise stabil | Eier Vogelgrippe Preise
+  Quelle nicht zugelassen | dgs-magazin.de | Erst allmähliche Belebung am Eiermarkt | Eiermarkt Eier Erzeuger Preise
+  Quelle nicht zugelassen | augsburger-allgemeine.de | Live-Übersicht: So viel kosten Benzin und Diesel aktuell in unserer Region | Dieselpreis
   Quelle nicht zugelassen | infranken.de | Früher Spar-Sprit, heute Teuer-Treibstoff: Was beim Dieselpreis schiefläuft | Dieselpreis
   Quelle nicht zugelassen | 5min.at | Auslaufende Margen: Darum könnte Sprit wieder teurer werden | Dieselpreis
   Quelle nicht zugelassen | nachrichten.jetzt | Diesel könnte nach Kürzung der Spritpreisbremse über 2 Euro steigen | Dieselpreis
-  Quelle nicht zugelassen | autobild.de | "Mittelfristig wird HVO100 günstiger als herkömmlicher Diesel" | Dieselpreis
   Quelle nicht zugelassen | slobodenpecat.mk | Dieselpreis sinkt um einen Denar, Benzinpreis bleibt gleich – Free Press | Dieselpreis
   Quelle nicht zugelassen | kleinezeitung.at | So günstig wie lange nicht mehr: Slowenien senkt Spritpreise | Dieselpreis
   Quelle nicht zugelassen | vietnam.vn | Trotz stetig sinkender Treibstoffpreise haben viele Transportunternehmen ihre Fahrpreise n | Dieselpreis
   Quelle nicht zugelassen | merkur.de | „Blut, Schweiß und Tränen“: Busse fahren trotz Finanzkrise weiter | Dieselpreis
   Quelle nicht zugelassen | vorarlberg.orf.at | Tanken wird ab Dienstag wieder teurer | Dieselpreis
-  Quelle nicht zugelassen | mainpost.de | Live-Übersicht: So viel kosten Benzin und Diesel aktuell im Landkreis Würzburg | Dieselpreis
   Quelle nicht zugelassen | vietnam.vn | Angesichts sinkender Treibstoffpreise passen Transport- und Lieferunternehmen ihre Tarife  | Dieselpreis
   Quelle nicht zugelassen | vietnam.vn | Wie oft werden die Benzin- und Dieselpreise im Inland bis November 2026 sinken? Sind sie i | Dieselpreis
   Quelle nicht zugelassen | vietnam.vn | Benzin- und Dieselpreise heute, 29. November: Weltweit gab es eine Woche mit uneinheitlich | Dieselpreis
   Quelle nicht zugelassen | swp.de | Landwirtin aus dem Ostalbkreis: Drei Kinder, 300 Schweine und Hühner – wie eine junge Bäue | Dieselpreis
   Quelle nicht zugelassen | netz-trends.de | Dieselpreise: Polen liegt 50 Cent unter Deutschland | Dieselpreis
-  Quelle nicht zugelassen | augsburger-allgemeine.de | Live-Übersicht: So viel kosten Benzin und Diesel aktuell in unserer Region | Dieselpreis
+  Quelle nicht zugelassen | autobild.de | "Mittelfristig wird HVO100 günstiger als herkömmlicher Diesel" | Dieselpreis
+  Quelle nicht zugelassen | mainpost.de | Live-Übersicht: So viel kosten Benzin und Diesel aktuell im Landkreis Würzburg | Dieselpreis
   Quelle nicht zugelassen | grenzecho.net | Diesel wird in Belgien wieder teurer | Dieselpreis
   Dublette | adac.de | Spritpreisdeckel ab 2027: Das müssen Autofahrende jetzt wissen | Dieselpreis Deutschland ADAC
   Quelle nicht zugelassen | teltarif.de | Spritpreise purzeln: Doch Autofahrern droht ein teurer Januar | Dieselpreis Deutschland ADAC
+  Quelle nicht zugelassen | ka-news.de | Wie setzt sich der Spritpreis zusammen? So hoch sind die Steuern bei Benzin und Diesel | Dieselpreis Deutschland ADAC
   Quelle nicht zugelassen | energynewsmagazine.at | Deutsche Spritpreise weiter deutlich gesunken | Dieselpreis Deutschland ADAC
   Quelle nicht zugelassen | tixio.de | News, Wirtschaft: Dieselpreis fällt stärker als Benzinpreis | Dieselpreis Deutschland ADAC
   Quelle nicht zugelassen | nachrichten-heute.net | Dieselpreis fällt stärker als Benzinpreis | Dieselpreis Deutschland ADAC
@@ -126,56 +127,75 @@ Beispiele abgelehnt (Grund | Quelle | Überschrift | Suche):
   Quelle nicht zugelassen | aktiencheck.de | Kraft Heinz-Aktie ist S&P 500 Gewinner: Plus 2 Prozent – Ketchup schlägt KI an einem tiefr | Ketchup OR Mayonnaise OR Mayo
   Quelle nicht zugelassen | aktiencheck.de | Kraft Heinz Aktie: Nasdaq100 Gewinner im Ausverkauf – Ketchup schlägt KI | Ketchup OR Mayonnaise OR Mayo
   Quelle nicht zugelassen | ad-hoc-news.de | Wirbelsäulenschmerzen: Mayo Clinic setzt auf koordinierte Facharzt-Diagnostik | Ketchup OR Mayonnaise OR Mayo
+  Quelle nicht zugelassen | chip.de | Profi-Koch verrät: Diese 3 Fehler machen Hobbyköche immer wieder | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
+  Quelle nicht zugelassen | tele.at | Die Wahrheit über Feinkost von Aldi und Lidl" | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
   Quelle nicht zugelassen | food-monitor.de | Eskinivvach Burger Eschwege startet wieder die beliebten Burger Raclette Boxen | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
   Quelle nicht zugelassen | kurt-gifhorn.de | An dieser Weihnachtsbude muss man schlürfen: Wiertz Genussvoll bietet in Gifhorn Bio-Glühw | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
-  Quelle nicht zugelassen | joyn.de | "SAT.1 - Frühstücksfernsehen am Sonntag": Rote-Bete-Carpaccio | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
-  Quelle nicht zugelassen | tele.at | Die Wahrheit über Premium-Eigenmarken von Aldi/Lidl | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
+  Quelle nicht zugelassen | radiobeo.ch | BeO-Adventskalender | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
+  Quelle nicht zugelassen | indexbox.io | Prognose für Hot-Sauce-Pulver bis 2035: Nachfrage zieht dank Snack-Würzung und Clean-Label | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
   Quelle nicht zugelassen | hna.de | Dringende Warnung bei Lidl: Warum Kunden diese Gänsebrust auf keinen Fall mehr essen sollt | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
   Quelle nicht zugelassen | chip.de | Kochschinken: Die rosa Scheiben aus dem Supermarkt sind nicht immer das, was sie versprech | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
+  Quelle nicht zugelassen | waltroper-zeitung.de | Weihnachtliche Geschenkideen aus Geschäften in Waltrop: Deko, Weine, Bücher und mehr | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
+  Quelle nicht zugelassen | ad-hoc-news.de | Bosch ErgoMaster Serie 6 MSM6M810 - 1200 Watt für Suppen | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
+  Quelle nicht zugelassen | plus.rtl.de | Folge 88: Nachfrage ist noch kein Geschäft | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
+  Quelle nicht zugelassen | gaultmillau.ch | Chef Alessandro, die Müllerin & der Metzger | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
   Quelle nicht zugelassen | freiepresse.de | „Yannick ist ein Glücksfall für Reichenbach“: Spitzenkoch aus Frankreich eröffnet Feinkost | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
   Quelle nicht zugelassen | chip.de | Beliebtes Weihnachtsessen: Eine ungewöhnliche Zutat macht Kartoffelsalat zum Highlight | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
+  Quelle nicht zugelassen | scwiedenbrueck.de | Kein Spiel gegen Köln | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
+  Thema passt nicht | swr.de | Salate als Grillbeilage: Kartoffelsalat, Nudelsalat, Reissalat & Co. | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
   Quelle nicht zugelassen | chip.de | Weihnachtsbraten wird trocken? Profi-Koch empfiehlt, nicht nach der Uhr zu garen | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
+  Quelle nicht zugelassen | saarbruecker-zeitung.de | Serie Woran arbeiten Sie gerade?: Wie Gerd Leinenbach im Keller neue Feinkost austüftelt | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
+  Quelle nicht zugelassen | news.de | Flohmarkt bei Stuttgart: Alle Flohmarkt-Highlights im Überblick | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
+  Quelle nicht zugelassen | news.de | Flohmarkt bei Ludwigsburg: Hallenflohmarkt in Backnang und weitere Märkte | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
   Quelle nicht zugelassen | sortiraparis.com | Violette Sauvage: kostenloser Secondhand-Kleidermarkt im Palais de la Femme am 28. und 29. | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
   Quelle nicht zugelassen | pz-news.de | 50 Jahre Feinkost Müssle in Pforzheim: Genussmeile lockt mit internationalen Spezialitäten | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
-  Quelle nicht zugelassen | augsburger-allgemeine.de | „Wir sind sehr stolz auf unser Lebenswerk“: Die Zwillingsbrüder Kahn feiern 85. Geburtstag | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
   Quelle nicht zugelassen | fischmagazin.de | Praxisworkshop: Feinkost – Emulsionsstabilität, Haltbarkeit | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
-  Quelle nicht zugelassen | ruhrnachrichten.de | Im Karstadt-Keller liegt Dortmunds KaDeWe Hier gab es früher das, was es sonst nirgendwo g | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
-  Quelle nicht zugelassen | wz.de | Wurst am Stiel mit Knusperhülle: Korean Corndogs | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
+  Quelle nicht zugelassen | news.jkn.co.kr | Koreanische Saucen von Baek Jong-won als marinierte Fleischprodukte in thailändischem Mitg | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
+  Quelle nicht zugelassen | maerkischer-bote.de | Kunella investiert in neue Lagerhalle | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
+  Quelle nicht zugelassen | medianet.at | Neue B2B-Website – mnews | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
+  Seitenmüll | lebensmittelpraxis.de | Beliebteste Suppen und Saucen | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
+  Quelle nicht zugelassen | augsburger-allgemeine.de | „Wir sind sehr stolz auf unser Lebenswerk“: Die Zwillingsbrüder Kahn feiern 85. Geburtstag | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
+  Quelle nicht zugelassen | news.at | Wurst am Stiel mit Knusperhülle: Korean Corndogs | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
   Quelle nicht zugelassen | vietnam.vn | Yen Dung Ward vervollständigt Dossiers zur Beantragung der Anerkennung von 3 weiteren OCOP | "Hot Sauce" OR Sriracha OR Chilisauce OR Tabasco OR Sambal
   Quelle nicht zugelassen | indexbox.io | Prognose für Hot-Sauce-Pulver bis 2035: Nachfrage zieht dank Snack-Würzung und Clean-Label | "Hot Sauce" OR Sriracha OR Chilisauce OR Tabasco OR Sambal
+  Quelle nicht zugelassen | joyn.ch | "Beef Club"-Finale: Marianne Pfisters Rezept für Siedfleisch mit Apfel-Radisli-Vinaigrette | "Hot Sauce" OR Sriracha OR Chilisauce OR Tabasco OR Sambal
   Quelle nicht zugelassen | oe24.at | Sensation: Kärntner holt achten Weltmeistertitel für Chilisaucen | "Hot Sauce" OR Sriracha OR Chilisauce OR Tabasco OR Sambal
   Quelle nicht zugelassen | meinbezirk.at | "Endgegner" schlägt zu: Klagenfurter holt nächsten Chili-Weltmeistertitel | "Hot Sauce" OR Sriracha OR Chilisauce OR Tabasco OR Sambal
-  Quelle nicht zugelassen | mz.de | Streetfood-Snack für daheim: Wurst am Stiel mit Knusperhülle: Korean Corndogs | "Hot Sauce" OR Sriracha OR Chilisauce OR Tabasco OR Sambal
   Quelle nicht zugelassen | ad-hoc-news.de | Bosch MUM58720 CreationLine - 2,7 kg Teig für Familien | (Ketchup OR Mayonnaise OR Saucen) (Handel OR Hersteller OR Discounter OR Eigenmarke)
   Quelle nicht zugelassen | ad-hoc-news.de | Braun MultiQuick 9 MQ 9135XI für 83,90 Euro - 1.200 Watt Power | (Ketchup OR Mayonnaise OR Saucen) (Handel OR Hersteller OR Discounter OR Eigenmarke)
   Quelle nicht zugelassen | ad-hoc-news.de | Bosch ErgoMaster Serie 6 MSM6M810 - 1200 Watt für Suppen | (Ketchup OR Mayonnaise OR Saucen) (Handel OR Hersteller OR Discounter OR Eigenmarke)
+  Quelle nicht zugelassen | indexbox.io | Markt für proteinangereicherte Würzzutaten bis 2035: Clean-Label-Proteine treiben das Wach | (Ketchup OR Mayonnaise OR Saucen) (Handel OR Hersteller OR Discounter OR Eigenmarke)
   Quelle nicht zugelassen | italpassion.fr | Laut dem Sammler „Ketchup Senf“ toleriert Ferrari Umbauten an seinen Autos – außer in eine | (Ketchup OR Mayonnaise OR Saucen) (Handel OR Hersteller OR Discounter OR Eigenmarke)
-  Quelle nicht zugelassen | falstaff.com | IRO Sushi eröffnet in Deutschland | (Ketchup OR Mayonnaise OR Saucen) (Handel OR Hersteller OR Discounter OR Eigenmarke)
   Quelle nicht zugelassen | meinbezirk.at | "Endgegner" schlägt zu: Klagenfurter holt nächsten Chili-Weltmeistertitel | (Ketchup OR Mayonnaise OR Saucen) (Handel OR Hersteller OR Discounter OR Eigenmarke)
   Seitenmüll | lebensmittelpraxis.de | Beliebteste Suppen und Saucen | (Ketchup OR Mayonnaise OR Saucen) (Handel OR Hersteller OR Discounter OR Eigenmarke)
   Quelle nicht zugelassen | ad-hoc-news.de | Braun MultiQuick 9 MQ 9135XI für 83,90 Euro - für harte Zutaten | (Ketchup OR Mayonnaise OR Saucen) (Handel OR Hersteller OR Discounter OR Eigenmarke)
   Quelle nicht zugelassen | aktiencheck.de | Kraft Heinz-Aktie ist S&P 500 Gewinner: Plus 2 Prozent – Ketchup schlägt KI an einem tiefr | (Ketchup OR Mayonnaise OR Saucen) (Handel OR Hersteller OR Discounter OR Eigenmarke)
   Quelle nicht zugelassen | taz.de | Buch über den oft gering geschätzten Ketchup: Ein Tasting zusammen mit den Autoren | (Ketchup OR Mayonnaise OR Saucen) (Neuheit OR Launch OR neu OR Innovation)
-  Quelle nicht zugelassen | mobile.luzernerzeitung.ch | Noah Di Bettschen: So verarbeitet er Schmerz zu Kunst | (Ketchup OR Mayonnaise OR Saucen) (Neuheit OR Launch OR neu OR Innovation)
+  Quelle nicht zugelassen | nw.de | Weihnachtsmarkt, aber vegan? Auswahl in Bielefeld reicht von Grünkohl bis Lahmacun | (Ketchup OR Mayonnaise OR Saucen OR Grillsauce) (Angebot OR Prospekt OR Aktion)
   Quelle nicht zugelassen | aktiencheck.de | Kraft Heinz Aktie: Nasdaq100 Verlierer mit 4,3 Prozent Minus – wenn Ketchup plötzlich kein | (Ketchup OR Mayonnaise OR Saucen OR Grillsauce) (Angebot OR Prospekt OR Aktion)
-  Quelle nicht zugelassen | nw.de | Weihnachtsmarkt, aber vegan? Das geht in Bielefeld: von Grünkohl bis Lahmacun | (Ketchup OR Mayonnaise OR Saucen OR Grillsauce) (Angebot OR Prospekt OR Aktion)
   Quelle nicht zugelassen | freiepresse.de | Rochlitz: Diakonie hilft im Advent Bedürftigen mit Lebensmitteln und Geschenken | (Ketchup OR Mayonnaise OR Saucen OR Grillsauce) (Angebot OR Prospekt OR Aktion)
   Quelle nicht zugelassen | baltrum-online.de | Watt‘n Grill Frittenaktion | (Ketchup OR Mayonnaise OR Saucen OR Grillsauce) (Angebot OR Prospekt OR Aktion)
   Quelle nicht zugelassen | indexbox.io | Prognose für Hot-Sauce-Pulver bis 2035: Nachfrage zieht dank Snack-Würzung und Clean-Label | (Ketchup OR Mayonnaise OR Saucen OR Grillsauce) (Angebot OR Prospekt OR Aktion)
+  Quelle nicht zugelassen | gaultmillau.ch | Chef Alessandro, die Müllerin & der Metzger | (Ketchup OR Mayonnaise OR Saucen OR Grillsauce) (Angebot OR Prospekt OR Aktion)
+  Quelle nicht zugelassen | indexbox.io | Markt für proteinangereicherte Würzzutaten bis 2035: Clean-Label-Proteine treiben das Wach | (Ketchup OR Mayonnaise OR Saucen OR Grillsauce) (Angebot OR Prospekt OR Aktion)
   Quelle nicht zugelassen | meilenoptimieren.com | SWISS Taste of Switzerland ab Dezember 2026: Spitzenküche aus dem Kanton Wallis | (Ketchup OR Mayonnaise OR Saucen OR Grillsauce) (Angebot OR Prospekt OR Aktion)
   Quelle nicht zugelassen | westfalen-blatt.de | Was Paderborns Weihnachtsmarkt kulinarisch zu bieten hat | (Ketchup OR Mayonnaise OR Saucen OR Grillsauce) (Angebot OR Prospekt OR Aktion)
-  Thema ausgeschlossen | sueddeutsche.de | Dieser Titel ist ein Befehl: „Kochen mit Ketchup“ - Kultur - SZ.de | (Ketchup OR Mayonnaise OR Saucen OR Grillsauce) (Angebot OR Prospekt OR Aktion)
   Quelle nicht zugelassen | netzwelt.de | Mit Dampf statt Chemie: Saugwischer mit Testnote 1,4 dampft den Boden sauber | (Ketchup OR Mayonnaise OR Saucen OR Grillsauce) (Angebot OR Prospekt OR Aktion)
   Quelle nicht zugelassen | presseportal.de | Wilde Wichtel Wochen: Mit McDonald's Deutschland in die Magie von Weihnachten starten | (Ketchup OR Mayonnaise OR Saucen OR Grillsauce) (Angebot OR Prospekt OR Aktion)
   Quelle nicht zugelassen | vegconomist.de | Veganuary: Walter Rau zeigt vegane Beurre blanc mit Eleplant für Profiküchen | (Ketchup OR Mayonnaise OR Saucen OR Grillsauce) (Angebot OR Prospekt OR Aktion)
+  Quelle nicht zugelassen | aktiencheck.de | Knorr-Bremse Aktie: Höchste Marge seit fünf Jahren, aber schwacher Bahn-Auftragseingang –  | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
+  Quelle nicht zugelassen | noen.at | Langjährige IT-Legende am Neunkirchner Klinikum geht in den Ruhestand | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
+  Quelle nicht zugelassen | ruhrnachrichten.de | Heinz Bahls war immer da: Blau-Weiß Huckarde trauert um seinen Mann für alles | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
+  Quelle nicht zugelassen | ahrensburg-portal.de | Bargteheide: "Peter Alexander und Heinz Erhardt" am 01.12.2026, 20 Uhr | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
+  Quelle nicht zugelassen | derwesten.de | Komplett daneben! Mit seiner Musiala-Attacke erweist Rummenigge dem FC Bayern einen Bärend | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
   Quelle nicht zugelassen | aktiencheck.de | Kraft Heinz Aktie: Nasdaq100 Verlierer mit 4,3 Prozent Minus – wenn Ketchup plötzlich kein | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
   Quelle nicht zugelassen | tradersunion.com | Kraft-Heinz-Aktie fällt, da die Unterstützung bei 25,58 $ einige Käufer anzieht | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
   Quelle nicht zugelassen | main-echo.de | Mitreißende Spielfreude bei Musik ohne Schubladen | Foto: Heinz Linduschka | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
+  Quelle nicht zugelassen | spox.com | "Spieler waren geschockt": Rummenigge-Aussagen über Jamal Musiala sorgten für Aufruhr unte | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
   Quelle nicht zugelassen | meinbezirk.at | Neunkirchen: Stadt reduziert ihre gebührenpflichtigen Park-Zonen | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
   Quelle nicht zugelassen | finanzen.net | Knorr-Bremse-Aktie: Das sind die Expertenmeinungen des Monats November | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
   Quelle nicht zugelassen | finanzen.ch | Knorr-Bremse-Aktie: Das sind die Expertenmeinungen des Monats November | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
   Quelle nicht zugelassen | zugerzeitung.ch | «Wachstum ist kein Selbstzweck» | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
-  Quelle nicht zugelassen | bote.ch | «Wachstum ist kein Selbstzweck» | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
   Quelle nicht zugelassen | radiodrei.de | Sänger, Schriftsteller, Liedermacher - Heinz Rudolf Kunze zum 70. Geburtstag | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
   Quelle nicht zugelassen | on.orf.at | Hinter den Schlagzeilen: Heinz Marecek zu: "Die Platin-ROMY für das Lebenswerk geht an Hei | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
   Quelle nicht zugelassen | mein-klagenfurt.at | Erstes Arbeitsgespräch mit interimistischem Stadtwerke-Vorstand DI Heinz Koch | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
@@ -184,13 +204,13 @@ Beispiele abgelehnt (Grund | Quelle | Überschrift | Suche):
   Quelle nicht zugelassen | nius.de | Waldis „Eigentore der Woche“: Uli Hoeneß und Karl-Heinz Rummenigge | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
   Quelle nicht zugelassen | sportbild.bild.de | Handball-Knall! Knorr-Klub feuert Erfolgstrainer | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
   Quelle nicht zugelassen | skispringen.com | DSV-Wechsel vor Wisla? Bundestrainer hat zwei Skispringerinnen angezählt | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
+  Quelle nicht zugelassen | allgemeine-zeitung.de | Heinz-Erhardt-Abend im Amtsgericht | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
   Quelle nicht zugelassen | rp-online.de | Ratinger Original: Der singende Wirt begeistert Generationen | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
   Quelle nicht zugelassen | ga-online.de | Wiederwahl: Heinz Wiemers bleibt Ortsbürgermeister von Ihren | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
   Quelle nicht zugelassen | ad-hoc-news.de | Knorr-Bremse-Aktie bei 97,15 Euro: 0,73 Prozent höher vor Xetra | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
   Quelle nicht zugelassen | westfalen-blatt.de | Steinheimer Unternehmer Willi Spier seit 70 Jahren im Liederkranz | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
   Quelle nicht zugelassen | fnp.de | Sicherheitsberater warnen: „Name und Adresse sind schon zu viel" | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
   Quelle nicht zugelassen | de.investing.com | Kraft Heinz: 6,4% Dividendenrendite — Fang oder Falle? | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
-  Quelle nicht zugelassen | tv.orf.at | Hinter den Schlagzeilen | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
   Quelle nicht zugelassen | de.marketscreener.com | Estrella Resources Limited gibt den Rücktritt von Chris Daws als nicht geschäftsführender  | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
   Quelle nicht zugelassen | merkur.de | Karl-Heinz Rummenigge erkrankt – Marketing-Chef springt für wichtigen Termin ein | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
   Quelle nicht zugelassen | main-echo.de | Von Geistern und Stadtgeschichte: Lilli Chapeau erzählt 6 Klingenberger Frauenschicksale | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
@@ -199,26 +219,5 @@ Beispiele abgelehnt (Grund | Quelle | Überschrift | Suche):
   Quelle nicht zugelassen | boersen-zeitung.de | Hornbach treibt Generationenwechsel voran | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
   Quelle nicht zugelassen | aktiencheck.de | Knorr-Bremse Aktie: Plus 6,8 Prozent in einer Woche – nimmt der Bremsenspezialist jetzt Ku | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
   Quelle nicht zugelassen | swp.de | „Familie Heinz Becker – Alle Jahre wieder“: Die Sendetermine stehen fest | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
-  Quelle nicht zugelassen | nw.de | Oerlinghauser Heinz-Sielmann-Schule gibt Viertklässlern Einblicke in den Schulalltag | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
-  Quelle nicht zugelassen | meinbezirk.at | Tischtennissport: Ergebnisse Tiroler Mannschaftsmeisterschaft | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
-  Quelle nicht zugelassen | suedkurier.de | Streit bei den Freien Wählern: Heinz Thomann widerspricht der Aussage von Fred Thelen | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
-  Quelle nicht zugelassen | ruhrnachrichten.de | 365 Tage in 5 Minuten: Selms Bürgermeister Mors über Erfolge, Ärger und offene Baustellen | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
-  Quelle nicht zugelassen | bellevue.nzz.ch | Die Wanderung vom Unteren zum Oberen Hauenstein eröffnet den Blick über die Nebelgrenze | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
-  Quelle nicht zugelassen | nzz.ch | Der Strippenzieher hinter der Jungfrau: Heinz Karrer kauft die Bahnen am Schilthorn | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
-  Thema passt nicht | lebensmittelpraxis.de | Produkte des Jahres 2027: Deutschlands beliebteste Lebensmittel | site:lebensmittelpraxis.de Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
-  Seitenmüll | lebensmittelpraxis.de | Beliebteste Suppen und Saucen | site:lebensmittelpraxis.de Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
-  Seitenmüll | lebensmittelpraxis.de | Beliebteste Dressings und Würzsoßen | site:lebensmittelpraxis.de Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
-  Seitenmüll | lebensmittelpraxis.de | Beliebteste Suppen und Saucen | site:lebensmittelpraxis.de Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
-  Seitenmüll | lebensmittelpraxis.de | Beliebteste Suppen und Saucen | site:lebensmittelpraxis.de Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
-  Thema passt nicht | lebensmittelpraxis.de | Beliebteste Tiefkühlkost | site:lebensmittelpraxis.de Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
-  Thema passt nicht | lebensmittelpraxis.de | Beliebteste Molkereiprodukte | site:lebensmittelpraxis.de Ketchup OR Mayonnaise OR Mayo OR Saucen OR Pastasauce OR "Hot Sauce" OR Feinkost OR Dressing OR Dip
-  Thema passt nicht | lebensmittelzeitung.net | wenco: Vakuum Dose | site:lebensmittelzeitung.net
-  Thema passt nicht | lebensmittelzeitung.net | LZ Audio News: Datenleck bei Dienstleister trifft dm und Rossmann | site:lebensmittelzeitung.net
-  Thema passt nicht | lebensmittelzeitung.net | Nahversorgung: Erster Smart Store mit MCS-Konzept eröffnet | site:lebensmittelzeitung.net
-  Thema passt nicht | lebensmittelzeitung.net | Cybersecurity: Datenleck bei Dienstleister trifft dm und Rossmann | site:lebensmittelzeitung.net
-  Thema passt nicht | lebensmittelzeitung.net | Statistisches Bundesamt: Inflationsrate sinkt im November auf 2,6 Prozent | site:lebensmittelzeitung.net
-  Thema passt nicht | lebensmittelzeitung.net | E-Commerce: Otto zieht positive Bilanz zum Black Friday | site:lebensmittelzeitung.net
-  Thema passt nicht | lebensmittelzeitung.net | Brauereien : Maximilian Kranz steigt bei Radeberger auf | site:lebensmittelzeitung.net
-  Thema passt nicht | lebensmittelzeitung.net | Vitamine und Co.: Verbraucher greifen bei OTC-Ware meist zu Bewährtem | site:lebensmittelzeitung.net
 
 Gute Quelle abgelehnt? Dann ihre Domain in sources.json eintragen.
