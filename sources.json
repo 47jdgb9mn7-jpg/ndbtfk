@@ -1,6 +1,30 @@
 {
-  "hinweis": "Nur Meldungen von diesen Webseiten (Domains) werden übernommen. Eine Domain hinzufügen: neue Zeile in die passende Liste, Anführungszeichen und Komma beachten. Welche Quellen abgelehnt wurden, steht in data/quellenpruefung.txt.",
+  "hinweis": "Nur Meldungen von diesen Webseiten (Domains) werden übernommen. 'de_fach' sind Fach- und Amtsquellen: Sie gelten für alle Themen. Alle übrigen Domains in 'de' sind allgemeine Medien: Sie gelten bei Rohstoffen, Diesel und Branche, im LEH-Bereich (Ketchup, Mayo, Saucen) aber nur, wenn die Überschrift Marktbezug hat (Hersteller, Handel, Preis, Sortiment ...). 'sperrliste' schließt eine Domain immer aus. Neue Domain: neue Zeile in die passende Liste, Anführungszeichen und Komma beachten. Was abgelehnt wurde, steht in data/quellenpruefung.txt.",
   "erlaube_alle_de_domains": false,
+  "sperrliste": [],
+  "de_fach": [
+    "lebensmittelzeitung.net",
+    "lebensmittelpraxis.de",
+    "supermarktinside.de",
+    "horizont.net",
+    "absatzwirtschaft.de",
+    "hde.de",
+    "bundeskartellamt.de",
+    "ble.de",
+    "bmel.de",
+    "destatis.de",
+    "ufop.de",
+    "ovid-verband.de",
+    "topagrar.com",
+    "agrarheute.com",
+    "proplanta.de",
+    "wochenblatt-dlv.de",
+    "bauernverband.de",
+    "verbraucherzentrale.de",
+    "foodwatch.org",
+    "test.de",
+    "einzelhandel.de"
+  ],
   "de": [
     "lebensmittelzeitung.net",
     "lebensmittelpraxis.de",
@@ -45,14 +69,81 @@
     "reuters.com",
     "test.de",
     "verbraucherzentrale.de",
-    "foodwatch.org"
+    "foodwatch.org",
+    "autobild.de",
+    "merkur.de",
+    "derwesten.de",
+    "rp-online.de",
+    "ksta.de",
+    "mopo.de",
+    "fr.de",
+    "tz.de",
+    "packaging-journal.de",
+    "einzelhandel.de"
   ],
   "eu": {
-    "Frankreich": ["lsa-conso.fr", "lesechos.fr", "lemonde.fr", "lefigaro.fr", "francetvinfo.fr", "liberation.fr", "ouest-france.fr", "reuters.com"],
-    "Niederlande": ["distrifood.nl", "nu.nl", "nos.nl", "fd.nl", "nrc.nl", "volkskrant.nl", "rtlnieuws.nl", "reuters.com"],
-    "Italien": ["ilsole24ore.com", "repubblica.it", "corriere.it", "ansa.it", "ilfattoalimentare.it", "largoconsumo.info", "reuters.com"],
-    "Spanien": ["elpais.com", "expansion.com", "elmundo.es", "lavanguardia.com", "europapress.es", "alimarket.es", "efeagro.com", "reuters.com"],
-    "Polen": ["wiadomoscihandlowe.pl", "portalspozywczy.pl", "rp.pl", "pap.pl", "bankier.pl", "money.pl", "wyborcza.pl", "reuters.com"],
-    "Großbritannien": ["thegrocer.co.uk", "grocerygazette.co.uk", "retailgazette.co.uk", "bbc.co.uk", "theguardian.com", "telegraph.co.uk", "independent.co.uk", "ft.com", "reuters.com"]
+    "Frankreich": [
+      "lsa-conso.fr",
+      "lesechos.fr",
+      "lemonde.fr",
+      "lefigaro.fr",
+      "francetvinfo.fr",
+      "liberation.fr",
+      "ouest-france.fr",
+      "reuters.com"
+    ],
+    "Niederlande": [
+      "distrifood.nl",
+      "nu.nl",
+      "nos.nl",
+      "fd.nl",
+      "nrc.nl",
+      "volkskrant.nl",
+      "rtlnieuws.nl",
+      "reuters.com",
+      "retaildetail.eu"
+    ],
+    "Italien": [
+      "ilsole24ore.com",
+      "repubblica.it",
+      "corriere.it",
+      "ansa.it",
+      "ilfattoalimentare.it",
+      "largoconsumo.info",
+      "reuters.com"
+    ],
+    "Spanien": [
+      "elpais.com",
+      "expansion.com",
+      "elmundo.es",
+      "lavanguardia.com",
+      "europapress.es",
+      "alimarket.es",
+      "efeagro.com",
+      "reuters.com"
+    ],
+    "Polen": [
+      "wiadomoscihandlowe.pl",
+      "portalspozywczy.pl",
+      "rp.pl",
+      "pap.pl",
+      "bankier.pl",
+      "money.pl",
+      "wyborcza.pl",
+      "reuters.com"
+    ],
+    "Großbritannien": [
+      "thegrocer.co.uk",
+      "grocerygazette.co.uk",
+      "retailgazette.co.uk",
+      "bbc.co.uk",
+      "theguardian.com",
+      "telegraph.co.uk",
+      "independent.co.uk",
+      "ft.com",
+      "reuters.com",
+      "retail-week.com",
+      "just-food.com"
+    ]
   }
 }
