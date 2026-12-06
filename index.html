@@ -1,448 +1,110 @@
-<!DOCTYPE html>
-<html lang="de">
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
 <head>
-<meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
-<title>NDBTFK.de</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23171717'/%3E%3Crect x='7' y='8' width='18' height='3' fill='%231F5BF5'/%3E%3Crect x='7' y='15' width='18' height='3' fill='%23FFFFFF'/%3E%3Crect x='7' y='22' width='11' height='3' fill='%23FFFFFF'/%3E%3C/svg%3E">
-<style>
-:root{--bg:#FFFFFF;--surface:#FFFFFF;--ink:#171717;--text:#333333;--muted:#6B6B6B;--line:#DADADA;--light:#F3F3F3;--chip:#F3F3F3;--accent:#1F5BF5;--accent-hover:#1745B8;--up:#1F5BF5;--down:#333333;color-scheme:light}
-html{scroll-padding-top:56px;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-*{box-sizing:border-box}
-body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--text);font:400 16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 18px 48px}
-.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-header{padding:28px 0 8px}
-h1,h2{color:var(--ink)}
-h1{font-size:clamp(26px,4.5vw,40px);line-height:1.1;margin:0 0 6px;letter-spacing:-.02em;font-weight:700}
-.sub{color:var(--muted);margin:0;max-width:60ch}
-.badge{display:inline-block;margin-top:12px;padding:4px 10px;border:1px solid var(--accent);border-radius:999px;font-size:13px;font-weight:600}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:18px 0 0;display:flex;gap:4px;overflow-x:auto}
-nav a{padding:12px 14px;color:var(--muted);text-decoration:none;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent}
-nav a:hover,nav a:focus-visible{color:var(--accent-hover);border-color:var(--accent-hover);outline:none}
-nav a.active{color:var(--accent);border-color:var(--accent)}
-.cnt{font-weight:500;font-size:13px;margin-left:4px}
-section{padding:30px 0}
-section.alt{background:var(--light);box-shadow:0 0 0 100vmax var(--light);clip-path:inset(0 -100vmax)}
-h2{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
-h2::before{content:"";display:block;width:28px;height:3px;background:var(--accent);margin-bottom:8px}
-h3{font-size:18px;margin:26px 0 10px;color:var(--ink)}
-.lead{color:var(--muted);margin:0 0 16px;font-size:15px}
-.toolbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:16px 0 0}
-.toolbar input[type=search]{font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-width:220px;flex:1 1 220px;max-width:420px}
-.toolbar input[type=search]:hover{border-color:var(--accent-hover)}
-.toolbar label.chk{display:flex;gap:6px;align-items:center;font-weight:600;font-size:14px;color:var(--ink);cursor:pointer}
-.toolbar input:focus-visible,.toolbar button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.linkbtn{background:none;border:0;padding:6px 4px;font:inherit;font-weight:600;font-size:14px;color:var(--accent);cursor:pointer;text-decoration:underline}
-.linkbtn:hover{color:var(--accent-hover)}
-.linkbtn[hidden]{display:none}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
-.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
-.kpi .name{font-weight:600;color:var(--muted);font-size:14px}
-.kpi .val{font-size:32px;font-weight:700;letter-spacing:-.02em;margin:2px 0;color:var(--ink)}
-.kpi .val small{font-size:14px;font-weight:500;color:var(--muted);margin-left:4px;letter-spacing:0}
-.deltas{display:flex;gap:16px;font-size:14px;font-weight:600}
-.deltas span em{font-style:normal;font-weight:400;color:var(--muted);margin-left:4px}
-.up{color:var(--up)}.down{color:var(--down)}
-.kpi svg{display:block;width:100%;height:46px;margin-top:10px}
-.kpi .range,.kpi .src{font-size:13px;color:var(--muted);margin-top:6px}
-.kpi .stale{color:var(--ink);font-weight:600}
-.kpi.alert{border-color:var(--accent);border-width:2px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:6px 12px;border-radius:999px;font-family:inherit;font-weight:600;font-size:14px;line-height:1.2;cursor:pointer}
-.chip:hover{border-color:var(--accent-hover);color:var(--accent-hover)}
-.chip[aria-pressed="true"]{background:var(--accent);color:#FFFFFF;border-color:var(--accent)}
-.chip[aria-pressed="true"]:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:#FFFFFF}
-.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.feed{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:10px}
-.feed li{padding:14px 16px;border-top:1px solid var(--line)}
-.feed li:first-child{border-top:0}
-.feed a{color:var(--accent);font-weight:600;text-decoration:none}
-.feed a:hover{color:var(--accent-hover);text-decoration:underline}
-.feed a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.meta{display:flex;flex-wrap:wrap;gap:8px 12px;color:var(--muted);font-size:13px;margin-top:4px}
-.tag{background:var(--chip);border-radius:4px;padding:1px 7px;font-weight:600;color:var(--ink)}
-.pay{border:1px solid var(--line);border-radius:4px;padding:0 6px;font-size:12px}
-.new{background:var(--accent);color:#FFFFFF;border-radius:4px;padding:1px 7px;font-weight:700;font-size:12px}
-.empty{padding:16px;color:var(--muted)}
-.ttl{font-weight:600;color:var(--ink)}
-.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin:0 0 16px}
-.tab{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font-family:inherit;font-weight:600;font-size:15px;line-height:1.2;color:var(--muted);cursor:pointer;white-space:nowrap}
-.tab:hover{color:var(--accent-hover)}
-.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
-.tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:0 0 14px}
-.controls label{font-weight:600;font-size:14px;color:var(--ink)}
-.controls .chips{margin:0}
-.daypick{display:none;margin:12px 0 0 12px;font-weight:600;font-size:14px;color:var(--ink)}
-.daypick.on{display:inline-block}
-select{font-family:inherit;font-weight:500;font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin-left:8px}
-select:hover{border-color:var(--accent-hover)}
-select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.status{display:none;margin:14px 0 0;padding:12px 14px;background:var(--light);border-left:4px solid var(--accent);color:var(--ink);font-weight:600;font-size:15px}
-.status.on{display:block}
-.status.error{border-left-color:var(--ink)}
-.tablewrap{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
-thead th{border-top:0;color:var(--muted);font-size:13px;font-weight:600}
-td.nowrap{white-space:nowrap}
-td a{color:var(--accent);font-weight:600;text-decoration:none}
-td a:hover{color:var(--accent-hover);text-decoration:underline}
-@media (max-width:640px){
-  table,tbody,tr,td{display:block;width:100%}
-  thead{display:none}
-  tr{border-top:1px solid var(--line);padding:10px 14px}
-  tr:first-child{border-top:0}
-  td{border:0;padding:2px 0}
-  td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-size:13px;font-weight:600}
-}
-footer{margin-top:40px;color:var(--muted);font-size:13px;max-width:70ch}
-@media print{
-  nav,.toolbar,.daypick,.chips,.tabs,.controls,.status{display:none!important}
-  section,section.alt{padding:14px 0;box-shadow:none;background:#fff;clip-path:none;break-inside:avoid-page}
-  .feed,.kpi,.tablewrap{border-color:#999}
-  a{color:#000!important;text-decoration:none!important}
-}
-</style>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.7">
+  <style type="text/css">
+    body {background-color: #0e0e0e}
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 16.0px '.SF NS'; color: #151515; -webkit-text-stroke: #151515; background-color: #f0f0f0}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 16.0px 'Helvetica Neue'; -webkit-text-stroke: #ffffff; min-height: 18.0px}
+    p.p4 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px 'Helvetica Neue'; color: #afafaf; -webkit-text-stroke: #afafaf}
+    p.p5 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px '.SF NS'; color: #d1d1d1; -webkit-text-stroke: #ffffff}
+    p.p6 {margin: 0.0px 0.0px 0.0px 0.0px; font: 16.0px 'Helvetica Neue'; color: #929292; -webkit-text-stroke: #929292; min-height: 18.0px}
+    p.p7 {margin: 0.0px 0.0px 0.0px 0.0px; font: 16.0px 'Helvetica Neue'; color: #d1d1d1; -webkit-text-stroke: #d1d1d1}
+    p.p8 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px '.SF NS'; color: #f0f0f0; -webkit-text-stroke: #f0f0f0; min-height: 17.0px}
+    p.p9 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px '.SF NS'; color: #f0f0f0; -webkit-text-stroke: #f0f0f0}
+    p.p10 {margin: 0.0px 0.0px 0.0px 0.0px; font: 22.0px 'Helvetica Neue'; color: #f0f0f0; -webkit-text-stroke: #f0f0f0}
+    p.p11 {margin: 0.0px 0.0px 0.0px 0.0px; font: 15.0px 'Helvetica Neue'; color: #929292; -webkit-text-stroke: #929292}
+    p.p12 {margin: 0.0px 0.0px 0.0px 0.0px; font: 16.0px 'Helvetica Neue'; color: #d1d1d1; -webkit-text-stroke: #d1d1d1; background-color: #151515; min-height: 18.0px}
+    p.p13 {margin: 0.0px 0.0px 0.0px 0.0px; font: 16.0px 'Helvetica Neue'; color: #d1d1d1; -webkit-text-stroke: #d1d1d1; min-height: 18.0px}
+    p.p17 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px '.SF NS'; color: #f0f0f0; -webkit-text-stroke: #f0f0f0; background-color: #151515; min-height: 17.0px}
+    p.p18 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px 'Helvetica Neue'; color: #929292; -webkit-text-stroke: #929292}
+    p.p19 {margin: 0.0px 0.0px 0.0px 0.0px; font: 15.0px 'Helvetica Neue'; color: #d1d1d1; -webkit-text-stroke: #d1d1d1; min-height: 18.0px}
+    p.p20 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px 'Helvetica Neue'; color: #929292; -webkit-text-stroke: #929292}
+    li.li11 {margin: 0.0px 0.0px 0.0px 0.0px; font: 15.0px 'Helvetica Neue'; color: #929292; -webkit-text-stroke: #929292}
+    li.li16 {margin: 0.0px 0.0px 0.0px 0.0px; font: 16.0px 'Helvetica Neue'; color: #d1d1d1; background-color: #151515}
+    span.s1 {font-kerning: none}
+    span.s2 {font-kerning: none; background-color: #121212}
+    span.s3 {font-kerning: none; background-color: #1d1d1d}
+    span.s4 {font-kerning: none; background-color: #151515}
+    span.s5 {background-color: #151515; -webkit-text-stroke: 0px #000000}
+    table.t1 {border-collapse: collapse}
+    td.td1 {width: 123.2px; background-color: #1d1d1d; padding: 12.0px 16.0px 12.0px 16.0px}
+    td.td2 {width: 173.7px; background-color: #1d1d1d; padding: 12.0px 16.0px 12.0px 16.0px}
+    td.td3 {width: 176.4px; background-color: #1d1d1d; padding: 12.0px 16.0px 12.0px 16.0px}
+    td.td4 {width: 149.9px; background-color: #1d1d1d; padding: 12.0px 16.0px 12.0px 16.0px}
+    td.td5 {width: 142.8px; background-color: #1d1d1d; padding: 12.0px 16.0px 12.0px 16.0px}
+    ul.ul1 {list-style-type: disc}
+  </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <h1>News - Dashboard FK</h1>
-  <p class="sub">Rohstoffpreise, Handelsnews und Europa-Blick für Ketchup, Mayo und Saucen im deutschen Lebensmitteleinzelhandel.</p>
-  <span class="badge" id="stand">Daten werden geladen …</span>
-  <label class="daypick" id="dayWrap" for="daySel">Historie<select id="daySel"></select></label>
-</header>
-<noscript><div class="status on error">Diese Seite braucht JavaScript, um die Daten anzuzeigen.</div></noscript>
-<div class="status" id="status" role="status" aria-live="polite"></div>
-
-<nav aria-label="Bereiche">
-  <a href="#heute">Heute wichtig</a>
-  <a href="#rohstoffe">Rohstoffe<span class="cnt" id="c-raw"></span></a>
-  <a href="#leh">LEH Deutschland<span class="cnt" id="c-leh"></span></a>
-  <a href="#branche">Branchennews<span class="cnt" id="c-bran"></span></a>
-  <a href="#europa">Europa<span class="cnt" id="c-eu"></span></a>
-</nav>
-
-<div class="toolbar" role="search">
-  <label class="sr" for="q">Meldungen durchsuchen</label>
-  <input type="search" id="q" placeholder="Meldungen durchsuchen, z. B. Rewe, Heinz, Raps" maxlength="80" autocomplete="off">
-  <label class="chk"><input type="checkbox" id="onlyNew"> Nur Neues</label>
-  <button class="linkbtn" type="button" id="reset" hidden>Filter zurücksetzen</button>
-</div>
-
-<section id="heute">
-  <h2>Heute wichtig</h2>
-  <p class="lead">Die wichtigsten Punkte des Tages auf einen Blick.</p>
-  <ul class="feed" id="fazit"></ul>
-</section>
-
-<section id="rohstoffe">
-  <h2>Rohstoffe und Kosten</h2>
-  <p class="lead">Preisentwicklung von Rapsöl und Diesel. Zu den Eierpreisen zeigt die Seite Nachrichten. Steigende Preise sind blau markiert, weil sie die Kosten erhöhen.</p>
-  <div class="kpis" id="kpis"></div>
-  <h3>Neuigkeiten zu den Rohstoffen</h3>
-  <div class="chips" id="rawChips" role="group" aria-label="Rohstoff-Filter"></div>
-  <ul class="feed" id="rawFeed"></ul>
-</section>
-
-<section id="leh" class="alt">
-  <h2>Deutscher Lebensmitteleinzelhandel</h2>
-  <p class="lead">Handelsnews, Produktinnovationen, Wettbewerber und Aktionspreise. Filtere nach Händler und Sortiment.</p>
-  <div class="tabs" id="lehTabs" role="tablist" aria-label="Kategorie"></div>
-  <div class="controls">
-    <label for="lehShop">Händler<select id="lehShop"></select></label>
-    <div class="chips" id="lehChips" role="group" aria-label="Sortiment-Filter"></div>
-  </div>
-  <ul class="feed" id="lehFeed" role="tabpanel"></ul>
-</section>
-
-<section id="branche">
-  <h2>Branchennews</h2>
-  <p class="lead">Allgemeine Entwicklungen in Handel, Industrie und Politik.</p>
-  <ul class="feed" id="branFeed"></ul>
-</section>
-
-<section id="europa" class="alt">
-  <h2>Europa: Produkte und Märkte</h2>
-  <p class="lead">Meldungen zu Ketchup, Mayo und Saucen aus den wichtigsten Nachbarmärkten.</p>
-  <div class="chips" id="euChips" role="group" aria-label="Länder-Filter"></div>
-  <div class="tablewrap">
-    <table>
-      <thead><tr><th scope="col">Land</th><th scope="col">Produkt</th><th scope="col">Meldung</th><th scope="col">Quelle</th><th scope="col">Datum</th></tr></thead>
-      <tbody id="euBody"></tbody>
-    </table>
-  </div>
-</section>
-
-<footer id="foot">Meldungen: Überschriften und Links aus öffentlichen Nachrichtenquellen (Quelle jeweils angegeben), nur Überschrift und Link, keine Volltexte. Preise: Diesel aus dem bundesweiten Durchschnitt, Rapsöl manuell gepflegt. „Bezahlschranke möglich“ heißt: Die Überschrift ist frei sichtbar, der Artikel kann kostenpflichtig sein.</footer>
-</div>
-
-<script>
-"use strict";
-var $=function(id){return document.getElementById(id)};
-function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function safe(fn){try{return fn()}catch(e){return null}}
-
-/* ---------- Konstanten ---------- */
-var CATS=[["Alle","Alle"],["Handel","Handelsnews"],["Innovation","Produktinnovationen"],["Wettbewerber","Wettbewerber"],["Aktionen","Aktionspreise"]];
-var SHOPS=["Alle Händler","LEH allgemein","Aldi Süd","Aldi Nord","Lidl","Kaufland","Edeka","Rewe","Penny","Netto","Norma","Globus","Metro"];
-var RAWC=["Rapsöl","Eier","Diesel"], PRODC=["Mayo","Ketchup","Saucen"];
-var LANDC=["Frankreich","Niederlande","Italien","Spanien","Polen","Großbritannien"];
-var PAY=["lebensmittelzeitung.net","handelsblatt.com","wiwo.de","manager-magazin.de","faz.net","sueddeutsche.de","welt.de","spiegel.de","zeit.de","topagrar.com"];
-var DEF={d:"",r:"Alle",k:"Alle",h:"Alle Händler",p:"Alle",l:"Alle",q:"",n:false};
-
-/* ---------- Zustand ---------- */
-var ST=Object.assign({},DEF), DAYS=[], CUR=null;
-
-function readURL(){
-  var p=safe(function(){return new URLSearchParams(location.search)});
-  if(!p)return;
-  var g=function(k){return p.get(k)};
-  if(RAWC.indexOf(g("r"))>=0)ST.r=g("r");
-  if(CATS.some(function(c){return c[0]===g("k")}))ST.k=g("k");
-  if(SHOPS.indexOf(g("h"))>=0)ST.h=g("h");
-  if(PRODC.indexOf(g("p"))>=0)ST.p=g("p");
-  if(LANDC.indexOf(g("l"))>=0)ST.l=g("l");
-  if(g("q"))ST.q=g("q").slice(0,80).toLowerCase();
-  if(g("n")==="1")ST.n=true;
-  if(/^\d{4}-\d{2}-\d{2}$/.test(g("d")||""))ST.d=g("d");
-}
-function writeURL(){
-  var p=new URLSearchParams();
-  Object.keys(DEF).forEach(function(k){
-    var v=ST[k];
-    if(v!==DEF[k])p.set(k,v===true?"1":v);
-  });
-  var qs=p.toString();
-  safe(function(){history.replaceState(null,"",location.pathname+(qs?"?"+qs:""))});
-}
-
-/* ---------- Hilfen ---------- */
-function dayLabel(id){var p=id.split("-");return p[2]+"."+p[1]+"."+p[0]}
-function shortDay(id){return dayLabel(id).slice(0,6)}
-function num(s){var n=parseFloat(String(s).replace("%","").replace(",",".").replace("+",""));return isNaN(n)?0:n}
-function isPay(n){var g=String(n.g||"");return PAY.some(function(d){return g===d||g.slice(-d.length-1)==="."+d})}
-function hay(n){return [n.h,n.o,n.s,n.w,n.r,n.t,n.l,n.p].join(" ").toLowerCase()}
-function match(n){return (!ST.q||hay(n).indexOf(ST.q)>=0)&&(!ST.n||n._new)}
-function title(n){
-  var u=String(n.u||""),t=n.h||n.o||"";
-  return u.indexOf("https://")===0
-    ?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(t)+'<span class="sr"> (öffnet in neuem Tab)</span></a>'
-    :'<span class="ttl">'+esc(t)+'</span>';
-}
-function fmtNum(v,dec){return new Intl.NumberFormat("de-DE",{minimumFractionDigits:dec,maximumFractionDigits:dec}).format(v)}
-function anyFilter(){return ST.r!==DEF.r||ST.k!==DEF.k||ST.h!==DEF.h||ST.p!==DEF.p||ST.l!==DEF.l||ST.q!==""||ST.n}
-function setStatus(txt,kind,retry){
-  var s=$("status");
-  if(!txt){s.className="status";s.textContent="";return}
-  s.className="status on"+(kind==="error"?" error":"");
-  s.textContent=txt;
-  if(retry){
-    var b=document.createElement("button");b.type="button";b.className="linkbtn";b.textContent="Erneut versuchen";b.style.marginLeft="10px";
-    b.onclick=load;s.appendChild(b);
-  }
-}
-
-/* ---------- Bausteine ---------- */
-function drawChips(id,list,key){
-  var box=$(id);
-  box.innerHTML=["Alle"].concat(list).map(function(x){return '<button class="chip" type="button" aria-pressed="'+(x===ST[key])+'">'+esc(x)+'</button>'}).join("");
-  Array.prototype.forEach.call(box.children,function(b){b.onclick=function(){ST[key]=b.textContent;changed()}});
-}
-function spark(v,up,label){
-  if(!v||v.length<2)return "";
-  var w=120,h=40,mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),r=(mx-mn)||1;
-  var pts=v.map(function(y,i){return (i*w/(v.length-1)).toFixed(1)+","+(h-3-((y-mn)/r)*(h-6)).toFixed(1)}).join(" ");
-  return '<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" role="img" aria-label="'+esc(label)+'"><polyline points="'+pts+'" fill="none" stroke="'+(up?"var(--up)":"var(--down)")+'" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';
-}
-function delta(txt,up,label){
-  var none=(txt==="–"||!txt);
-  return '<span class="'+(none?"":(up?"up":"down"))+'">'+(none?"–":(up?"▲ ":"▼ ")+esc(txt))+'<em>'+label+'</em></span>';
-}
-function item(n,extra){
-  var tags=[];
-  if(n._new)tags.push('<span class="new">Neu</span>');
-  if(n.t)tags.push('<span class="tag">'+esc(n.t)+'</span>');
-  if(extra)tags.push('<span>'+esc(extra)+'</span>');
-  tags.push('<span>'+esc(n.s||"")+'</span>');
-  if(isPay(n))tags.push('<span class="pay" title="Die Überschrift ist frei sichtbar, der Artikel kann kostenpflichtig sein.">Bezahlschranke möglich</span>');
-  tags.push('<span>'+esc(n.d||"")+(n.z?', '+esc(n.z)+' Uhr':'')+'</span>');
-  return '<li>'+title(n)+'<div class="meta">'+tags.join("")+'</div></li>';
-}
-function emptyMsg(total){
-  return '<li class="empty">'+(total===0
-    ?'Für diesen Tag liegen keine passenden Meldungen vor. Bei Nischenthemen wie Ketchup und Mayo ist das normal.'
-    :'Keine Meldungen für diese Auswahl.')+'</li>';
-}
-function fillFeed(id,arr,filterFn,extraFn){
-  var out=arr.filter(function(n){return filterFn(n)&&match(n)});
-  $(id).innerHTML=out.map(function(n){return item(n,extraFn?extraFn(n):"")}).join("")||emptyMsg(arr.length);
-}
-
-/* ---------- Rendern ---------- */
-function renderKpis(){
-  var K=CUR.kpis||[];
-  if(!K.length){$("kpis").innerHTML='<div class="kpi"><div class="name">Noch keine Preise</div><p class="lead" style="margin:6px 0 0">Preise erscheinen, sobald ein Wert vorliegt.</p></div>';return}
-  $("kpis").innerHTML=K.map(function(k){
-    var s=k.s||[],dec=(String(k.val).split(",")[1]||"").length;
-    var rng=s.length>1?'Spanne '+fmtNum(Math.min.apply(null,s),dec)+' bis '+fmtNum(Math.max.apply(null,s),dec)+' '+esc(k.unit):"";
-    var lab=k.since?"Verlauf seit "+dayLabel(k.since):"Verlauf";
-    var src=[k.src?"Quelle: "+esc(k.src):"",k.asof?'<span class="'+(k.stale?"stale":"")+'">Stand '+esc(dayLabel(k.asof))+(k.stale?" (veraltet)":"")+'</span>':""].filter(Boolean).join(" · ");
-    return '<div class="kpi'+(Math.abs(num(k.w))>=5?' alert':'')+'"><div class="name">'+esc(k.name)+'</div><div class="val">'+esc(k.val)+'<small>'+esc(k.unit)+'</small></div>'+
-      '<div class="deltas">'+delta(k.w,k.wu,"Woche")+delta(k.m,k.mu,"Monat")+'</div>'+
-      spark(s,s.length&&s[s.length-1]>=s[0],lab)+
-      (rng?'<div class="range">'+lab+'. '+rng+'</div>':'')+
-      '<div class="src">'+src+'</div></div>';
-  }).join("");
-}
-function renderFazit(){
-  var f=[];
-  if(CUR.fazit&&CUR.fazit.length){f=CUR.fazit.slice(0,4)}else{
-    var K=(CUR.kpis||[]).slice().sort(function(a,b){return Math.abs(num(b.w))-Math.abs(num(a.w))})[0];
-    if(K&&K.w&&K.w!=="–")f.push("Größte Rohstoffbewegung: "+K.name+" "+K.w+" zur Vorwoche, aktuell "+K.val+" "+K.unit);
-    var a=(CUR.leh||[]).filter(function(n){return n.k==="Aktionen"})[0];
-    if(a)f.push("Aktion: "+(a.t||"Sauce")+" bei "+a.r+(a.x?", "+a.x:""));
-    var w=(CUR.leh||[]).filter(function(n){return n.k==="Wettbewerber"})[0];
-    if(w)f.push("Wettbewerber"+(w.w?" "+w.w:"")+": "+w.h);
-    if(CUR._hasPrev){
-      var c=[].concat(CUR.raw,CUR.leh,CUR.bran,CUR.eu).filter(function(n){return n._new}).length;
-      f.push(c+(c===1?" neue Meldung":" neue Meldungen")+" seit dem letzten Tagesstand");
-    }
-  }
-  $("fazit").innerHTML=f.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")||'<li class="empty">Heute liegen keine auffälligen Punkte vor.</li>';
-}
-function renderTabs(){
-  var box=$("lehTabs");
-  box.innerHTML=CATS.map(function(c){var on=c[0]===ST.k;return '<button class="tab" type="button" role="tab" id="tab-'+c[0]+'" aria-selected="'+on+'" aria-controls="lehFeed" tabindex="'+(on?0:-1)+'" data-k="'+c[0]+'">'+esc(c[1])+'</button>'}).join("");
-  $("lehFeed").setAttribute("aria-labelledby","tab-"+ST.k);
-  Array.prototype.forEach.call(box.children,function(b){b.onclick=function(){ST.k=b.getAttribute("data-k");changed();$("tab-"+ST.k).focus()}});
-}
-function renderEu(){
-  var arr=CUR.eu||[];
-  var out=arr.filter(function(r){return (ST.l==="Alle"||r.l===ST.l)&&match(r)});
-  $("euBody").innerHTML=out.map(function(r){
-    var pay=isPay(r)?' <span class="pay">Bezahlschranke möglich</span>':'';
-    return '<tr><td data-l="Land">'+esc(r.l)+'</td><td data-l="Produkt">'+esc(r.p)+'</td><td>'+(r._new?'<span class="new">Neu</span> ':'')+title(r)+pay+'</td><td data-l="Quelle">'+esc(r.s||"")+'</td><td data-l="Datum" class="nowrap">'+esc(r.d||"")+'</td></tr>';
-  }).join("")||'<tr><td colspan="5" class="empty">'+(arr.length===0?'Für diesen Tag liegen keine passenden Meldungen vor. Bei Nischenthemen wie Ketchup und Mayo ist das normal.':'Keine Einträge für diese Auswahl.')+'</td></tr>';
-}
-function renderLeh(){
-  fillFeed("lehFeed",CUR.leh||[],function(n){
-    return (ST.k==="Alle"||n.k===ST.k)&&(ST.h==="Alle Händler"||n.r===ST.h)&&(ST.p==="Alle"||n.t===ST.p);
-  },function(n){return [n.r,n.w,n.x].filter(Boolean).join(", ")});
-}
-function renderCounts(){
-  $("c-raw").textContent=" ("+(CUR.raw||[]).length+")";
-  $("c-leh").textContent=" ("+(CUR.leh||[]).length+")";
-  $("c-bran").textContent=" ("+(CUR.bran||[]).length+")";
-  $("c-eu").textContent=" ("+(CUR.eu||[]).length+")";
-}
-function renderAll(){
-  if(!CUR)return;
-  renderFazit();renderKpis();
-  drawChips("rawChips",RAWC,"r");
-  fillFeed("rawFeed",CUR.raw||[],function(n){return ST.r==="Alle"||n.t===ST.r});
-  renderTabs();
-  $("lehShop").value=ST.h;
-  drawChips("lehChips",PRODC,"p");
-  renderLeh();
-  fillFeed("branFeed",CUR.bran||[],function(){return true});
-  drawChips("euChips",LANDC,"l");
-  renderEu();
-  renderCounts();
-  if($("q")!==document.activeElement)$("q").value=ST.q;
-  $("onlyNew").checked=ST.n;
-  $("reset").hidden=!anyFilter();
-}
-function changed(){writeURL();renderAll()}
-
-/* ---------- Tagesstände ---------- */
-function markNew(){
-  DAYS.forEach(function(d,i){
-    var prev=DAYS[i+1],seen={};
-    if(prev){
-      [].concat(prev.raw,prev.leh,prev.bran,prev.eu).forEach(function(n){seen[n.u]=1;seen[String(n.h||n.o).toLowerCase()]=1});
-    }
-    d._hasPrev=!!prev;
-    [].concat(d.raw,d.leh,d.bran,d.eu).forEach(function(n){
-      n._new=prev?!(seen[n.u]||seen[String(n.h||n.o).toLowerCase()]):(n.d===shortDay(d.id));
-    });
-  });
-}
-function applyDay(id){
-  var d=null;DAYS.forEach(function(x){if(x.id===id)d=x});
-  if(!d)return;
-  CUR=d;ST.d=(DAYS[0]&&DAYS[0].id===id)?"":id;
-  var t="";
-  if(d.generated){var g=new Date(d.generated);if(!isNaN(g))t=", "+g.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Berlin"})+" Uhr"}
-  $("stand").textContent="Stand vom "+dayLabel(id)+t;
-  $("daySel").value=id;
-  changed();
-}
-function getj(u){return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(u);return r.json()})}
-async function load(){
-  setStatus("Daten werden geladen …");
-  try{
-    var ix=await getj("data/index.json");
-    var ids=(ix.days||[]).filter(function(x){return /^\d{4}-\d{2}-\d{2}$/.test(x)}).sort().reverse().slice(0,4);
-    DAYS=[];
-    for(var i=0;i<ids.length;i++){
-      try{
-        var v=await getj("data/"+ids[i]+".json");
-        if(v&&Array.isArray(v.kpis))DAYS.push({id:ids[i],generated:v.generated||"",kpis:v.kpis,raw:v.raw||[],leh:v.leh||[],bran:v.bran||[],eu:v.eu||[],fazit:v.fazit||null});
-      }catch(e){}
-    }
-    if(!DAYS.length){
-      $("stand").textContent="Noch keine Daten";
-      setStatus("Es liegt noch kein Tagesstand vor. Der erste Lauf erfolgt morgens um 6 Uhr.");
-      return;
-    }
-    markNew();
-    var sel=$("daySel");
-    sel.innerHTML=DAYS.map(function(x,j){return '<option value="'+esc(x.id)+'">'+dayLabel(x.id)+(j===0?" (aktuell)":"")+'</option>'}).join("");
-    $("dayWrap").classList.add("on");
-    var now=new Date(),td=now.toLocaleDateString("sv-SE",{timeZone:"Europe/Berlin"}),hr=parseInt(now.toLocaleString("en-GB",{timeZone:"Europe/Berlin",hour:"2-digit",hour12:false}),10);
-    if(DAYS[0].id<td&&hr>=7)setStatus("Neuester Stand ist vom "+dayLabel(DAYS[0].id)+". Die Aktualisierung von heute 6 Uhr liegt noch nicht vor.");
-    else setStatus("");
-    var start=(ST.d&&DAYS.some(function(x){return x.id===ST.d}))?ST.d:DAYS[0].id;
-    applyDay(start);
-  }catch(e){
-    $("stand").textContent="Daten nicht verfügbar";
-    setStatus("Die Daten konnten nicht geladen werden. Bitte später erneut versuchen.","error",true);
-  }
-}
-
-/* ---------- Start ---------- */
-(function(){
-  readURL();
-  $("lehShop").innerHTML=SHOPS.map(function(s){return '<option>'+esc(s)+'</option>'}).join("");
-  $("lehShop").onchange=function(){ST.h=this.value;changed()};
-  $("daySel").onchange=function(){applyDay(this.value)};
-  var tm=null;
-  $("q").oninput=function(){var v=this.value.trim().toLowerCase().slice(0,80);clearTimeout(tm);tm=setTimeout(function(){ST.q=v;changed()},150)};
-  $("onlyNew").onchange=function(){ST.n=this.checked;changed()};
-  $("reset").onclick=function(){var d=ST.d;ST=Object.assign({},DEF);ST.d=d;$("q").value="";changed()};
-  $("lehTabs").addEventListener("keydown",function(e){
-    var keys=CATS.map(function(c){return c[0]}),i=keys.indexOf(ST.k),n=i;
-    if(e.key==="ArrowRight")n=(i+1)%keys.length;
-    else if(e.key==="ArrowLeft")n=(i+keys.length-1)%keys.length;
-    else if(e.key==="Home")n=0;
-    else if(e.key==="End")n=keys.length-1;
-    else return;
-    e.preventDefault();ST.k=keys[n];changed();$("tab-"+ST.k).focus();
-  });
-  if("IntersectionObserver" in window){
-    var links=document.querySelectorAll("nav a");
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id)})}})},{rootMargin:"-30% 0px -60% 0px"});
-    document.querySelectorAll("section").forEach(function(s){io.observe(s)});
-  }
-  load();
-})();
-</script>
+<p class="p1"><span class="s1"><b>Zum Inhalt springen</b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"></span><br></p>
+<h1 style="margin: 0.0px 0.0px 0.0px 0.0px; font: 28.8px 'Helvetica Neue'; color: #d1d1d1; -webkit-text-stroke: #ffffff"><span class="s2"><b>News - Dashboard FK</b><b></b></span></h1>
+<p class="p4"><span class="s2">Rohstoffpreise, Handelsnews und Europa-Blick für Ketchup, Mayo und Saucen im deutschen Lebensmitteleinzelhandel.</span></p>
+<p class="p5"><span class="s3"><b>Daten werden geladen …</b><b></b></span></p>
+<p class="p6"><span class="s1"></span><br></p>
+<p class="p7"><span class="s1">Meldungen durchsuchen</span></p>
+<p class="p8"><span class="s1"><b></b></span><br></p>
+<p class="p9"><span class="s1"><b>Nur Neues</b><b></b></span></p>
+<p class="p10"><span class="s1"><b>Heute wichtig</b><b></b></span></p>
+<p class="p11"><span class="s1">Preise, die Top-Meldung und die wichtigsten Punkte des Tages. Steigende Preise sind rot markiert, weil sie die Kosten erhöhen.</span></p>
+<p class="p12"><span class="s1"></span><br></p>
+<p class="p12"><span class="s1"></span><br></p>
+<p class="p13"><span class="s1"></span><br></p>
+<h3 style="margin: 0.0px 0.0px 8.0px 0.0px; font: 14.0px 'Helvetica Neue'; color: #929292; -webkit-text-stroke: #929292"><span class="s4"><b>AUF EINEN BLICK</b><b></b></span></h3>
+<ul class="ul1">
+  <li class="li11"><span class="s5"></span><span class="s4">Wird geladen …</span></li>
+</ul>
+<h3 style="margin: 0.0px 0.0px 8.0px 0.0px; font: 15.0px 'Helvetica Neue'; color: #f0f0f0; -webkit-text-stroke: #f0f0f0"><span class="s4"><b>Meldungen pro Kategorie (LEH)</b><b></b></span></h3>
+<p class="p13"><span class="s1"></span><br></p>
+<h3 style="margin: 0.0px 0.0px 8.0px 0.0px; font: 15.0px 'Helvetica Neue'; color: #f0f0f0; -webkit-text-stroke: #f0f0f0"><span class="s4"><b>Meldungen pro Land (Europa)</b><b></b></span></h3>
+<p class="p13"><span class="s1"></span><br></p>
+<p class="p10"><span class="s1"><b>Rohstoffe und Kosten</b><b></b></span></p>
+<p class="p11"><span class="s1">Neuigkeiten zu Rapsöl, Eiern und Diesel. Zu den Eierpreisen zeigt die Seite Nachrichten.</span></p>
+<ul class="ul1">
+  <li class="li16"></li>
+</ul>
+<p class="p10"><span class="s1"><b>Deutscher Lebensmitteleinzelhandel</b><b></b></span></p>
+<p class="p11"><span class="s1">Handelsnews, Produktinnovationen, Wettbewerber und Aktionspreise. Filtere nach Händler und Sortiment.</span></p>
+<p class="p9"><span class="s1"><b>Händler</b><b></b></span></p>
+<p class="p17"><span class="s1"></span><br></p>
+<ul class="ul1">
+  <li class="li16"></li>
+</ul>
+<p class="p10"><span class="s1"><b>Branchennews</b><b></b></span></p>
+<p class="p11"><span class="s1">Allgemeine Entwicklungen in Handel, Industrie und Politik.</span></p>
+<ul class="ul1">
+  <li class="li16"></li>
+</ul>
+<p class="p10"><span class="s1"><b>Europa: Produkte und Märkte</b><b></b></span></p>
+<p class="p11"><span class="s1">Meldungen zu Ketchup, Mayo und Saucen aus den wichtigsten Nachbarmärkten.</span></p>
+<table cellspacing="0" cellpadding="0" class="t1">
+  <tbody>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p18"><span class="s4"><b>LAND</b><b></b></span></p>
+      </td>
+      <td valign="top" class="td2">
+        <p class="p18"><span class="s4"><b>PRODUKT</b><b></b></span></p>
+      </td>
+      <td valign="top" class="td3">
+        <p class="p18"><span class="s4"><b>MELDUNG</b><b></b></span></p>
+      </td>
+      <td valign="top" class="td4">
+        <p class="p18"><span class="s4"><b>QUELLE</b><b></b></span></p>
+      </td>
+      <td valign="top" class="td5">
+        <p class="p18"><span class="s4"><b>DATUM</b><b></b></span></p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p class="p19"><span class="s1"></span><br></p>
+<p class="p20"><span class="s1">Meldungen: Überschriften und Links aus öffentlichen Nachrichtenquellen (Quelle jeweils angegeben), nur Überschrift und Link, keine Volltexte. Preise: Diesel aus dem bundesweiten Durchschnitt, Rapsöl manuell gepflegt. „Bezahlschranke möglich“ heißt: Die Überschrift ist frei sichtbar, der Artikel kann kostenpflichtig sein. Alle Symbole und Grafiken sind eigene Zeichnungen, es werden keine Bilder von anderen Servern geladen.</span></p>
 </body>
 </html>
