@@ -1,8 +1,8 @@
-Quellenprüfung vom 06.12.2026 20:18 Uhr
+Quellenprüfung vom 06.12.2026 20:21 Uhr
 
-Angenommen: 36 Meldungen von 12 Quellen
+Angenommen: 37 Meldungen von 12 Quellen
   lebensmittelzeitung.net: 13
-  lebensmittelpraxis.de: 5
+  lebensmittelpraxis.de: 6
   agrarheute.com: 3
   adac.de: 3
   horizont.net: 2
@@ -27,10 +27,10 @@ Nach Grund und Quelle:
   [Quelle nicht zugelassen] oe24.at: 5
   [Quelle nicht zugelassen] nieuwsblad.be: 5
   [Quelle nicht zugelassen] onefootball.com: 4
+  [Allgemeinmedium ohne Marktbezug] swr.de: 3
   [Quelle nicht zugelassen] hna.de: 3
   [Quelle nicht zugelassen] nw.de: 3
   [Quelle nicht zugelassen] elespanol.com: 3
-  [Quelle nicht zugelassen] ppe.pl: 3
   [Quelle nicht zugelassen] foodandwine.com: 3
   [Quelle nicht zugelassen] seriouseats.com: 3
   [Thema passt nicht] topagrar.com: 2
@@ -52,10 +52,10 @@ Nach Grund und Quelle:
   [Quelle nicht zugelassen] augsburger-allgemeine.de: 2
   [Quelle nicht zugelassen] indexbox.io: 2
   [Quelle nicht zugelassen] gmuender-tagespost.de: 2
-  [Allgemeinmedium ohne Marktbezug] swr.de: 2
   [Quelle nicht zugelassen] netzwelt.de: 2
   [Quelle nicht zugelassen] fussballdaten.de: 2
   [Quelle nicht zugelassen] gn-online.de: 2
+  [Quelle nicht zugelassen] wochenspiegellive.de: 2
 
 Suchen ohne Treffer (8):
   Rapsölpreis Raps Matif Ernte
@@ -108,7 +108,6 @@ Beispiele abgelehnt (Grund | Quelle | Überschrift | Suche | Begründung):
   Quelle nicht zugelassen | oe24.at | EU verbietet uns Ketchup-Packerl und Mini-Duschgel | Ketchup OR Mayonnaise OR Mayo
   Quelle nicht zugelassen | lr-online.de | Essen in Cottbus: Was haben Ossis, Juden und Sowjets gemeinsam? | Ketchup OR Mayonnaise OR Mayo
   Quelle nicht zugelassen | heute.at | Bald endgültig verboten – EU streicht uns nun Zucker-Sackerl und Ketchup-Packerl | Ketchup OR Mayonnaise OR Mayo
-  Quelle nicht zugelassen | letemps.ch | Swiss Medical Network schliesst historisches Abkommen mit amerikanischem Gesundheitsriesen | Ketchup OR Mayonnaise OR Mayo
   Quelle nicht zugelassen | nrz.de | Was gibt es im Winter im Hofladen? Besuch beim Schanzenhof Niederrhein | Ketchup OR Mayonnaise OR Mayo
   Quelle nicht zugelassen | gastroportal.at | Le Burger bringt Germknödel auf die Winterkarte | Ketchup OR Mayonnaise OR Mayo
   Quelle nicht zugelassen | mein-klagenfurt.at | Bei Le Burger gibt es jetzt „Germknödel Burger“ mit Rindfleisch | Ketchup OR Mayonnaise OR Mayo
@@ -118,11 +117,13 @@ Beispiele abgelehnt (Grund | Quelle | Überschrift | Suche | Begründung):
   Quelle nicht zugelassen | transfermarkt.de | Pedro Delvalle | Ketchup OR Mayonnaise OR Mayo
   Quelle nicht zugelassen | freiepresse.de | Russische Raketen: Wie weit soll die Nato gehen? | Ketchup OR Mayonnaise OR Mayo
   Allgemeinmedium ohne Marktbezug | derwesten.de | US-Amerikaner isst Currywurst-Pommes in NRW – „DAS ist kriminell“ | Ketchup OR Mayonnaise OR Mayo
+  Allgemeinmedium ohne Marktbezug | swr.de | Salate als Grillbeilage: Kartoffelsalat, Nudelsalat, Reissalat & Co. | Ketchup OR Mayonnaise OR Mayo
   Quelle nicht zugelassen | freiepresse.de | Krieg wie ein Krebsgeschwür: Lage in Europa alarmiert USA | Ketchup OR Mayonnaise OR Mayo
   Quelle nicht zugelassen | teneriffa-news.com | Weihnachtliches Einschalten in Breña Alta am 7. Dezember | Ketchup OR Mayonnaise OR Mayo
   Quelle nicht zugelassen | finanznachrichten.de | Affidea Group: Mayo Clinic und Affidea bauen KI-gestützte, datenbasierte Gesundheitsversor | Ketchup OR Mayonnaise OR Mayo
   Quelle nicht zugelassen | aktiencheck.de | Kraft Heinz Aktie: Nasdaq100 Verlierer des Tages – Ketchup raus, Chips rein | Ketchup OR Mayonnaise OR Mayo
   Quelle nicht zugelassen | medinside.ch | Mayo Clinic und Affidea schmieden strategische Allianz | Ketchup OR Mayonnaise OR Mayo
+  Quelle nicht zugelassen | fvw.de | 7. Dezember | Destination Day Irland: Grüne Insel – Trendsetter mit Potenzial und Gewinnch | Ketchup OR Mayonnaise OR Mayo
   Quelle nicht zugelassen | aktiencheck.de | Kraft Heinz Aktie: Nasdaq100 Verlierer mit 4,3 Prozent Minus – wenn Ketchup plötzlich kein | Ketchup OR Mayonnaise OR Mayo
   Quelle nicht zugelassen | tagesanzeiger.ch | Chili-Boom in der Schweiz: Scharfe Saucen sind längst mehr als ein Trend | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
   Quelle nicht zugelassen | aktiencheck.de | DAX, Window Dressing | Saucen OR Grillsauce OR Pastasauce OR Feinkost OR Dressing
@@ -217,6 +218,5 @@ Beispiele abgelehnt (Grund | Quelle | Überschrift | Suche | Begründung):
   Quelle nicht zugelassen | aktiencheck.de | Knorr-Bremse zeigt relative Ergebnisstärke mit noch starken Margen - Aktienanalyse | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
   Quelle nicht zugelassen | aktiencheck.de | Knorr-Bremse: Kursziel gesenkt | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
   Quelle nicht zugelassen | trauer-anzeigen.de | Traueranzeigen von Heinz Böker | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
-  Quelle nicht zugelassen | volksfreund.trauer.de | Traueranzeigen von Heinz Böllhoff | Heinz OR Hellmann's OR Develey OR Thomy OR Zeisner OR Knorr OR Maggi OR Barilla OR Estrella
 
 Gute Quelle abgelehnt? Dann ihre Domain in sources.json eintragen.
