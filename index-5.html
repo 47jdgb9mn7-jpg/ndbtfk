@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>NDBTFK.de</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23171717'/%3E%3Crect x='7' y='8' width='18' height='3' fill='%23EA3323'/%3E%3Crect x='7' y='15' width='18' height='3' fill='%23FFFFFF'/%3E%3Crect x='7' y='22' width='11' height='3' fill='%23FFFFFF'/%3E%3C/svg%3E">
+<style>
+/* =====================================================================
+   1. FARBEN, ABSTÄNDE, RUNDUNGEN  (hier änderst du das Aussehen zentral)
+   ===================================================================== */
+:root{
+  /* Palette (Hellmodus) */
+  --bg:#F3F3F3;          /* Seitenhintergrund */
+  --surface:#FFFFFF;     /* Karten */
+  --ink:#171717;         /* Überschriften (Anthrazit) */
+  --text:#333333;        /* Fließtext */
+  --muted:#6B6B6B;       /* Nebentext */
+  --line:#DADADA;        /* Linien */
+  --soft:#F3F3F3;        /* ruhige Flächen, Chips */
+  --accent:#EA3323;      /* Hauptfarbe Rot (Flächen, Balken, Streifen) */
+  --accent-fill:#D42B1C; /* Rot für Flächen MIT weißer Schrift (Kontrast 5:1) */
+  --accent-hover:#B3241A;
+  --accent-ink:#D02A1B;  /* Rot für Text und Linien auf hellem Grund (Kontrast über 4,5:1) */
+  --accent-soft:#FDECEA; /* sehr helles Rot für Symbolflächen */
+  --on-accent:#FFFFFF;   /* Schrift auf Akzentfläche */
+  --up:#D02A1B;          /* steigender Preis (rot, weil kostenerhöhend) */
+  --down:#333333;        /* fallender Preis */
+  --hero:#171717;        /* Kopfband (bleibt in beiden Modi anthrazit) */
+  --shadow:0 1px 2px rgba(23,23,23,.06),0 4px 14px rgba(23,23,23,.06);
+  /* Abstände im 8-Pixel-Raster */
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px;
+  /* Rundungen */
+  --r-sm:8px; --r-md:12px; --r-lg:16px;
+  /* Bewegung (unter 200 ms) */
+  --t:150ms;
+  --nav-h:52px;
+  color-scheme:light;
+}
+/* Dunkelmodus: automatisch nach Systemeinstellung ... */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#101010; --surface:#1C1C1C; --ink:#F3F3F3; --text:#DADADA; --muted:#A3A3A3; --line:#343434; --soft:#262626;
+    --accent-ink:#FF6B5C; --accent-hover:#FF9288; --accent-soft:#3A1F1C; --up:#FF6B5C; --down:#DADADA;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.35); color-scheme:dark;
+  }
+}
+/* ... oder per Umschalter oben rechts */
+:root[data-theme="dark"]{
+  --bg:#101010; --surface:#1C1C1C; --ink:#F3F3F3; --text:#DADADA; --muted:#A3A3A3; --line:#343434; --soft:#262626;
+  --accent-ink:#FF6B5C; --accent-hover:#FF9288; --accent-soft:#3A1F1C; --up:#FF6B5C; --down:#DADADA;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.35); color-scheme:dark;
+}
+
+/* =====================================================================
+   2. GRUNDLAGEN
+   ===================================================================== */
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--nav-h) + 16px);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--text);
+  font:400 16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1160px;margin:0 auto;padding:0 var(--s2) var(--s5)}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+a{color:var(--accent-ink)}
+h1,h2,h3{color:var(--ink);margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:var(--s1);top:-60px;background:var(--ink);color:var(--surface);padding:var(--s1) var(--s2);border-radius:var(--r-sm);z-index:50;text-decoration:none;font-weight:600}
+.skip:focus{top:var(--s1)}
+.ico{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@keyframes rise{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* =====================================================================
+   3. KOPFBAND (Hero) mit grafischer Fläche
+   ===================================================================== */
+.hero{position:relative;overflow:hidden;background:var(--hero);color:#fff;border-bottom:1px solid #2c2c2c;padding-top:env(safe-area-inset-top,0px)}
+.hero-art{position:absolute;right:0;top:0;height:100%;width:min(560px,70%);pointer-events:none;opacity:.75}
+.hero .wrap{position:relative;padding-bottom:0}
+header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2);padding:var(--s3) 0}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{flex:none;width:44px;height:44px;border-radius:12px;background:#000;border:1px solid #333;display:grid;place-items:center}
+h1{color:#fff;font-size:clamp(22px,3.6vw,30px);line-height:1.15;letter-spacing:-.02em;font-weight:700}
+.brand p{margin:2px 0 0;color:#BDBDBD;font-size:14px;line-height:1.4;max-width:52ch}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1)}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid #3a3a3a;background:#262626;border-radius:999px;font-size:13px;font-weight:600;color:#fff}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#FF6B5C}
+.daypick{display:none;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#fff}
+.daypick.on{display:inline-flex}
+select{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:7px 10px;font-weight:500;font-size:14px;cursor:pointer;transition:border-color var(--t)}
+select:hover{border-color:var(--accent-ink)}
+.hero select{background:#262626;border-color:#3a3a3a;color:#fff}
+.iconbtn{display:inline-grid;place-items:center;width:40px;height:40px;border:1px solid #3a3a3a;background:#262626;border-radius:var(--r-sm);cursor:pointer;color:#fff;transition:border-color var(--t),background var(--t)}
+.iconbtn:hover{border-color:#FF6B5C}
+.iconbtn svg{width:20px;height:20px}
+.hero :focus-visible{outline-color:#FF6B5C}
+
+/* =====================================================================
+   4. NAVIGATION (Desktop: oben fest, Handy: untere Leiste)
+   ===================================================================== */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;height:var(--nav-h);display:flex;gap:4px;align-items:stretch;
+  background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{display:flex;align-items:center;gap:8px;padding:0 var(--s2);color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;border-bottom:3px solid transparent;transition:color var(--t),border-color var(--t)}
+nav a svg{width:18px;height:18px;flex:none}
+nav a:hover{color:var(--accent-hover);border-color:var(--line)}
+nav a.active{color:var(--accent-ink);border-color:var(--accent-ink)}
+.cnt{font-weight:600;font-size:12px;background:var(--soft);color:var(--ink);border-radius:999px;padding:1px 8px;min-width:24px;text-align:center}
+.cnt:empty{display:none}
+nav a.active .cnt{background:var(--accent-fill);color:var(--on-accent)}
+
+/* =====================================================================
+   5. SUCHLEISTE
+   ===================================================================== */
+.toolbar{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s2);align-items:center;margin:var(--s2) 0 0}
+.search{position:relative;flex:1 1 260px;max-width:480px}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none}
+.search input{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px 10px 38px;font-size:15px;transition:border-color var(--t),box-shadow var(--t)}
+.search input:hover{border-color:var(--accent-ink)}
+.search input:focus-visible{border-color:var(--accent-ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent-ink) 25%,transparent);outline:none}
+.chk{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--ink);cursor:pointer;min-height:40px}
+.chk input{width:18px;height:18px;accent-color:var(--accent)}
+.linkbtn{background:none;border:0;padding:8px 4px;font-weight:600;font-size:14px;color:var(--accent-ink);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.linkbtn:hover{color:var(--accent-hover)}
+.linkbtn[hidden]{display:none}
+
+/* =====================================================================
+   6. BEREICHE UND ÜBERSCHRIFTEN
+   ===================================================================== */
+section{padding:var(--s4) 0 0}
+.shead{margin:0 0 var(--s2)}
+h2{font-size:22px;line-height:1.25;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:4px;height:22px;border-radius:2px;background:var(--accent)}
+h3{font-size:17px;margin:var(--s3) 0 var(--s1)}
+.lead{color:var(--muted);margin:4px 0 0;font-size:15px;max-width:70ch}
+section+section{border-top:1px solid var(--line);margin-top:var(--s4)}
+
+/* =====================================================================
+   7. PREISKARTEN, DIAGRAMM, TOP-MELDUNG
+   ===================================================================== */
+.top-grid{display:grid;gap:var(--s2);grid-template-columns:1fr}
+@media (min-width:980px){.top-grid{grid-template-columns:minmax(0,5fr) minmax(300px,3fr);align-items:start}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--s2)}
+.side{display:grid;gap:var(--s2)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.kpi{padding:var(--s2) var(--s3) var(--s2);animation:rise var(--t) ease-out}
+.kpi.alert{border-color:var(--accent-ink);box-shadow:0 0 0 1px var(--accent-ink),var(--shadow)}
+.kpi .name{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--muted);font-size:14px}
+.kpi .name .tagspace{margin-left:auto}
+.symbol{flex:none;width:36px;height:36px;padding:8px;border-radius:10px;background:var(--accent-soft);color:var(--accent-ink)}
+.alerttag{font-size:12px;font-weight:700;color:var(--accent-ink);border:1px solid var(--accent-ink);border-radius:999px;padding:0 8px}
+.kpi .val{font-size:clamp(32px,5vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:6px 0 8px;color:var(--ink);font-variant-numeric:tabular-nums}
+.kpi .val small{font-size:15px;font-weight:500;color:var(--muted);margin-left:6px;letter-spacing:0}
+.deltas{display:flex;flex-wrap:wrap;gap:8px}
+.delta{display:inline-flex;align-items:baseline;gap:6px;background:var(--soft);border-radius:var(--r-sm);padding:4px 10px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.delta em{font-style:normal;font-weight:500;color:var(--muted);font-size:13px}
+.delta.up{color:var(--up)} .delta.down{color:var(--down)}
+.chartwrap{position:relative;margin-top:var(--s2)}
+.chart{display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair;border-radius:var(--r-sm)}
+.chart text{font-size:10.5px;fill:var(--muted);font-variant-numeric:tabular-nums}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.tip{position:absolute;top:0;transform:translate(-50%,-110%);background:var(--ink);color:var(--surface);border-radius:var(--r-sm);padding:4px 10px;font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none;z-index:3;box-shadow:var(--shadow)}
+.tip[hidden]{display:none}
+.tip small{display:block;font-weight:500;opacity:.8;font-size:11px}
+.kpi .range,.kpi .src{font-size:13px;color:var(--muted);margin-top:8px}
+.kpi .stale{color:var(--ink);font-weight:700}
+.topcard{overflow:hidden;animation:rise var(--t) ease-out}
+.topimg{position:relative;height:96px;background:linear-gradient(135deg,var(--accent-fill),var(--accent-hover));color:#fff;overflow:hidden}
+.topimg .big{position:absolute;right:16px;bottom:-14px;width:112px;height:112px;opacity:.9}
+.topimg .dots{position:absolute;inset:0;opacity:.18}
+.topbody{padding:var(--s2) var(--s3) var(--s3)}
+.topbody .lbl{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)}
+.topbody a,.topbody .ttl{display:block;margin-top:6px;font-size:19px;line-height:1.3;font-weight:700;color:var(--ink);text-decoration:none}
+.topbody a:hover{color:var(--accent-hover);text-decoration:underline;text-underline-offset:3px}
+.fazit{padding:var(--s2) var(--s3)}
+.fazit h3{margin:0 0 var(--s1);font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.fazit ul{list-style:none;margin:0;padding:0}
+.fazit li{position:relative;padding:10px 0 10px 24px;border-top:1px solid var(--line);color:var(--ink);font-weight:500;font-size:15px}
+.fazit li:first-child{border-top:0}
+.fazit li::before{content:"";position:absolute;left:4px;top:19px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.fazit li.empty{color:var(--muted);font-weight:400;padding-left:0;text-align:left}
+.fazit li.empty::before{display:none}
+
+/* Mini-Grafiken: Meldungen pro Kategorie / Land */
+.stats{display:grid;gap:var(--s2);grid-template-columns:1fr;margin-top:var(--s2)}
+@media (min-width:720px){.stats{grid-template-columns:1fr 1fr}}
+.statcard{padding:var(--s2) var(--s3)}
+.statcard h3{margin:0 0 var(--s1);font-size:15px}
+.brow{display:grid;grid-template-columns:minmax(92px,auto) 1fr 28px;align-items:center;gap:10px;width:100%;background:none;border:0;border-radius:var(--r-sm);padding:5px 4px;cursor:pointer;text-align:left;color:var(--ink);font-size:14px;font-weight:600;transition:background var(--t)}
+.brow:hover{background:var(--soft)}
+.brow .track{height:10px;border-radius:5px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.brow .fill{display:block;height:100%;background:var(--accent);border-radius:5px;transition:width var(--t)}
+.brow .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.brow[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-ink)}
+
+/* =====================================================================
+   8. FILTER, REITER, MELDUNGEN
+   ===================================================================== */
+.chips{display:flex;flex-wrap:wrap;gap:var(--s1);margin:0 0 var(--s2)}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 14px;border-radius:999px;font-weight:600;font-size:14px;line-height:1.2;cursor:pointer;transition:background var(--t),border-color var(--t),color var(--t)}
+.chip svg{width:16px;height:16px;flex:none}
+.chip:hover{border-color:var(--accent-ink);color:var(--accent-hover)}
+.chip[aria-pressed="true"]{background:var(--accent-fill);color:var(--on-accent);border-color:var(--accent-fill)}
+.chip[aria-pressed="true"]:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--on-accent)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:var(--soft);padding:4px;border-radius:var(--r-md);margin:0 0 var(--s2);border:1px solid var(--line)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{display:inline-flex;align-items:center;gap:8px;background:none;border:0;border-radius:var(--r-sm);padding:9px 14px;font-weight:600;font-size:15px;color:var(--muted);cursor:pointer;white-space:nowrap;transition:background var(--t),color var(--t)}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--surface);color:var(--accent-ink);box-shadow:var(--shadow)}
+.tab .cnt{background:var(--surface)}
+.tab[aria-selected="true"] .cnt{background:var(--accent-fill);color:var(--on-accent)}
+.controls{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);align-items:center;margin:0 0 var(--s2)}
+.controls label{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--ink)}
+.controls .chips{margin:0}
+.feed{list-style:none;margin:0;padding:0;overflow:hidden}
+.feed li{display:flex;gap:14px;align-items:flex-start;padding:var(--s2) var(--s3) var(--s2) calc(var(--s3) - 4px);border-top:1px solid var(--line);border-left:4px solid transparent;transition:background var(--t);animation:rise var(--t) ease-out}
+.feed li:first-child{border-top:0}
+.feed li:not(.empty):hover{background:var(--soft)}
+/* Farbstreifen je Kategorie (zusätzlich steht die Kategorie als Text in der Zeile) */
+.feed li.c-Handel{border-left-color:var(--ink)}
+.feed li.c-Innovation{border-left-color:var(--accent)}
+.feed li.c-Wettbewerber{border-left-color:var(--muted)}
+.feed li.c-Aktionen{border-left-color:var(--accent-hover)}
+.thumb{flex:none;width:44px;height:44px;padding:10px;border-radius:12px;background:var(--accent-soft);color:var(--accent-ink)}
+.fbody{min-width:0}
+.feed a{color:var(--ink);font-weight:600;text-decoration:none;font-size:16px;line-height:1.4}
+.feed a:hover{color:var(--accent-hover);text-decoration:underline;text-underline-offset:3px}
+.ttl{font-weight:600;color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:var(--muted);font-size:13px;margin-top:6px}
+.tag{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:0 8px;font-weight:600;color:var(--ink);font-size:12px;line-height:20px}
+.tag.shop{border-color:var(--accent-ink);color:var(--accent-ink);background:transparent}
+.pay{border:1px dashed var(--muted);border-radius:6px;padding:0 6px;font-size:12px;line-height:18px}
+.new{background:var(--accent-fill);color:var(--on-accent);border-radius:6px;padding:0 8px;font-weight:700;font-size:12px;line-height:20px}
+.feed li.empty,td.empty{display:block;animation:none}
+.empty{padding:var(--s4) var(--s3);color:var(--muted);text-align:center}
+.empty svg{display:block;width:84px;height:64px;margin:0 auto var(--s1);color:var(--line)}
+.empty b{display:block;color:var(--ink);margin-bottom:2px}
+
+/* Statusmeldung und Ladezustand */
+.status{display:none;margin:var(--s2) 0 0;padding:12px var(--s2);background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r-sm);color:var(--ink);font-weight:600;font-size:15px}
+.status.on{display:block}
+.status.error{border-left-color:var(--ink)}
+@keyframes shimmer{0%{background-position:-200px 0}100%{background-position:calc(200px + 100%) 0}}
+.skel{min-height:300px;background:linear-gradient(90deg,var(--soft) 0,var(--line) 50%,var(--soft) 100%) var(--surface);background-size:200px 100%;background-repeat:no-repeat;animation:shimmer 1.2s infinite linear}
+
+/* =====================================================================
+   9. EUROPA-TABELLE
+   ===================================================================== */
+.tablewrap{overflow:hidden}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:12px var(--s2);border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:var(--soft)}
+tbody tr:hover{background:var(--soft)}
+td.nowrap{white-space:nowrap}
+td a{color:var(--ink);font-weight:600;text-decoration:none}
+td a:hover{color:var(--accent-hover);text-decoration:underline;text-underline-offset:3px}
+.cc{display:inline-block;min-width:30px;text-align:center;margin-right:8px;background:var(--ink);color:var(--surface);border-radius:6px;padding:0 6px;font-size:12px;font-weight:700;line-height:20px;letter-spacing:.04em}
+.pi{display:inline-flex;align-items:center;gap:6px}
+.pi svg{width:18px;height:18px;color:var(--accent-ink);flex:none}
+
+footer{margin-top:var(--s5);color:var(--muted);font-size:13px;max-width:75ch}
+
+/* =====================================================================
+   10. HANDY (bis 720 Pixel): untere Navigationsleiste, kompaktere Karten
+   ===================================================================== */
+@media (max-width:720px){
+  body{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 8px)}
+  .brand p{display:none}
+  header.top{padding:var(--s2) 0}
+  .hero-art{opacity:.45}
+  #heute .shead .lead{display:none}
+  nav{position:fixed;top:auto;bottom:0;left:0;right:0;height:calc(var(--nav-h) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);
+      background:var(--surface);border-top:1px solid var(--line);border-bottom:0;justify-content:space-around;gap:0}
+  nav a{flex:1 1 0;flex-direction:column;justify-content:center;gap:2px;padding:0 2px;font-size:11px;border-bottom:0;border-top:3px solid transparent;position:relative}
+  nav a.active{border-top-color:var(--accent-ink)}
+  nav a:hover{border-color:transparent;border-top-color:var(--line)}
+  nav a .cnt{position:absolute;top:4px;left:calc(50% + 6px);font-size:10px;padding:0 5px;min-width:18px}
+  .kpi{padding:var(--s2)}
+  .feed li{padding:14px var(--s2) 14px 12px;gap:12px}
+  .thumb{width:38px;height:38px;padding:8px}
+  .statcard,.topbody,.fazit{padding-left:var(--s2);padding-right:var(--s2)}
+  h2{font-size:20px}
+  table,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{border-top:1px solid var(--line);padding:12px var(--s2)}
+  tr:first-child{border-top:0}
+  td{border:0;padding:2px 0}
+  td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-size:13px;font-weight:600}
+  td.land::before{content:none}
+  tbody tr:hover{background:transparent}
+}
+
+/* Bewegung abschalten, wenn das System es wünscht */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+
+/* =====================================================================
+   11. DRUCKANSICHT
+   ===================================================================== */
+@media print{
+  :root,:root[data-theme="dark"]{--bg:#fff;--surface:#fff;--ink:#000;--text:#000;--muted:#444;--line:#999;--soft:#fff;--shadow:none;--hero:#fff}
+  nav,.toolbar,.tools,.chips,.tabs,.controls,.status,.skip,.tab .cnt,.hero-art,.stats,.tip{display:none!important}
+  body{padding:0;background:#fff}
+  .hero{background:#fff;color:#000;border:0}
+  h1,.brand p{color:#000}
+  .logo{display:none}
+  header.top{padding:0 0 8px}
+  section{padding:12px 0 0;break-inside:avoid-page}
+  .card{box-shadow:none;border-color:#999}
+  a{color:#000!important;text-decoration:none!important}
+  .top-grid{grid-template-columns:1fr 1fr}
+  .topimg{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<div class="hero">
+  <!-- Grafische Fläche: abstrakte Saucenflaschen, Tropfen und Punktraster (nur Dekoration) -->
+  <svg class="hero-art" viewBox="0 0 560 160" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+    <defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#FF6B5C"/></pattern>
+    <linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#171717" stop-opacity="1"/><stop offset="1" stop-color="#171717" stop-opacity="0"/></linearGradient></defs>
+    <rect width="560" height="160" fill="url(#dots)" opacity=".28"/>
+    <g fill="#EA3323"><rect x="360" y="38" width="46" height="108" rx="16" opacity=".92"/><rect x="373" y="20" width="20" height="22" rx="5" opacity=".92"/>
+      <rect x="430" y="64" width="52" height="82" rx="14" opacity=".55"/><rect x="446" y="48" width="20" height="18" rx="4" opacity=".55"/>
+      <rect x="500" y="84" width="44" height="62" rx="12" opacity=".32"/><rect x="512" y="72" width="20" height="14" rx="4" opacity=".32"/></g>
+    <g fill="#fff" opacity=".9"><rect x="368" y="74" width="30" height="34" rx="6" opacity=".25"/><path d="M383 82c5 6 8 10 8 14a8 8 0 01-16 0c0-4 3-8 8-14z" opacity=".85"/></g>
+    <rect width="300" height="160" fill="url(#fade)"/>
+  </svg>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 32 32"><rect x="4" y="5" width="24" height="4" fill="#EA3323"/><rect x="4" y="14" width="24" height="4" fill="#fff"/><rect x="4" y="23" width="15" height="4" fill="#fff"/></svg>
+        </div>
+        <div>
+          <h1>News - Dashboard FK</h1>
+          <p>Rohstoffpreise, Handelsnews und Europa-Blick für Ketchup, Mayo und Saucen im deutschen Lebensmitteleinzelhandel.</p>
+        </div>
+      </div>
+      <div class="tools">
+        <span class="badge" id="stand">Daten werden geladen …</span>
+        <label class="daypick" id="dayWrap" for="daySel">Historie <select id="daySel"></select></label>
+        <button class="iconbtn" type="button" id="theme" aria-label="Zwischen hellem und dunklem Modus wechseln" title="Hell / Dunkel"></button>
+      </div>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+<noscript><div class="status on error">Diese Seite braucht JavaScript, um die Daten anzuzeigen.</div></noscript>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+
+<nav aria-label="Bereiche" id="nav"></nav>
+
+<main id="inhalt">
+<div class="toolbar" role="search">
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <label class="sr" for="q">Meldungen durchsuchen</label>
+    <input type="search" id="q" placeholder="Suchen, z. B. Rewe oder Heinz" maxlength="80" autocomplete="off">
+  </div>
+  <label class="chk"><input type="checkbox" id="onlyNew"> Nur Neues</label>
+  <button class="linkbtn" type="button" id="reset" hidden>Filter zurücksetzen</button>
+</div>
+
+<section id="heute" aria-labelledby="h-heute">
+  <div class="shead"><h2 id="h-heute">Heute wichtig</h2>
+    <p class="lead">Preise, die Top-Meldung und die wichtigsten Punkte des Tages. Steigende Preise sind rot markiert, weil sie die Kosten erhöhen.</p></div>
+  <div class="top-grid">
+    <div class="kpis" id="kpis" aria-busy="true">
+      <div class="card kpi skel" aria-hidden="true"></div><div class="card kpi skel" aria-hidden="true"></div>
+    </div>
+    <div class="side">
+      <div id="top"></div>
+      <aside class="card fazit" aria-label="Die wichtigsten Punkte">
+        <h3>Auf einen Blick</h3>
+        <ul id="fazit"><li class="empty">Wird geladen …</li></ul>
+      </aside>
+    </div>
+  </div>
+  <div class="stats" aria-label="Meldungen im Überblick">
+    <div class="card statcard"><h3>Meldungen pro Kategorie (LEH)</h3><div id="statCat"></div></div>
+    <div class="card statcard"><h3>Meldungen pro Land (Europa)</h3><div id="statLand"></div></div>
+  </div>
+</section>
+
+<section id="rohstoffe" aria-labelledby="h-roh">
+  <div class="shead"><h2 id="h-roh">Rohstoffe und Kosten</h2>
+    <p class="lead">Neuigkeiten zu Rapsöl, Eiern und Diesel. Zu den Eierpreisen zeigt die Seite Nachrichten.</p></div>
+  <div class="chips" id="rawChips" role="group" aria-label="Rohstoff-Filter"></div>
+  <ul class="feed card" id="rawFeed"></ul>
+</section>
+
+<section id="leh" aria-labelledby="h-leh">
+  <div class="shead"><h2 id="h-leh">Deutscher Lebensmitteleinzelhandel</h2>
+    <p class="lead">Handelsnews, Produktinnovationen, Wettbewerber und Aktionspreise. Filtere nach Händler und Sortiment.</p></div>
+  <div class="tabs" id="lehTabs" role="tablist" aria-label="Kategorie"></div>
+  <div class="controls">
+    <label for="lehShop">Händler <select id="lehShop"></select></label>
+    <div class="chips" id="lehChips" role="group" aria-label="Sortiment-Filter"></div>
+  </div>
+  <ul class="feed card" id="lehFeed" role="tabpanel"></ul>
+</section>
+
+<section id="branche" aria-labelledby="h-bran">
+  <div class="shead"><h2 id="h-bran">Branchennews</h2>
+    <p class="lead">Allgemeine Entwicklungen in Handel, Industrie und Politik.</p></div>
+  <ul class="feed card" id="branFeed"></ul>
+</section>
+
+<section id="europa" aria-labelledby="h-eu">
+  <div class="shead"><h2 id="h-eu">Europa: Produkte und Märkte</h2>
+    <p class="lead">Meldungen zu Ketchup, Mayo und Saucen aus den wichtigsten Nachbarmärkten.</p></div>
+  <div class="chips" id="euChips" role="group" aria-label="Länder-Filter"></div>
+  <div class="tablewrap card">
+    <table>
+      <thead><tr><th scope="col">Land</th><th scope="col">Produkt</th><th scope="col">Meldung</th><th scope="col">Quelle</th><th scope="col">Datum</th></tr></thead>
+      <tbody id="euBody"></tbody>
+    </table>
+  </div>
+</section>
+</main>
+
+<footer id="foot">Meldungen: Überschriften und Links aus öffentlichen Nachrichtenquellen (Quelle jeweils angegeben), nur Überschrift und Link, keine Volltexte. Preise: Diesel aus dem bundesweiten Durchschnitt, Rapsöl manuell gepflegt. „Bezahlschranke möglich“ heißt: Die Überschrift ist frei sichtbar, der Artikel kann kostenpflichtig sein. Alle Symbole und Grafiken sind eigene Zeichnungen, es werden keine Bilder von anderen Servern geladen.</footer>
+</div>
+
+<script>
+"use strict";
+/* =====================================================================
+   A. KLEINE WERKZEUGE
+   Alle Texte aus den Daten werden als reiner Text eingesetzt (textContent),
+   nie als HTML. Dadurch kann aus den Daten kein Code ausgeführt werden.
+   ===================================================================== */
+var $=function(id){return document.getElementById(id)};
+function safe(fn){try{return fn()}catch(e){return null}}
+var SVGNS="http://www.w3.org/2000/svg";
+
+/* Baut ein Element: el("div","klasse",[Kinder],{attribut:wert}). Kinder sind Text oder Elemente. */
+function el(tag,cls,kids,attrs){
+  var e=document.createElement(tag);
+  if(cls)e.className=cls;
+  add(e,kids);
+  if(attrs)Object.keys(attrs).forEach(function(k){if(attrs[k]!==null&&attrs[k]!==undefined)e.setAttribute(k,attrs[k])});
+  return e;
+}
+function add(e,kids){
+  if(kids===null||kids===undefined)return e;
+  (Array.isArray(kids)?kids:[kids]).forEach(function(k){
+    if(k===null||k===undefined||k===false)return;
+    e.appendChild(typeof k==="object"?k:document.createTextNode(String(k)));
+  });
+  return e;
+}
+function clear(e){while(e.firstChild)e.removeChild(e.firstChild);return e}
+function put(e,kids){clear(e);return add(e,kids)}
+function sv(tag,attrs){
+  var e=document.createElementNS(SVGNS,tag);
+  Object.keys(attrs||{}).forEach(function(k){e.setAttribute(k,attrs[k])});
+  return e;
+}
+
+/* =====================================================================
+   B. KONSTANTEN (hier ändern, wenn sich Händler, Länder usw. ändern)
+   ===================================================================== */
+var CATS=[["Alle","Alle"],["Handel","Handelsnews"],["Innovation","Produktinnovationen"],["Wettbewerber","Wettbewerber"],["Aktionen","Aktionspreise"]];
+var SHOPS=["Alle Händler","LEH allgemein","Aldi Süd","Aldi Nord","Lidl","Kaufland","Edeka","Rewe","Penny","Netto","Norma","Globus","Metro"];
+var RAWC=["Rapsöl","Eier","Diesel"], PRODC=["Mayo","Ketchup","Saucen"];
+var LANDC=["Frankreich","Niederlande","Italien","Spanien","Polen","Großbritannien"];
+var CODES={"Frankreich":"FR","Niederlande":"NL","Italien":"IT","Spanien":"ES","Polen":"PL","Großbritannien":"GB"};
+var PAY=["lebensmittelzeitung.net","handelsblatt.com","wiwo.de","manager-magazin.de","faz.net","sueddeutsche.de","welt.de","spiegel.de","zeit.de","topagrar.com"];
+var DEF={d:"",r:"Alle",k:"Alle",h:"Alle Händler",p:"Alle",l:"Alle",q:"",n:false};
+/* Bereiche der Navigation: [Anker, Kurzname, Zähler-Feld, Symbol] */
+var NAV=[["heute","Heute","","home"],["rohstoffe","Rohstoffe","raw","chart"],["leh","LEH","leh","shop"],["branche","Branche","bran","news"],["europa","Europa","eu","globe"]];
+
+/* Eigene Symbole (Linienzeichnungen, 24 x 24). Name -> Pfade */
+var ICONS={
+  home:["M3 12l9-8 9 8","M5 10v10h14V10"],
+  chart:["M4 20V10","M10 20V4","M16 20v-7","M22 20H2"],
+  shop:["M3 9l2-5h14l2 5","M4 9v11h16V9","M9 20v-6h6v6"],
+  news:["M4 5h16","M4 10h16","M4 15h10","M4 20h7"],
+  globe:["M12 3a9 9 0 100 18 9 9 0 000-18z","M3 12h18","M12 3c3 3 3 15 0 18","M12 3c-3 3-3 15 0 18"],
+  ketchup:["M10 2.5h4V6l2 2.5V19a2.5 2.5 0 01-2.5 2.5h-3A2.5 2.5 0 018 19V8.5L10 6z","M8 13h8"],
+  mayo:["M7 3.5h10V7H7z","M6 7h12v12.5a1.5 1.5 0 01-1.5 1.5h-9A1.5 1.5 0 016 19.5z","M9 13h6"],
+  sauce:["M3 12h18a9 9 0 01-18 0z","M8 8c0-2 2-2 2-4","M14 8c0-2 2-2 2-4"],
+  oel:["M12 3c3.5 4.5 5.5 7.5 5.5 10.5a5.5 5.5 0 01-11 0C6.5 10.5 8.5 7.5 12 3z"],
+  ei:["M12 3c3.5 0 6 5.5 6 10a6 6 0 01-12 0c0-4.5 2.5-10 6-10z"],
+  diesel:["M4 20V6a2 2 0 012-2h6a2 2 0 012 2v14","M3 20h12","M14 9h3l2 2v6a1.5 1.5 0 003 0V8","M7 8h4"],
+  star:["M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"],
+  box:["M3 8l9-4 9 4v8l-9 4-9-4z","M3 8l9 4 9-4","M12 12v8"]
+};
+function icon(name,cls){
+  var s=sv("svg",{"class":cls||"ico",viewBox:"0 0 24 24","aria-hidden":"true",focusable:"false"});
+  (ICONS[name]||ICONS.news).forEach(function(d){s.appendChild(sv("path",{d:d}))});
+  return s;
+}
+/* Welches Symbol gehört zu einer Meldung? */
+function iconFor(n,kind){
+  if(kind==="raw")return {"Rapsöl":"oel","Eier":"ei","Diesel":"diesel"}[n.t]||"box";
+  if(kind==="leh")return {"Mayo":"mayo","Ketchup":"ketchup","Saucen":"sauce"}[n.t]||"shop";
+  return "news";
+}
+function catLabel(k){var r="";CATS.forEach(function(c){if(c[0]===k)r=c[1]});return r}
+
+/* =====================================================================
+   C. ZUSTAND UND LINK (Filter bleiben im Link gespeichert)
+   ===================================================================== */
+var ST=Object.assign({},DEF), DAYS=[], CUR=null;
+
+function readURL(){
+  var p=safe(function(){return new URLSearchParams(location.search)});
+  if(!p)return;
+  var g=function(k){return p.get(k)};
+  if(RAWC.indexOf(g("r"))>=0)ST.r=g("r");
+  if(CATS.some(function(c){return c[0]===g("k")}))ST.k=g("k");
+  if(SHOPS.indexOf(g("h"))>=0)ST.h=g("h");
+  if(PRODC.indexOf(g("p"))>=0)ST.p=g("p");
+  if(LANDC.indexOf(g("l"))>=0)ST.l=g("l");
+  if(g("q"))ST.q=g("q").slice(0,80).toLowerCase();
+  if(g("n")==="1")ST.n=true;
+  if(/^\d{4}-\d{2}-\d{2}$/.test(g("d")||""))ST.d=g("d");
+}
+function writeURL(){
+  var p=new URLSearchParams();
+  Object.keys(DEF).forEach(function(k){
+    var v=ST[k];
+    if(v!==DEF[k])p.set(k,v===true?"1":v);
+  });
+  var qs=p.toString();
+  safe(function(){history.replaceState(null,"",location.pathname+(qs?"?"+qs:""))});
+}
+
+/* =====================================================================
+   D. HILFSFUNKTIONEN
+   ===================================================================== */
+function dayLabel(id){var p=id.split("-");return p[2]+"."+p[1]+"."+p[0]}
+function shortDay(id){return dayLabel(id).slice(0,6)}
+function num(s){var n=parseFloat(String(s).replace("%","").replace(",",".").replace("+",""));return isNaN(n)?0:n}
+function isPay(n){var g=String(n.g||"");return PAY.some(function(d){return g===d||g.slice(-d.length-1)==="."+d})}
+function hay(n){return [n.h,n.o,n.s,n.w,n.r,n.t,n.l,n.p].join(" ").toLowerCase()}
+function match(n){return (!ST.q||hay(n).indexOf(ST.q)>=0)&&(!ST.n||n._new)}
+function fmtNum(v,dec){return new Intl.NumberFormat("de-DE",{minimumFractionDigits:dec,maximumFractionDigits:dec}).format(v)}
+function anyFilter(){return ST.r!==DEF.r||ST.k!==DEF.k||ST.h!==DEF.h||ST.p!==DEF.p||ST.l!==DEF.l||ST.q!==""||ST.n}
+
+/* Überschrift als Link (nur https) oder als einfacher Text */
+function titleNode(n){
+  var u=String(n.u||""),t=n.h||n.o||"";
+  if(u.indexOf("https://")===0){
+    return el("a","",[t,el("span","sr"," (öffnet in neuem Tab)")],{href:u,target:"_blank",rel:"noopener noreferrer"});
+  }
+  return el("span","ttl",t);
+}
+function setStatus(txt,kind,retry){
+  var s=$("status");
+  if(!txt){s.className="status";clear(s);return}
+  s.className="status on"+(kind==="error"?" error":"");
+  put(s,txt);
+  if(retry){
+    var b=el("button","linkbtn","Erneut versuchen",{type:"button"});
+    b.style.marginLeft="12px";b.onclick=load;s.appendChild(b);
+  }
+}
+
+/* =====================================================================
+   E. HELL / DUNKEL
+   ===================================================================== */
+function effectiveTheme(){
+  var t=document.documentElement.getAttribute("data-theme");
+  if(t)return t;
+  return (window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";
+}
+function themeIcon(){
+  var dark=effectiveTheme()==="dark";
+  var s=sv("svg",{viewBox:"0 0 24 24",fill:"none",stroke:"currentColor","stroke-width":"2","stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true"});
+  if(dark){ /* Sonne: zum Hellmodus wechseln */
+    s.appendChild(sv("circle",{cx:"12",cy:"12",r:"4"}));
+    s.appendChild(sv("path",{d:"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"}));
+  }else{ /* Mond: zum Dunkelmodus wechseln */
+    s.appendChild(sv("path",{d:"M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"}));
+  }
+  put($("theme"),s);
+}
+function initTheme(){
+  var saved=safe(function(){return localStorage.getItem("ndbtfk-theme")});
+  if(saved==="light"||saved==="dark")document.documentElement.setAttribute("data-theme",saved);
+  themeIcon();
+  $("theme").onclick=function(){
+    var n=effectiveTheme()==="dark"?"light":"dark";
+    document.documentElement.setAttribute("data-theme",n);
+    safe(function(){localStorage.setItem("ndbtfk-theme",n)});
+    themeIcon();
+  };
+  if(window.matchMedia)safe(function(){matchMedia("(prefers-color-scheme: dark)").addEventListener("change",themeIcon)});
+}
+
+/* =====================================================================
+   F. BAUSTEINE
+   ===================================================================== */
+function drawChips(id,list,key,iconFn){
+  var box=$(id);
+  put(box,["Alle"].concat(list).map(function(x){
+    var b=el("button","chip",[iconFn&&x!=="Alle"?icon(iconFn(x)):null,x],{type:"button","aria-pressed":String(x===ST[key])});
+    b.onclick=function(){ST[key]=x;changed()};
+    return b;
+  }));
+}
+
+/* Verlaufsgrafik mit Achsen, Min/Max-Markierung und Hinweisfeld (Maus, Touch, Pfeiltasten).
+   Die Daten enthalten nur die Werte (k.s), keine Einzeldaten je Messpunkt. Darum zeigt das
+   Hinweisfeld "Messpunkt i von n", die Achse nur Anfangs- und Enddatum. */
+function chart(k,dec){
+  var s=(k.s||[]).filter(function(v){return typeof v==="number"&&isFinite(v)}),n=s.length;
+  if(n<2)return el("p","range","Der Verlauf erscheint, sobald mindestens zwei Messwerte vorliegen.");
+  var W=340,H=168,L=50,R=12,T=18,B=42,pw=W-L-R,ph=H-T-B;
+  var mn=Math.min.apply(null,s),mx=Math.max.apply(null,s),lo=mn,hi=mx;
+  if(hi===lo){lo-=1;hi+=1}
+  var X=function(i){return L+i*pw/(n-1)};
+  var Y=function(v){return T+(hi-v)/(hi-lo)*ph};
+  var up=s[n-1]>=s[0],col=up?"var(--up)":"var(--down)";
+  var label="Verlauf "+k.name+": von "+fmtNum(s[0],dec)+" bis "+fmtNum(s[n-1],dec)+" "+k.unit+", Tiefstwert "+fmtNum(mn,dec)+", Höchstwert "+fmtNum(mx,dec)+", "+n+" Messpunkte. Mit Pfeiltasten durch die Werte gehen.";
+  var svg=sv("svg",{"class":"chart",viewBox:"0 0 "+W+" "+H,role:"img","aria-label":label,tabindex:"0"});
+  /* Hilfslinien und Werte an der linken Achse */
+  [mx,(mx+mn)/2,mn].forEach(function(v,idx){
+    var y=Y(v);
+    svg.appendChild(sv("line",{"class":"grid",x1:L,x2:W-R,y1:y,y2:y,"stroke-dasharray":idx===1?"3 3":"0"}));
+    var t=sv("text",{x:L-6,y:y+3.5,"text-anchor":"end"});t.textContent=fmtNum(v,dec);svg.appendChild(t);
+  });
+  var pts=s.map(function(v,i){return X(i).toFixed(1)+","+Y(v).toFixed(1)});
+  svg.appendChild(sv("polygon",{points:L+","+(T+ph)+" "+pts.join(" ")+" "+X(n-1).toFixed(1)+","+(T+ph),fill:col,opacity:".10"}));
+  svg.appendChild(sv("polyline",{points:pts.join(" "),fill:"none",stroke:col,"stroke-width":"2.5","stroke-linejoin":"round","stroke-linecap":"round"}));
+  /* Min/Max-Markierung (nur wenn sie verschiedene Punkte sind) */
+  var iMin=s.indexOf(mn),iMax=s.indexOf(mx);
+  if(iMin!==iMax){
+    [[iMax,"Max",-9],[iMin,"Min",17]].forEach(function(m){
+      svg.appendChild(sv("circle",{cx:X(m[0]),cy:Y(s[m[0]]),r:"4",fill:"var(--surface)",stroke:col,"stroke-width":"2"}));
+      var t=sv("text",{x:Math.min(Math.max(X(m[0]),L+12),W-R-12),y:Y(s[m[0]])+m[2],"text-anchor":"middle"});t.textContent=m[1];svg.appendChild(t);
+    });
+  }
+  /* Zeitachse: Anfang und Ende */
+  var t1=sv("text",{x:L,y:H-6,"text-anchor":"start"});t1.textContent=k.since?shortDay(k.since):"Start";svg.appendChild(t1);
+  var t2=sv("text",{x:W-R,y:H-6,"text-anchor":"end"});t2.textContent=k.asof?shortDay(k.asof):"Aktuell";svg.appendChild(t2);
+  /* Fadenkreuz und Hinweisfeld */
+  var vline=sv("line",{y1:T,y2:T+ph,stroke:"var(--muted)","stroke-width":"1",visibility:"hidden"});
+  var vdot=sv("circle",{r:"5",fill:col,stroke:"var(--surface)","stroke-width":"2",visibility:"hidden"});
+  svg.appendChild(vline);svg.appendChild(vdot);
+  var tip=el("div","tip","",{hidden:"hidden"});
+  function show(i){
+    i=Math.max(0,Math.min(n-1,i));
+    var x=X(i),y=Y(s[i]);
+    vline.setAttribute("x1",x);vline.setAttribute("x2",x);vline.setAttribute("visibility","visible");
+    vdot.setAttribute("cx",x);vdot.setAttribute("cy",y);vdot.setAttribute("visibility","visible");
+    put(tip,[fmtNum(s[i],dec)+" "+k.unit,el("small","","Messpunkt "+(i+1)+" von "+n)]);
+    tip.hidden=false;
+    tip.style.left=Math.min(Math.max(x/W*100,16),84)+"%";
+    tip.style.top=(y/H*100)+"%";
+    svg._i=i;
+  }
+  function hide(){vline.setAttribute("visibility","hidden");vdot.setAttribute("visibility","hidden");tip.hidden=true}
+  function idxAt(ev){
+    var r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)*W/r.width;
+    return Math.round((px-L)/pw*(n-1));
+  }
+  svg.addEventListener("pointermove",function(ev){show(idxAt(ev))});
+  svg.addEventListener("pointerdown",function(ev){show(idxAt(ev))});
+  svg.addEventListener("pointerleave",hide);
+  svg.addEventListener("blur",hide);
+  svg.addEventListener("keydown",function(ev){
+    var i=svg._i===undefined?n-1:svg._i;
+    if(ev.key==="ArrowLeft")i--;else if(ev.key==="ArrowRight")i++;else if(ev.key==="Home")i=0;else if(ev.key==="End")i=n-1;else if(ev.key==="Escape"){hide();return}else return;
+    ev.preventDefault();show(i);
+  });
+  return el("div","chartwrap",[svg,tip]);
+}
+/* Änderung als Plakette mit Pfeil UND Wort, damit nicht nur die Farbe zählt */
+function delta(txt,up,label){
+  var none=(txt==="–"||!txt);
+  var cls="delta"+(none?"":(up?" up":" down"));
+  return el("span",cls,[
+    none?"–":(up?"▲ ":"▼ ")+txt,
+    none?null:el("span","sr",up?" (steigt)":" (fällt)"),
+    el("em","",label)
+  ]);
+}
+function item(n,extra,kind){
+  var tags=[];
+  if(n._new)tags.push(el("span","new","Neu"));
+  if(extra&&extra.cat)tags.push(el("span","tag",extra.cat));
+  if(n.t)tags.push(el("span","tag",n.t));
+  if(extra&&extra.shop)tags.push(el("span","tag shop",extra.shop));
+  if(extra&&extra.text)tags.push(el("span","",extra.text));
+  tags.push(el("span","",n.s||""));
+  if(isPay(n))tags.push(el("span","pay","Bezahlschranke möglich",{title:"Die Überschrift ist frei sichtbar, der Artikel kann kostenpflichtig sein."}));
+  tags.push(el("span","",(n.d||"")+(n.z?", "+n.z+" Uhr":"")));
+  var cls=(n.k&&/^[A-Za-zäöüÄÖÜ]+$/.test(n.k))?"c-"+n.k:"";
+  return el("li",cls,[
+    el("div","thumb",icon(iconFor(n,kind))),
+    el("div","fbody",[titleNode(n),el("div","meta",tags)])
+  ]);
+}
+/* Leerer Zustand mit kleiner Zeichnung (Ablage mit Lupe) */
+function emptyArt(){
+  var s=sv("svg",{viewBox:"0 0 84 64",fill:"none",stroke:"currentColor","stroke-width":"3","stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true",focusable:"false"});
+  s.appendChild(sv("rect",{x:"10",y:"14",width:"50",height:"36",rx:"8"}));
+  s.appendChild(sv("path",{d:"M20 28h28M20 38h16"}));
+  s.appendChild(sv("circle",{cx:"60",cy:"42",r:"11",fill:"var(--surface)"}));
+  s.appendChild(sv("path",{d:"M68 50l8 8"}));
+  return s;
+}
+function emptyBox(total,wide){
+  return [emptyArt(),el("b","",total===0?"Keine Meldungen an diesem Tag":"Keine Treffer für diese Auswahl"),
+    total===0?"Bei Nischenthemen wie Ketchup und Mayo ist das normal.":"Lockere die Filter oder setze sie zurück."];
+}
+function emptyItem(total){return el("li","empty",emptyBox(total))}
+function fillFeed(id,arr,filterFn,extraFn,kind){
+  var out=arr.filter(function(n){return filterFn(n)&&match(n)});
+  put($(id),out.length?out.map(function(n){return item(n,extraFn?extraFn(n):null,kind)}):emptyItem(arr.length));
+}
+
+/* =====================================================================
+   G. RENDERN
+   ===================================================================== */
+function renderNav(){
+  put($("nav"),NAV.map(function(x){
+    var ic=icon(x[3]);ic.removeAttribute("class");
+    ic.setAttribute("fill","none");ic.setAttribute("stroke","currentColor");ic.setAttribute("stroke-width","2");ic.setAttribute("stroke-linecap","round");ic.setAttribute("stroke-linejoin","round");
+    var cnt=el("span","cnt","",{id:x[2]?"c-"+x[2]:null});
+    return el("a","",[ic,x[1],cnt],{href:"#"+x[0]});
+  }));
+}
+function renderKpis(){
+  var K=CUR.kpis||[], box=$("kpis");
+  box.setAttribute("aria-busy","false");
+  if(!K.length){put(box,el("div","card kpi",[el("div","name","Noch keine Preise"),el("p","lead","Preise erscheinen, sobald ein Wert vorliegt.")]));return}
+  put(box,K.map(function(k){
+    var s=k.s||[],dec=(String(k.val).split(",")[1]||"").length;
+    var big=Math.abs(num(k.w))>=5;
+    var srcNodes=[];
+    if(k.src)srcNodes.push("Quelle: "+k.src);
+    if(k.asof){
+      if(srcNodes.length)srcNodes.push(" · ");
+      srcNodes.push(el("span",k.stale?"stale":"","Stand "+dayLabel(k.asof)+(k.stale?" (veraltet)":"")));
+    }
+    var sym=el("div","symbol",icon(k.name==="Diesel"?"diesel":(k.name==="Rapsöl"?"oel":"chart")));
+    var lab=k.since?"Verlauf seit "+dayLabel(k.since):"Verlauf";
+    return el("div","card kpi"+(big?" alert":""),[
+      el("div","name",[sym,k.name,big?el("span","alerttag tagspace","Starke Bewegung"):null]),
+      el("div","val",[k.val,el("small","",k.unit)]),
+      el("div","deltas",[delta(k.w,k.wu,"Woche"),delta(k.m,k.mu,"Monat")]),
+      chart(k,dec),
+      s.length>1?el("div","range",lab+". Spanne "+fmtNum(Math.min.apply(null,s),dec)+" bis "+fmtNum(Math.max.apply(null,s),dec)+" "+k.unit):null,
+      el("div","src",srcNodes)
+    ]);
+  }));
+}
+/* Top-Meldung des Tages: Wettbewerber und Innovationen vor Aktionen, Neues vor Altem */
+function pickTop(){
+  var leh=CUR.leh||[];
+  var order=[
+    function(n){return n._new&&n.k==="Wettbewerber"},
+    function(n){return n._new&&n.k==="Innovation"},
+    function(n){return n.k==="Wettbewerber"},
+    function(n){return n.k==="Innovation"},
+    function(n){return n.k==="Aktionen"},
+    function(n){return true}
+  ];
+  for(var i=0;i<order.length;i++){var f=leh.filter(order[i]);if(f.length)return {n:f[0],kind:"leh"}}
+  if((CUR.raw||[]).length)return {n:CUR.raw[0],kind:"raw"};
+  if((CUR.bran||[]).length)return {n:CUR.bran[0],kind:"bran"};
+  return null;
+}
+function renderTop(){
+  var p=pickTop(),box=$("top");
+  if(!p){put(box,el("div","card topcard",el("div","empty",emptyBox(0))));return}
+  var n=p.n;
+  var dots=sv("svg",{"class":"dots",width:"100%",height:"100%","aria-hidden":"true"});
+  var d=sv("defs");var pat=sv("pattern",{id:"tdots",width:"12",height:"12",patternUnits:"userSpaceOnUse"});
+  pat.appendChild(sv("circle",{cx:"2",cy:"2",r:"1.2",fill:"#fff"}));d.appendChild(pat);dots.appendChild(d);
+  dots.appendChild(sv("rect",{width:"100%",height:"100%",fill:"url(#tdots)"}));
+  var big=icon(iconFor(n,p.kind),"ico big");
+  var meta=[];
+  if(n._new)meta.push(el("span","new","Neu"));
+  if(n.k)meta.push(el("span","tag",catLabel(n.k)));
+  if(n.t)meta.push(el("span","tag",n.t));
+  if(n.r&&p.kind==="leh")meta.push(el("span","tag shop",n.r));
+  meta.push(el("span","",n.s||""));
+  meta.push(el("span","",(n.d||"")+(n.z?", "+n.z+" Uhr":"")));
+  put(box,el("article","card topcard",[
+    el("div","topimg",[dots,big],{"aria-hidden":"true"}),
+    el("div","topbody",[el("span","lbl",[icon("star","ico"),"Top-Meldung des Tages"]),titleNode(n),el("div","meta",meta)])
+  ]));
+  var st=box.querySelector(".lbl svg");if(st){st.style.width="14px";st.style.height="14px"}
+}
+function renderFazit(){
+  var f=[];
+  if(CUR.fazit&&CUR.fazit.length){f=CUR.fazit.slice(0,4)}else{
+    var K=(CUR.kpis||[]).slice().sort(function(a,b){return Math.abs(num(b.w))-Math.abs(num(a.w))})[0];
+    if(K&&K.w&&K.w!=="–")f.push("Größte Rohstoffbewegung: "+K.name+" "+K.w+" zur Vorwoche, aktuell "+K.val+" "+K.unit);
+    var a=(CUR.leh||[]).filter(function(n){return n.k==="Aktionen"})[0];
+    if(a)f.push("Aktion: "+(a.t||"Sauce")+" bei "+a.r+(a.x?", "+a.x:""));
+    var w=(CUR.leh||[]).filter(function(n){return n.k==="Wettbewerber"})[0];
+    if(w)f.push("Wettbewerber"+(w.w?" "+w.w:"")+": "+w.h);
+    if(CUR._hasPrev){
+      var c=[].concat(CUR.raw,CUR.leh,CUR.bran,CUR.eu).filter(function(n){return n._new}).length;
+      f.push(c+(c===1?" neue Meldung":" neue Meldungen")+" seit dem letzten Tagesstand");
+    }
+  }
+  put($("fazit"),f.length?f.map(function(x){return el("li","",x)}):el("li","empty","Heute liegen keine auffälligen Punkte vor."));
+}
+/* Balkengrafik: jede Zeile ist ein Knopf, der den passenden Filter setzt */
+function bars(boxId,rows,key){
+  var mx=Math.max.apply(null,rows.map(function(r){return r.v}).concat([1]));
+  put($(boxId),rows.map(function(r){
+    var b=el("button","brow",[
+      el("span","",r.label),
+      el("span","track",el("span","fill","",{style:"width:"+Math.round(r.v/mx*100)+"%"})),
+      el("span","n",String(r.v))
+    ],{type:"button","aria-pressed":String(ST[key]===r.val),"aria-label":r.label+": "+r.v+" Meldungen. Zum Filtern anklicken."});
+    b.onclick=function(){ST[key]=(ST[key]===r.val)?"Alle":r.val;changed();var t=$(key==="k"?"leh":"europa");if(t&&t.scrollIntoView)t.scrollIntoView()};
+    return b;
+  }));
+}
+function renderStats(){
+  var leh=CUR.leh||[],eu=CUR.eu||[];
+  bars("statCat",CATS.slice(1).map(function(c){return {label:c[1],val:c[0],v:leh.filter(function(n){return n.k===c[0]}).length}}),"k");
+  bars("statLand",LANDC.map(function(l){return {label:l,val:l,v:eu.filter(function(n){return n.l===l}).length}}),"l");
+}
+/* Zähler am Reiter: Meldungen mit den aktuellen Händler-, Sortiments- und Suchfiltern */
+function catCount(cat){
+  return (CUR.leh||[]).filter(function(n){
+    return (cat==="Alle"||n.k===cat)&&(ST.h==="Alle Händler"||n.r===ST.h)&&(ST.p==="Alle"||n.t===ST.p)&&match(n);
+  }).length;
+}
+function renderTabs(){
+  var box=$("lehTabs");
+  put(box,CATS.map(function(c){
+    var on=c[0]===ST.k;
+    var b=el("button","tab",[c[1],el("span","cnt",String(catCount(c[0])))],{type:"button",role:"tab",id:"tab-"+c[0],"aria-selected":String(on),"aria-controls":"lehFeed",tabindex:on?"0":"-1","data-k":c[0]});
+    b.onclick=function(){ST.k=c[0];changed();$("tab-"+ST.k).focus()};
+    return b;
+  }));
+  $("lehFeed").setAttribute("aria-labelledby","tab-"+ST.k);
+}
+function renderEu(){
+  var arr=CUR.eu||[];
+  var out=arr.filter(function(r){return (ST.l==="Alle"||r.l===ST.l)&&match(r)});
+  var rows=out.map(function(r){
+    var pi=el("span","pi",[icon(r.p==="Ketchup"?"ketchup":(r.p==="Mayo"?"mayo":"sauce")),r.p]);
+    return el("tr","",[
+      el("td","land",[el("span","cc",CODES[r.l]||String(r.l||"").slice(0,2).toUpperCase()),r.l],{"data-l":"Land"}),
+      el("td","",pi,{"data-l":"Produkt"}),
+      el("td","",[r._new?el("span","new","Neu"):null,r._new?" ":null,titleNode(r),isPay(r)?" ":null,isPay(r)?el("span","pay","Bezahlschranke möglich"):null]),
+      el("td","",r.s||"",{"data-l":"Quelle"}),
+      el("td","nowrap",r.d||"",{"data-l":"Datum"})
+    ]);
+  });
+  if(!rows.length){
+    rows=[el("tr","",[el("td","empty",emptyBox(arr.length),{colspan:"5"})])];
+  }
+  put($("euBody"),rows);
+}
+function renderLeh(){
+  fillFeed("lehFeed",CUR.leh||[],function(n){
+    return (ST.k==="Alle"||n.k===ST.k)&&(ST.h==="Alle Händler"||n.r===ST.h)&&(ST.p==="Alle"||n.t===ST.p);
+  },function(n){return {cat:ST.k==="Alle"?catLabel(n.k):"",shop:n.r,text:[n.w,n.x].filter(Boolean).join(", ")}},"leh");
+}
+function renderCounts(){
+  [["raw",CUR.raw],["leh",CUR.leh],["bran",CUR.bran],["eu",CUR.eu]].forEach(function(p){
+    var e=$("c-"+p[0]);if(e)e.textContent=String((p[1]||[]).length);
+  });
+}
+function renderAll(){
+  if(!CUR)return;
+  renderFazit();renderKpis();renderTop();renderStats();
+  drawChips("rawChips",RAWC,"r",function(x){return {"Rapsöl":"oel","Eier":"ei","Diesel":"diesel"}[x]});
+  fillFeed("rawFeed",CUR.raw||[],function(n){return ST.r==="Alle"||n.t===ST.r},null,"raw");
+  renderTabs();
+  $("lehShop").value=ST.h;
+  drawChips("lehChips",PRODC,"p",function(x){return {"Mayo":"mayo","Ketchup":"ketchup","Saucen":"sauce"}[x]});
+  renderLeh();
+  fillFeed("branFeed",CUR.bran||[],function(){return true},null,"bran");
+  drawChips("euChips",LANDC,"l");
+  renderEu();
+  renderCounts();
+  if($("q")!==document.activeElement)$("q").value=ST.q;
+  $("onlyNew").checked=ST.n;
+  $("reset").hidden=!anyFilter();
+}
+function changed(){writeURL();renderAll()}
+
+/* =====================================================================
+   H. TAGESSTÄNDE LADEN
+   ===================================================================== */
+function markNew(){
+  DAYS.forEach(function(d,i){
+    var prev=DAYS[i+1],seen={};
+    if(prev){
+      [].concat(prev.raw,prev.leh,prev.bran,prev.eu).forEach(function(n){seen[n.u]=1;seen[String(n.h||n.o).toLowerCase()]=1});
+    }
+    d._hasPrev=!!prev;
+    [].concat(d.raw,d.leh,d.bran,d.eu).forEach(function(n){
+      n._new=prev?!(seen[n.u]||seen[String(n.h||n.o).toLowerCase()]):(n.d===shortDay(d.id));
+    });
+  });
+}
+function applyDay(id){
+  var d=null;DAYS.forEach(function(x){if(x.id===id)d=x});
+  if(!d)return;
+  CUR=d;ST.d=(DAYS[0]&&DAYS[0].id===id)?"":id;
+  var t="";
+  if(d.generated){var g=new Date(d.generated);if(!isNaN(g))t=", "+g.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Berlin"})+" Uhr"}
+  $("stand").textContent="Stand vom "+dayLabel(id)+t;
+  $("daySel").value=id;
+  changed();
+}
+function getj(u){return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(u);return r.json()})}
+function noData(title,text){
+  $("kpis").setAttribute("aria-busy","false");
+  put($("kpis"),el("div","card kpi",[el("div","name",title),el("p","lead",text)]));
+  put($("top"),"");
+  put($("fazit"),el("li","empty",title+"."));
+}
+async function load(){
+  setStatus("Daten werden geladen …");
+  try{
+    var ix=await getj("data/index.json");
+    var ids=(ix.days||[]).filter(function(x){return /^\d{4}-\d{2}-\d{2}$/.test(x)}).sort().reverse().slice(0,4);
+    DAYS=[];
+    for(var i=0;i<ids.length;i++){
+      try{
+        var v=await getj("data/"+ids[i]+".json");
+        if(v&&Array.isArray(v.kpis))DAYS.push({id:ids[i],generated:v.generated||"",kpis:v.kpis,raw:v.raw||[],leh:v.leh||[],bran:v.bran||[],eu:v.eu||[],fazit:v.fazit||null});
+      }catch(e){}
+    }
+    if(!DAYS.length){
+      $("stand").textContent="Noch keine Daten";
+      noData("Noch keine Daten","Der erste Lauf erfolgt morgens um 6 Uhr.");
+      setStatus("Es liegt noch kein Tagesstand vor. Der erste Lauf erfolgt morgens um 6 Uhr.");
+      return;
+    }
+    markNew();
+    var sel=$("daySel");
+    put(sel,DAYS.map(function(x,j){return el("option","",dayLabel(x.id)+(j===0?" (aktuell)":""),{value:x.id})}));
+    $("dayWrap").classList.add("on");
+    var now=new Date(),td=now.toLocaleDateString("sv-SE",{timeZone:"Europe/Berlin"}),hr=parseInt(now.toLocaleString("en-GB",{timeZone:"Europe/Berlin",hour:"2-digit",hour12:false}),10);
+    if(DAYS[0].id<td&&hr>=7)setStatus("Neuester Stand ist vom "+dayLabel(DAYS[0].id)+". Die Aktualisierung von heute 6 Uhr liegt noch nicht vor.");
+    else setStatus("");
+    var start=(ST.d&&DAYS.some(function(x){return x.id===ST.d}))?ST.d:DAYS[0].id;
+    applyDay(start);
+  }catch(e){
+    $("stand").textContent="Daten nicht verfügbar";
+    noData("Preise nicht verfügbar","Die Daten konnten nicht geladen werden.");
+    setStatus("Die Daten konnten nicht geladen werden. Bitte später erneut versuchen.","error",true);
+  }
+}
+
+/* =====================================================================
+   I. START
+   ===================================================================== */
+(function(){
+  readURL();
+  initTheme();
+  renderNav();
+  put($("lehShop"),SHOPS.map(function(s){return el("option","",s,{value:s})}));
+  $("lehShop").onchange=function(){ST.h=this.value;changed()};
+  $("daySel").onchange=function(){applyDay(this.value)};
+  var tm=null;
+  $("q").oninput=function(){var v=this.value.trim().toLowerCase().slice(0,80);clearTimeout(tm);tm=setTimeout(function(){ST.q=v;changed()},150)};
+  $("onlyNew").onchange=function(){ST.n=this.checked;changed()};
+  $("reset").onclick=function(){var d=ST.d;ST=Object.assign({},DEF);ST.d=d;$("q").value="";changed()};
+  /* Pfeiltasten wechseln die Reiter */
+  $("lehTabs").addEventListener("keydown",function(e){
+    var keys=CATS.map(function(c){return c[0]}),i=keys.indexOf(ST.k),n=i;
+    if(e.key==="ArrowRight")n=(i+1)%keys.length;
+    else if(e.key==="ArrowLeft")n=(i+keys.length-1)%keys.length;
+    else if(e.key==="Home")n=0;
+    else if(e.key==="End")n=keys.length-1;
+    else return;
+    e.preventDefault();ST.k=keys[n];changed();$("tab-"+ST.k).focus();
+  });
+  /* Hervorhebung des Bereichs, in dem man gerade liest */
+  if("IntersectionObserver" in window){
+    var links=document.querySelectorAll("nav a");
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id)})}})},{rootMargin:"-30% 0px -60% 0px"});
+    document.querySelectorAll("section").forEach(function(s){io.observe(s)});
+  }
+  load();
+})();
+</script>
+</body>
+</html>
